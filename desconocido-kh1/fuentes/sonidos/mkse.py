@@ -20,8 +20,9 @@ al=lambda b,n=16:b+b'\0'*(-len(b)%n)
 n0,n1,n2,_=struct.unpack_from('<4H',TPL,0x30); o1,o2,o3=struct.unpack_from('<3I',TPL,0x38)
 m_real=TPL[0x18e0:0x18f4]; m_none=TPL[0x1780:0x1790]; s_t=TPL[0x1ae4:0x1b3c]; t2=TPL[0x280:0x300]; st0=struct.unpack_from('<I',TPL,o2)[0]
 assert s_t[0x4c:0x50]==bytes.fromhex('07000300') and struct.unpack_from('<I',s_t,0x50)[0]==0x528,s_t.hex(' ',4)
-N=len(used); mp=0x50; p=mp+4*NMAP; T0=p+(-p%16); p=T0+4*N; SO=p+(-p%16); p=SO+4*N; T2=p+(-p%16); p=T2+4*N; p+=-p%16
-body=b''; base=p; t2o=[base+128*k for k in range(N)]; body+=t2*N
+N=len(used); mp=0x50; p=mp+4*NMAP; T0=p+(-p%16); p=T0+4*N; SO=p+(-p%16); p=SO+4*N; T2=p+(-p%16); p=T2+4*NMAP;   # one entry per sound, not per wave: the game reads it with the sound's number (exe offset 0x92287, test 17)
+p+=-p%16
+body=b''; base=p; t2o=[base+128*k for k in range(NMAP)]; body+=t2*NMAP
 mo=[]
 for k in range(NMAP):
     mo.append(base+len(body)); i=ID0+k
@@ -36,6 +37,6 @@ for i in used:
     f,D=wav[i]; dt.append(base+len(body)); body+=al(struct.pack('<8I',len(D),2,48000,12,0,0,50,0x01000000)+f+D)
 h=bytearray(TPL[:0x50]); struct.pack_into('<4H6I',h,0x30,NMAP,N,N,BANKID,T0,SO,T2,0,base,0)
 q=lambda l:struct.pack(f'<{len(l)}I',*l)
-o=bytearray(base); o[:0x50]=h; o[mp:mp+4*NMAP]=q(mo); o[T0:T0+4*N]=q(so); o[SO:SO+4*N]=q(dt); o[T2:T2+4*N]=q(t2o); o=bytes(o)+body
+o=bytearray(base); o[:0x50]=h; o[mp:mp+4*NMAP]=q(mo); o[T0:T0+4*N]=q(so); o[SO:SO+4*N]=q(dt); o[T2:T2+4*NMAP]=q(t2o); o=bytes(o)+body
 o=bytearray(o); struct.pack_into('<I',o,16,len(o)); open('se870','wb').write(o)
 json.dump({str(e):BANKID*1000+i-ID0 for e,i in FX.items()},open('fxse.json','w')); print('se870',len(o),'sounds',N)
