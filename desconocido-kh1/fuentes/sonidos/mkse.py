@@ -2,7 +2,7 @@
 import sys,struct,subprocess,os,json
 from render import *
 BANKID=870; ID0=9152; NMAP=58
-K='/home/user/kh1boss/'; TPL=open('/mnt/user-data/uploads/17f7ed95-se313','rb').read()
+BANKS[2]=bank(open('/tmp/w/kh1am/se000.dat','rb').read()[0x5b40:]); K='/home/user/kh1boss/'; TPL=open('/mnt/user-data/uploads/17f7ed95-se313','rb').read()
 from collections import OrderedDict
 FMT=bytearray(TPL[0x2240+32:0x2240+82]); struct.pack_into('<II',FMT,4,48000,66000); FMT=bytes(FMT)
 LIM={9152:(150,40),9174:(330,60),9175:(150,40),9190:(210,40),9180:(240,60),9193:(150,40)}

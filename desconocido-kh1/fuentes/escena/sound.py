@@ -15,8 +15,10 @@ def wds(b):
         o+=2
 BK={}
 for f in [SRC+'pc_037.dat',SRC+'pc_038.dat']+AM:
-    for i,w in wds(open(f,'rb').read()): BK.setdefault(i,w)
-BK[392]=R.OWN; print('banks',{i:len(w['I']) for i,w in BK.items()})
+    for i,w in wds(open(f,'rb').read()): BK.setdefault(i or 2,w)   # se000.dat's own bank (id 0, 49 instruments) is what the sequences call bank 2
+BK[392]=R.OWN
+if 2 in BK: BK[0]=BK[2]
+print('banks',{i:len(w['I']) for i,w in BK.items()})
 if 2 in BK: R.BANKS[2]=BK[2]
 def resample(y,a,b):   # through the spectrum
     n=len(y); m=int(n*b/a); F=np.fft.rfft(y,n); G=np.zeros(m//2+1,complex); k=min(len(F),len(G)); G[:k]=F[:k]; return np.fft.irfft(G,m)*m/n
@@ -53,7 +55,10 @@ if __name__=='__main__':
         L=[]; w=SRS//TICK; y=np.zeros((S.t+30)*SRS//TICK); miss=0
         for t,k in S.snd:
             s,m,lost=seq(df,k); miss+=m; a=int(t*SRS/TICK); n=min(len(s),len(y)-a); y[a:a+n]+=s[:n]; print(ev,'sound',k,'tick',t,'sec',round(len(s)/SRS,2),'peak',round(abs(s).max(),2),'notes lost',m,'BANK MISSING' if lost else '')
-        y=y[:int(S.t*SRS/TICK)]; f=SRS//4; y[-f:]*=np.linspace(1,0,f); lo=max(np.sqrt((y[k:k+1200]**2).mean()) for k in range(0,len(y)-1200,1200)); y*=min(1.6,.28/lo,.9/abs(y).max()); print(ev,'gain',round(min(1.6,.28/lo),2)); np.save(f'/tmp/w/mix{ev}.npy',y)
+        y=y[:int(S.t*SRS/TICK)]; f=SRS//4; y[-f:]*=np.linspace(1,0,f)
+        b=SRS//40; q=len(y)//b+1; z=np.pad(y,(0,q*b-len(y))).reshape(q,b); pk=abs(z).max(1); g=np.minimum(.85,.8/np.maximum(pk,1e-6))   # limiter: only the loud moments are lowered
+        rm=np.sqrt(np.convolve((z**2).mean(1),np.ones(9)/9,'same')); g=np.minimum(g,.26/np.maximum(rm,1e-6)); g=np.array([g[max(0,k-3):k+8].min() for k in range(q)]); g=np.convolve(np.pad(g,2,'edge'),np.ones(5)/5,'valid')
+        y=np.clip(y*np.interp(np.arange(len(y)),np.arange(q)*b+b/2,g),-.95,.95); print(ev,'gain',g.min().round(2),np.median(g).round(2),'peak',abs(y).max().round(2)); np.save(f'/tmp/w/mix{ev}.npy',y)
         for t,k in S.vox:
             v,nm=vag(vf,k); v=v*(.95/abs(v).max()); nm=nm.replace('pc','eh') ; n='eh%sv%d'%(ev,k); z=scd(v,SRV,n,idn,OUT+n+'.win32.scd'); T+=z; L.append((t,n)); idn+=1; print(ev,'voice',k,n,nm,'tick',t,'sec',round(len(v)/SRV,2),z)
         for i,(a,z) in enumerate(cut(y)):
