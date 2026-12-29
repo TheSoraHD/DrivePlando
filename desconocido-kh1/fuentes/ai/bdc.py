@@ -9,7 +9,7 @@ SYS={ # name: (group, index, result type or None)
 'texist':(1,140,'i'),'vadd':(0,4,'v'),'vsub':(0,5,'v'),'vlen':(0,6,'f'),'vnorm':(0,7,'f'),'roty':(0,13,'v'),'vmul':(0,36,'v'),'vaddf':(0,45,None),
 'randf':(0,17,'f'),'randr':(0,18,'f'),'act':(1,8,None),'push':(1,9,None),'karma':(2,76,None),'sheet':(1,84,'i'),'hp':(1,228,'i'),'hprate':(1,230,'f'),
 'bone':(1,83,'v'),'fx':(1,21,'i'),'fx_bind':(1,87,'i'),'fx_pos':(1,22,'i'),'fx_setpos':(0,38,None),'fx_setdir':(0,41,None),'fx_kill':(0,51,None),'fx_act':(0,50,'i'),'fx_setscale':(0,39,None),'attack_free':(2,13,None),'fx_loopend':(0,44,None),'obj_se':(1,318,None),'fx_stop':(0,85,None),'fx_fade':(0,52,None),
-'reflected':(2,39,'i'),'player':(1,3,'i'),'setpos':(1,148,None),'sethp':(1,233,None),'cmdtop':(1,237,None),'addhp':(1,155,'i'),'strike':(2,17,None),'hook':(1,112,None),'can_cmd':(1,221,'i'),'idle':(1,74,None),'capture':(1,29,'i'),'reset_pos':(1,153,None),'motion_push':(1,13,None)}
+'reflected':(2,39,'i'),'player':(1,3,'i'),'setpos':(1,148,None),'sethp':(1,233,None),'cmdtop':(1,237,None),'addhp':(1,155,'i'),'strike':(2,17,None),'hook':(1,112,None),'can_cmd':(1,221,'i'),'idle':(1,74,None),'capture':(1,29,'i'),'reset_pos':(1,153,None),'motion_push':(1,13,None),'light_new':(1,181,'i'),'light_flag':(1,182,None),'light_color':(1,183,None),'light_out':(1,184,None)}
 class Fn: pass
 class Compiler:
     def __init__(s,src,externs,strings,globs,consts):

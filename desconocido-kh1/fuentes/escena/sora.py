@@ -15,12 +15,18 @@ SRC={0:0,1:2,3:3,10:43,12:44,14:47,17:50,39:17,41:18,43:21,46:24,64:69,66:70,67:
 src=[]
 for b in range(228): src.append(SRC.get(b,src[par[b]] if b else 0))
 V1,_=kh1_mesh.read_geometry(open(A.U+'d09611b6-xa_ex_0010.mdls','rb').read()); vb=np.array([v['bone'] for v in V1]); vp=np.array([v['position']+[1] for v in V1])
+def turn(a,b):   # smallest rotation that takes direction a to direction b (row vectors)
+    a=a/np.linalg.norm(a); b=b/np.linalg.norm(b); v=np.cross(a,b); c=a@b; k=np.array([[0,v[2],-v[1]],[-v[2],0,v[0]],[v[1],-v[0],0]]); r=np.eye(3)+k+k@k/(1+c); assert abs(a@r-b).max()<1e-9; return r
+# the thumbs are the one part that does not rest alike: forward in KH1, along the fingers in KH2
+C=np.tile(np.eye(3),(228,1,1))
+for bs,nx,k0,k1 in(((87,88,89),(88,91),208,209),((90,91),(91,92),209,210),((92,),(91,92),210,211),((179,180,181),(180,183),104,105),((182,183),(183,184),105,106),((184,),(183,184),106,107)):
+    for b in bs: C[b]=turn(B2[nx[1],3,:3]-B2[nx[0],3,:3],B1[k1,3,:3]-B1[k0,3,:3])
 D0=np.transpose(norm(B1[:,:3,:3]),(0,2,1))
 def retarget(m,t):
     W,root=A.pose(m,t); W=W@RZ; fl=1 if m is not FL else .45   # the float rises 230 in KH1; less here, so that Sora does not drop far when let go
     if fl<1: d=np.array([0,(W[0,3,1]-92)*(fl-1),0]) if W[0,3,1]>92 else np.zeros(3); W=W.copy(); W[:,3,:3]+=d
     root=np.array([root[0],-root[1],-root[2]]); D=D0@norm(W[:,:3,:3])
-    R=np.array([norm(B2[b,:3,:3])@D[src[b]] for b in range(228)])
+    R=np.array([norm(B2[b,:3,:3])@C[b]@D[src[b]] for b in range(228)])
     T=np.zeros((228,3)); p=W[0,3,:3]; T[0]=root+(p-root)*S; T[0,1]=p[1]*S
     for b in range(1,228): T[b]=L2[b]@R[par[b]]+T[par[b]]
     O=np.tile(np.eye(4),(228,1,1)); O[:,:3,:3]=R; O[:,3,:3]=T

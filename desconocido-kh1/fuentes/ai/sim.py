@@ -133,6 +133,10 @@ def sysc(st,a,b):
     elif k==(1,84): st[-1]=89 if mem.get(st[-1]+4)==99 else 88
     elif k==(1,228): a_=pops(st,2)[0]; st.append(PL['hp'] if a_==89 else int(S['hp']))
     elif k==(1,230): pops(st,2); st.append(S['hp']/1000)
+    elif k==(1,181): pops(st,1); assert not S.get('light'); S['light']=777; stats['dark']+=1; st.append(777)
+    elif k==(1,182): assert pops(st,2)==[777,1]
+    elif k==(1,183): v=pops(st,5); isf(v[4]); assert v[0]==777 and S['light']==777
+    elif k==(1,184): v=pops(st,2); isf(v[1]); assert v[0]==777 and S['light']==777; S['light']=0
     elif k==(1,83): pops(st,3); st.append(tv([x+30 for x in S['pos']]))
     elif k in((1,21),(1,87),(1,22)):
         ar=pops(st,{21:4,87:4,22:5}[b]); stats['fx%d'%ar[1]]+=1
@@ -171,7 +175,7 @@ def sysc(st,a,b):
     elif k in((1,34),(1,301)): st.append(0)
     else: raise Exception(('syscall',k))
 mem[OBJ+4]=MO; mem[W]=0; mem[W+4]=MO; OBJ=W; PO=new(16); mem[PO+4]=99
-for w in('WPHASE','WCOUNT','WSTEP','WGRAB','WWRONG','WHIDE','WRESTM','WRESTT','WMAGN','WSEAL','WHITF','WHITN'): mem[W+WB[w]]=0
+for w in('WPHASE','WCOUNT','WSTEP','WGRAB','WWRONG','WHIDE','WRESTM','WRESTT','WMAGN','WSEAL','WHITF','WHITN','WDARK'): mem[W+WB[w]]=0
 acts={}
 for m in re.finditer(r"pushFromPAi (\w+)[^\n]*\n pushImm (\d+)\n pushImm (\w+)\n(?: pushImm \w+\n){8} syscall 1, 6",T): acts[code[lab[m[1]]][1]]=(int(m[2]),m[3])
 main=Th('TR1',[]); cur=None; FR=int(sys.argv[3]) if len(sys.argv)>3 else 36000; dist=[]; run=lambda t:next(t.gen,'end')

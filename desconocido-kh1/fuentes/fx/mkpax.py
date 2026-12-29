@@ -40,15 +40,17 @@ def pdata(b,o,n,key):
         for h in u(c,B+el+4,f'{u(c,B+el)[0]}I'):
             Q=[u(c,B+h+0x28+16*j,'IHHII') for j in range(u(c,B+h+0x26,'h')[0])]
             if not any(q[0]==219 for q in Q):
-                for pid,ps,ec,pp,uv in Q:
-                    if pid==40: X,Y,Z=u(c,B+pp+4,'3f'); struct.pack_into('<3f',c,B+pp+4,X,Z,-Y)
+                struct.pack_into('<I',c,B+h+16,0x7fffffff)   # the spot at the far end, behind the walls: its texture is now the solid one of the cores
                 continue
-            glow=k_==0; k_+=1; w=1. if glow else 1.7      # KH1's glow is a flat ribbon lying on its side, almost invisible from Sora's height: a full tube here. The two thin cores are wider
+            glow=k_==0; k_+=1; w=1. if glow else 1.7      # KH1's glow is a flat ribbon lying on its side, almost invisible from Sora's height: the same size both ways here. The two thin cores are wider
+            col=[(110,140,254),(210,200,254),(180,205,254)][k_-1]   # test 20: only two faint stripes were seen in the game. KH1's own colours are dim, and so are its textures (see beamtex)
             for pid,ps,ec,pp,uv in Q:
                 if pid in(212,215):
                     for i in range(ec):
                         X,Y,Z=u(c,B+pp+i*ps+4,'3f'); struct.pack_into('<3f',c,B+pp+i*ps+4,X*w,(X if glow else Z)*w,Y)
-                if pid==43: G=u(c,B+pp+4,'3H'); struct.pack_into('<3H',c,B+pp+4,*[min(0x7f00,int(v*(2.2 if glow else 1.3))) for v in G])
+                if pid==43: struct.pack_into('<3H',c,B+pp+4,*[v*128 for v in col])
+                if pid==219 and glow:                 # plain addition, as KH1 writes in the two cores
+                    v=u(c,B+pp+4+28,'I')[0]; assert v==0x200ff,hex(v); struct.pack_into('<I',c,B+pp+4+28,0x20048)
         assert k_==3
     # 115 blends with what is already in the alpha of the screen: in KH2 the laser rain only showed over the sphere (test 18). 113 is the plain additive one
     for h in u(c,B+el+4,f'{u(c,B+el)[0]}I'):
@@ -94,6 +96,12 @@ for di,(p,q) in enumerate(zip(x.dpd,ends)):
     etc=u(b,r,'4I'); first=min(o for l in L[1:] for o in l) if any(L[1:]) else len(b)
     assert max(L[0])<first; bounds=list(L[0])+[first]
     n=vram(b,L[1])
+    if di==dbeam[0] and SCN is None:   # beamtex: the clouds of the cores become solid, and the halo reaches a full tone at its centre (it only uses the dark half of its gradient)
+        for j_,t_ in enumerate(L[1][:2]):
+            w_,h_=u(b,t_+12,'2h'); P_=t_+32+w_*h_
+            for i_ in range(256):
+                R_,G_,B_,A_=b[P_+4*i_:P_+4*i_+4]; f_=(lambda v:int(130+v*.49)) if j_==0 else (lambda v:min(255,int(v*3)))
+                b[P_+4*i_:P_+4*i_+4]=bytes([f_(R_),f_(G_),f_(B_),128])
     if di==dbeam[0] and SCN is None:   # turnmodels: (x,y,z) -> (x,z,-y), vertices and normals
         assert len(L[0])==1
         for m_ in L[3]:

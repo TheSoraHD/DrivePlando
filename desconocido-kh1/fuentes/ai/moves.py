@@ -72,7 +72,17 @@ def BLADESOFF(o):                # blades last over several motions, so the AI e
         EFBLA = STOP(EFBLA); EFBLB = STOP(EFBLB); EFTRA = STOP(EFTRA); EFTRB = STOP(EFTRB)
         EFSHI = KILL(EFSHI)
 
+def DARKEN(o):                   # the room goes dark in the final attack, exactly as Roxas, Xigbar and others of KH2 do it
+    if DARK == 0:
+        DARK = light_new(0); light_flag(DARK, 1)
+    light_color(DARK, 60, 60, 60, 60.0)
+
+def LIGHTEN(o):
+    if DARK != 0: light_out(DARK, 30.0)
+    DARK = 0
+
 def ENDCHARGE(o):                # laser charge on the chest, light on the hand
+    LIGHTEN(o)
     if FX:
         EFHAN = STOP(EFHAN)
         EFCHA = FADE(EFCHA, 32.0); EFCHB = FADE(EFCHB, 32.0)
@@ -573,6 +583,7 @@ def BEAM_T(b):
 
 def LASER(o):                    # KH1 sub 9
     flag(o, 3)                   # no damage until it is over, as in KH1
+    DARKEN(o)
     motion_change(o[4], 237, 8.0)
     if FX:
         fx_bind(o, 30, 1, 0); EFCHA = fx_bind(o, 31, 1, 0)
