@@ -3,11 +3,56 @@ the camera jumps from card to card every 4 frames, as KH1's Move_blur does. Adds
 import struct,numpy as np
 from PIL import Image,ImageDraw,ImageFont
 K='/home/user/kh1boss/'
-LINES=['Vaya... Parece que tú también\neres especial.','Ese nombre me resulta familiar.','Me recuerdas a él.','Que no estás completo.','Eres un ser incompleto.','Permíteme...','...poner a prueba tu fuerza.',
- 'Impresionante.','Esto va a ser entretenido.','Por ahora, escapa\na tu comprensión.','Hasta que volvamos a vernos.','Yo solo soy...','...un cascarón vacío.']
-WH=['¿Quién eres?','especial','otro nombre','incompleto','corazón','¿Ansem?','la llave','vacío','me recuerdas a él','oscuridad','¿dónde?','un cascarón','luz','no estás completo','cuerpo','alma','nada','¿eres tú?','familiar','recuerdos',
- 'tu fuerza','puertas','silencio','otra mitad','¿por qué?','sin corazón','nadie','despierta','lejos','ese nombre','él','todavía no','existir','la nada']
+# KH1's own Spanish texts: SP_pc13_ard3ea.binl, 0x181-0x191 and 0x15e-0x17f
+LINES=['Uhm... Parece que tú también\neres especial.',
+ 'Me suena ese nombre.',
+ 'Me recuerdas a él.',
+ 'Que no estás completo.',
+ 'Te falta algo.',
+ 'Dame el gusto...',
+ 'de medir tus fuerzas.',
+ 'Impresionante.',
+ 'Va a ser muy divertido.',
+ 'Serías incapaz de entenderlo.\nDe momento.',
+ 'Hasta la próxima.',
+ 'Solo soy...',
+ 'un simple recipiente.']
+WH=['¡Claro que sí! ¡Hagámoslo!',
+ '¡Espera! ¿Qué es eso de ahí?',
+ 'Dicen que en la noche de\nla lluvia de meteoritos...',
+ '¡No, una cosa negra enorme me\nha tragado!',
+ 'Un fruto del paopu...',
+ '¿Entonces eres de otro mundo?',
+ '¿Qué? ¡Ni se te ocurra!',
+ 'Me alegro de que estés bien,\nKairi.',
+ 'La llave espada...',
+ '¿Los sincorazón?',
+ 'Quizá pueda encontrar a Riku\ny a Kairi...',
+ 'En todo caso, ella no es\nquien estáis buscando.',
+ '¡Este es el poder de la llave\nespada!',
+ 'Ahora entiendo eso de la\n"fuerza del corazón".',
+ '¡Eso, mis amigos!',
+ 'Siento lo que dije.',
+ 'Parece que no sales mucho,\n¿eh?',
+ 'Lo prometo.',
+ 'Estás loco. ¡Tarde o temprano\nse tragarán tu corazón!',
+ 'Por fin la he encontrado.',
+ 'Todavía no me lo creo.',
+ 'Conozco este sitio...',
+ 'No. No sin Kairi.',
+ 'Ahora sé que no necesito la\nllave espada.',
+ 'No necesito un arma.\n¡Mis amigos son mi poder!',
+ '¡Devuélvele su corazón!',
+ '¡No te llevarás el corazón\nde Kairi!',
+ 'Una llave espada que abre el\ncorazón de la gente... Quizá...',
+ '¿Qué... qué me pasa?',
+ 'Caigo... caigo... en la\noscuridad.',
+ 'Kairi... Gracias.',
+ 'Y ahora, a por Riku.',
+ 'Aunque nos separemos, nunca\nmás estaremos solos.',
+ 'No te preocupes. Lo haré. Te lo prometo.']
 POS=[(80,50),(230,-80),(-150,20),(-60,-110),(120,110),(-220,-40),(10,80),(200,20),(80,-40),(-200,100),(-100,-60),(180,-120),(30,-10),(-240,60),(160,-130),(-40,130),(100,0),(-180,-100),(220,70),(-90,40),(0,-70),(170,90),(-210,0),(60,-140),(-130,120),(210,-110),(-20,30),(140,60),(-230,-70),(90,-90),(-70,100),(-160,-20),(40,140),(0,0)]
+POS=[(x,y) for (x,_),y in zip(POS,(50,-80,-20,110,-50,60,-90,20,-40,-10,-120,70,-70,-20,-130,30,80,-90,-110,10,-120,90,-80,0,-130,70,-70,100,-110,40,-80,70,-120,-10))]   # heights as in KH1's script
 MOVE=[(0,3),(1,-4),(2,4),(-1,-8),(4,-2),(-1,4),(6,-2),(-1,2),(1,-4),(2,4),(10,-8),(2,-2),(-1,4),(6,-2),(-1,2),(3,-4),(7,2),(-1,0),(8,-4),(1,4)]
 NV=6; D=1000.; H0=2*D*np.tan(np.radians(41/2)); W0=H0*16/9; F=lambda s:ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Medium.otf',s)
 SX,SY=2600.,1500.; BASE=(0.,-20000.,0.)   # raw coordinates (y down): 20000 above the room
@@ -17,12 +62,13 @@ def wcard(n): return at(6+1+n%6,n//6)       # whisper stills
 def camera(c): return (c[0],c[1],c[2]-D),c      # looks along raw +z
 def blurred(txt,size,w,h,steps,q=2):
     """KH1's blur mixes every picture with the previous one, moved by a few pixels of a 512 wide screen"""
-    im=Image.new('L',(w,h)); d=ImageDraw.Draw(im); d.multiline_text((w/2,h/2),txt,255,F(size),anchor='mm',align='center',spacing=size*.15); T=np.asarray(im,float); A=T*0; out=[]; E=np.zeros_like(T); E[14:-14,24:-24]=1
+    im=Image.new('L',(w,h)); d=ImageDraw.Draw(im); tw=d.multiline_textbbox((0,0),txt,F(size))[2]; size=int(size*min(1,(w-130)/tw)); WIDTH[txt]=min(tw,w-130)/w; d.multiline_text((w/2,h/2),txt,255,F(size),anchor='mm',align='center',spacing=size*.15); T=np.asarray(im,float); A=T*0; out=[]; E=np.zeros_like(T); E[14:-14,24:-24]=1
     for k in range(steps):
         dx,dy=MOVE[k%20]; 
         for _ in range(4): A=np.maximum(T*.8,.86*np.roll(A,(round(dy*q*.8),round(dx*q*.8)),(0,1))*E) if k or _ else T
         out.append(np.clip(A*.9+T*.25,0,255))
     return out
+WIDTH={}
 CW,CH=1024,192; AW=4096
 def atlases():
     A=np.zeros((4096,AW)); uv={}
@@ -49,7 +95,7 @@ def build():
     for s in range(NW):
         c=wcard(s); black(n,c); px=W0/682
         for i in range(max(0,s-4),min(s,34)):
-            x,y=uw[i,(s-i)%2]; X,Y=POS[i]; tris.extend((n+1,t) for t in quad((c[0]+X*px,c[1]+Y*px,c[2]),cw*.8,ch*.8,(x+e)/AW,(y+e)/4096,(x+CW-e)/AW,(y+CH-e)/4096,-(i-s+5)*.5-.5))
+            x,y=uw[i,(s-i)%2]; X,Y=POS[i]; lim=320-WIDTH[WH[i]]*.608*341; X=max(-lim,min(lim,X)); tris.extend((n+1,t) for t in quad((c[0]+X*px,c[1]+Y*px,c[2]),cw*.8,ch*.8,(x+e)/AW,(y+e)/4096,(x+CW-e)/AW,(y+CH-e)/4096,-(i-s+5)*.5-.5))
     O=K+'room14/'; f=open(O+'room.bin','wb'); f.write(struct.pack('<I',n+2)+b[4:4+16*n]+struct.pack('<8i',512,512,0,1,512,512,1,1)+struct.pack('<I',k+len(tris))+b[o:])
     for m,t in tris:
         f.write(struct.pack('<i',m)); 

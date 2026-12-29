@@ -72,6 +72,12 @@ assets:
 - name: 00battle.bin
   method: binarc
   source:
+  - name: atkp
+    method: listpatch
+    type: List
+    source:
+    - name: files/obj/B_EX3010-atkp.yml
+      type: atkp
   - name: fmlv
     method: listpatch
     type: List

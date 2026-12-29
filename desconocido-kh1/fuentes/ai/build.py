@@ -97,5 +97,8 @@ s=s.replace('WorkSize: 4208','WorkSize: 4284'); s=s.rstrip()+'\nWPHASE:\n resb 4
 ins('TR0',' popToSp 0\n',''.join(f' pushImm 0\n popToWp {w}\n' for w in('WPHASE','WCOUNT','WSTEP','WGRAB','WHIDE','WRESTM','WRESTT','WMAGN','WEFA','WEFB','WEFC','WEFD','WEFE','WEFF','WEFG','WEFH','WEFI','WEFJ','WEFK')))
 s=s.replace('- Key: 16\n  Addr: TR16\n','').replace('Name: n_ex940_btl','Name: b_ex3010')
 assert s.count(' pushImm 130\n')==1; s=s.replace(' pushImm 130\n',' pushImm 252\n')
+# the command that breaks free of the grab: (player, command, target), as in B_EX390
+s=s.replace('- Key: 1\n  Addr: TR1\n','- Key: 11\n  Addr: TR11\n- Key: 1\n  Addr: TR1\n'); assert 'TR11' in s
+s=s.replace('\nTR1:','\nTR11:\n popToSp 0\n popToSp 4\n popToSp 8\n pushFromFSp 4\n pushImm 672\n sub\n eqz\n jz TR11E\n pushImm 0\n popToWp WGRAB\nTR11E:\n ret\nTR1:',1)
 s=re.sub(r'; codeRevealer:.*','; codeRevealer: ',s)
 open('/home/user/kh1boss/ai/B_EX3010_b_ex.bdscript','w').write(s)

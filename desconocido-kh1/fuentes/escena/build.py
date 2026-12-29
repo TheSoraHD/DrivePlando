@@ -86,7 +86,7 @@ def defeat():
     s.cam(37); s.so(-650,m='EEX00016A',loop=(12,52)); s.off(2,True); s.al(32,128,12); W(45)
     s.cam(38); s.so(-700); W(30); s.cam(39); s.bat(-535,127); W(80)
     s.line(9); s.cam(40); s.bat(-535,90); s.boss(M3,0,after=IDLE); s.back(); W(88)
-    s.line(10); s.cam(41,.8); s.so(-700,0,90); s.back(); W(20); s.say(70,'¡Espera! ¿Qué eres?'); W(68)
+    s.line(10); s.cam(41,.8); s.so(-700,0,90); s.back(); W(20); s.say(70,'¡Espera! ¿Quién eres?...'); W(68)
     s.al(128,64,20); s.on(2,0); W(20); s.cam(42); s.off(2); W(50)
     s.line(11); s.cam(43,.8); s.al(64,96,1); s.so(-710,0,90); s.back(); W(50)
     s.cam(44,.6); s.bat(-485,90); s.al(96,0,75); s.on(2,0); W(165)

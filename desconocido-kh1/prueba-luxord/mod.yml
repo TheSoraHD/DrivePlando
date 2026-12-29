@@ -210,6 +210,15 @@ assets:
     source:
     - name: files/msg/eh.yml
       language: en
+- name: 00battle.bin
+  method: binarc
+  source:
+  - name: atkp
+    type: List
+    method: listpatch
+    source:
+    - name: files/atkp.yml
+      type: atkp
 - name: event/effect/eh_event_609.pax
   method: copy
   source:
