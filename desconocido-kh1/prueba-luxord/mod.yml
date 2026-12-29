@@ -1,0 +1,274 @@
+title: "Desconocido de KH1: prueba en el combate de Luxord"
+originalAuthor: "Svenchu"
+assets:
+- name: ard/us/eh14.ard
+  method: binarc
+  multi:
+  - name: ard/jp/eh14.ard
+  - name: ard/fr/eh14.ard
+  - name: ard/gr/eh14.ard
+  - name: ard/it/eh14.ard
+  - name: ard/sp/eh14.ard
+  - name: ard/uk/eh14.ard
+  source:
+  - name: b_80
+    type: AreaDataSpawn
+    method: spawnpoint
+    source:
+    - name: files/ard/eh14/b_80.yml
+  - name: b_40
+    type: AreaDataSpawn
+    method: spawnpoint
+    source:
+    - name: files/ard/eh14/b_40.yml
+- name: msn/jp/EH14_MS103.bar
+  method: copy
+  multi:
+  - name: msn/us/EH14_MS103.bar
+  - name: msn/fr/EH14_MS103.bar
+  - name: msn/gr/EH14_MS103.bar
+  - name: msn/it/EH14_MS103.bar
+  - name: msn/sp/EH14_MS103.bar
+  - name: msn/uk/EH14_MS103.bar
+  source:
+  - name: files/msn/EH14_MS103.bar
+- name: map/jp/eh14.map
+  method: copy
+  multi:
+  - name: map/us/eh14.map
+  - name: map/fr/eh14.map
+  - name: map/gr/eh14.map
+  - name: map/it/eh14.map
+  - name: map/sp/eh14.map
+  - name: map/uk/eh14.map
+  - name: map/eh14.map
+  source:
+  - name: files/map/eh14.map
+- name: remastered/map/jp/eh14.map/-0.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-0.png
+  - name: remastered/map/fr/eh14.map/-0.png
+  - name: remastered/map/gr/eh14.map/-0.png
+  - name: remastered/map/it/eh14.map/-0.png
+  - name: remastered/map/sp/eh14.map/-0.png
+  - name: remastered/map/uk/eh14.map/-0.png
+  - name: remastered/map/eh14.map/-0.png
+  source:
+  - name: files/remastered/map/-0.png
+- name: remastered/map/jp/eh14.map/-1.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-1.png
+  - name: remastered/map/fr/eh14.map/-1.png
+  - name: remastered/map/gr/eh14.map/-1.png
+  - name: remastered/map/it/eh14.map/-1.png
+  - name: remastered/map/sp/eh14.map/-1.png
+  - name: remastered/map/uk/eh14.map/-1.png
+  - name: remastered/map/eh14.map/-1.png
+  source:
+  - name: files/remastered/map/-1.png
+- name: remastered/map/jp/eh14.map/-2.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-2.png
+  - name: remastered/map/fr/eh14.map/-2.png
+  - name: remastered/map/gr/eh14.map/-2.png
+  - name: remastered/map/it/eh14.map/-2.png
+  - name: remastered/map/sp/eh14.map/-2.png
+  - name: remastered/map/uk/eh14.map/-2.png
+  - name: remastered/map/eh14.map/-2.png
+  source:
+  - name: files/remastered/map/-2.png
+- name: remastered/map/jp/eh14.map/-3.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-3.png
+  - name: remastered/map/fr/eh14.map/-3.png
+  - name: remastered/map/gr/eh14.map/-3.png
+  - name: remastered/map/it/eh14.map/-3.png
+  - name: remastered/map/sp/eh14.map/-3.png
+  - name: remastered/map/uk/eh14.map/-3.png
+  - name: remastered/map/eh14.map/-3.png
+  source:
+  - name: files/remastered/map/-3.png
+- name: remastered/map/jp/eh14.map/-4.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-4.png
+  - name: remastered/map/fr/eh14.map/-4.png
+  - name: remastered/map/gr/eh14.map/-4.png
+  - name: remastered/map/it/eh14.map/-4.png
+  - name: remastered/map/sp/eh14.map/-4.png
+  - name: remastered/map/uk/eh14.map/-4.png
+  - name: remastered/map/eh14.map/-4.png
+  source:
+  - name: files/remastered/map/-4.png
+- name: remastered/map/jp/eh14.map/-5.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-5.png
+  - name: remastered/map/fr/eh14.map/-5.png
+  - name: remastered/map/gr/eh14.map/-5.png
+  - name: remastered/map/it/eh14.map/-5.png
+  - name: remastered/map/sp/eh14.map/-5.png
+  - name: remastered/map/uk/eh14.map/-5.png
+  - name: remastered/map/eh14.map/-5.png
+  source:
+  - name: files/remastered/map/-5.png
+- name: remastered/map/jp/eh14.map/-6.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-6.png
+  - name: remastered/map/fr/eh14.map/-6.png
+  - name: remastered/map/gr/eh14.map/-6.png
+  - name: remastered/map/it/eh14.map/-6.png
+  - name: remastered/map/sp/eh14.map/-6.png
+  - name: remastered/map/uk/eh14.map/-6.png
+  - name: remastered/map/eh14.map/-6.png
+  source:
+  - name: files/remastered/map/-6.png
+- name: remastered/map/jp/eh14.map/-7.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-7.png
+  - name: remastered/map/fr/eh14.map/-7.png
+  - name: remastered/map/gr/eh14.map/-7.png
+  - name: remastered/map/it/eh14.map/-7.png
+  - name: remastered/map/sp/eh14.map/-7.png
+  - name: remastered/map/uk/eh14.map/-7.png
+  - name: remastered/map/eh14.map/-7.png
+  source:
+  - name: files/remastered/map/-7.png
+- name: remastered/map/jp/eh14.map/-8.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-8.png
+  - name: remastered/map/fr/eh14.map/-8.png
+  - name: remastered/map/gr/eh14.map/-8.png
+  - name: remastered/map/it/eh14.map/-8.png
+  - name: remastered/map/sp/eh14.map/-8.png
+  - name: remastered/map/uk/eh14.map/-8.png
+  - name: remastered/map/eh14.map/-8.png
+  source:
+  - name: files/remastered/map/-8.png
+- name: remastered/map/jp/eh14.map/-9.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-9.png
+  - name: remastered/map/fr/eh14.map/-9.png
+  - name: remastered/map/gr/eh14.map/-9.png
+  - name: remastered/map/it/eh14.map/-9.png
+  - name: remastered/map/sp/eh14.map/-9.png
+  - name: remastered/map/uk/eh14.map/-9.png
+  - name: remastered/map/eh14.map/-9.png
+  source:
+  - name: files/remastered/map/-9.png
+- name: remastered/map/jp/eh14.map/-10.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-10.png
+  - name: remastered/map/fr/eh14.map/-10.png
+  - name: remastered/map/gr/eh14.map/-10.png
+  - name: remastered/map/it/eh14.map/-10.png
+  - name: remastered/map/sp/eh14.map/-10.png
+  - name: remastered/map/uk/eh14.map/-10.png
+  - name: remastered/map/eh14.map/-10.png
+  source:
+  - name: files/remastered/map/-10.png
+- name: remastered/map/jp/eh14.map/-11.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-11.png
+  - name: remastered/map/fr/eh14.map/-11.png
+  - name: remastered/map/gr/eh14.map/-11.png
+  - name: remastered/map/it/eh14.map/-11.png
+  - name: remastered/map/sp/eh14.map/-11.png
+  - name: remastered/map/uk/eh14.map/-11.png
+  - name: remastered/map/eh14.map/-11.png
+  source:
+  - name: files/remastered/map/-11.png
+- name: remastered/map/jp/eh14.map/-12.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-12.png
+  - name: remastered/map/fr/eh14.map/-12.png
+  - name: remastered/map/gr/eh14.map/-12.png
+  - name: remastered/map/it/eh14.map/-12.png
+  - name: remastered/map/sp/eh14.map/-12.png
+  - name: remastered/map/uk/eh14.map/-12.png
+  - name: remastered/map/eh14.map/-12.png
+  source:
+  - name: files/remastered/map/-12.png
+- name: remastered/map/jp/eh14.map/-13.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-13.png
+  - name: remastered/map/fr/eh14.map/-13.png
+  - name: remastered/map/gr/eh14.map/-13.png
+  - name: remastered/map/it/eh14.map/-13.png
+  - name: remastered/map/sp/eh14.map/-13.png
+  - name: remastered/map/uk/eh14.map/-13.png
+  - name: remastered/map/eh14.map/-13.png
+  source:
+  - name: files/remastered/map/-13.png
+- name: remastered/map/jp/eh14.map/-14.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-14.png
+  - name: remastered/map/fr/eh14.map/-14.png
+  - name: remastered/map/gr/eh14.map/-14.png
+  - name: remastered/map/it/eh14.map/-14.png
+  - name: remastered/map/sp/eh14.map/-14.png
+  - name: remastered/map/uk/eh14.map/-14.png
+  - name: remastered/map/eh14.map/-14.png
+  source:
+  - name: files/remastered/map/-14.png
+- name: remastered/map/jp/eh14.map/-15.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-15.png
+  - name: remastered/map/fr/eh14.map/-15.png
+  - name: remastered/map/gr/eh14.map/-15.png
+  - name: remastered/map/it/eh14.map/-15.png
+  - name: remastered/map/sp/eh14.map/-15.png
+  - name: remastered/map/uk/eh14.map/-15.png
+  - name: remastered/map/eh14.map/-15.png
+  source:
+  - name: files/remastered/map/-15.png
+- name: remastered/map/jp/eh14.map/-16.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-16.png
+  - name: remastered/map/fr/eh14.map/-16.png
+  - name: remastered/map/gr/eh14.map/-16.png
+  - name: remastered/map/it/eh14.map/-16.png
+  - name: remastered/map/sp/eh14.map/-16.png
+  - name: remastered/map/uk/eh14.map/-16.png
+  - name: remastered/map/eh14.map/-16.png
+  source:
+  - name: files/remastered/map/-16.png
+- name: remastered/map/jp/eh14.map/-17.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-17.png
+  - name: remastered/map/fr/eh14.map/-17.png
+  - name: remastered/map/gr/eh14.map/-17.png
+  - name: remastered/map/it/eh14.map/-17.png
+  - name: remastered/map/sp/eh14.map/-17.png
+  - name: remastered/map/uk/eh14.map/-17.png
+  - name: remastered/map/eh14.map/-17.png
+  source:
+  - name: files/remastered/map/-17.png
+- name: remastered/map/jp/eh14.map/-18.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-18.png
+  - name: remastered/map/fr/eh14.map/-18.png
+  - name: remastered/map/gr/eh14.map/-18.png
+  - name: remastered/map/it/eh14.map/-18.png
+  - name: remastered/map/sp/eh14.map/-18.png
+  - name: remastered/map/uk/eh14.map/-18.png
+  - name: remastered/map/eh14.map/-18.png
+  source:
+  - name: files/remastered/map/-18.png

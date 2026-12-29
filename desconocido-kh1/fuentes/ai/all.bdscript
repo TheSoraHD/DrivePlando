@@ -1,0 +1,6596 @@
+---
+WorkSize: 4268
+StackSize: 512
+TempSize: 512
+Triggers:
+- Key: 1
+  Addr: TR1
+- Key: 0
+  Addr: TR0
+Name: b_ex3010
+
+---
+; codeLabels: 
+; codeRevealer: 
+ section .text
+TR16:
+ popToSp 0
+ popToSp 4
+ popToSp 8
+ pushFromFSp 4
+ dup 
+ pushImm 9
+ sub 
+ jz L43
+ jmp L54
+L43:
+ pushFromFSp 8
+ pushFromFSp 0
+ pushImm 1
+ gosub 8, L96
+ jmp L94
+L54:
+ dup 
+ pushImm 10
+ sub 
+ jz L63
+ jmp L74
+L63:
+ pushFromFSp 8
+ pushFromFSp 0
+ pushImm 0
+ gosub 8, L96
+ jmp L94
+L74:
+ dup 
+ pushImm 11
+ sub 
+ jz L83
+ jmp L94
+L83:
+ pushFromFSp 8
+ pushFromFSp 0
+ pushImm 0
+ gosub 8, L96
+ jmp L94
+L94:
+ drop 
+ ret 
+L96:
+ popToSp 0
+ popToSp 4
+ popToSp 8
+ pushImm 68
+ pushImm L133
+ pushFromFSp 8
+ gosub 8, L1289
+ popToSp 12
+ pushFromFSp 12
+ pushImm 16
+ add 
+ pushFromFSp 4
+ memcpy 0
+ pushFromFSp 12
+ pushImm 64
+ add 
+ pushFromFSp 0
+ memcpy 0
+ ret 
+D133:
+L133:
+ popToSp 0
+ pushFromFSp 0
+ gosub 4, L148
+ pushFromFSp 0
+ gosub 4, L189
+ pushFromFSp 0
+ gosub 4, L1221
+ ret 
+L148:
+ popToSp 0
+ pushFromFSp 0
+ gosub 4, L155
+ ret 
+L155:
+ popToSp 0
+ pushFromFSpVal 16
+ pushImm 0
+ sub 
+ neqz 
+ dup 
+ jz L172
+ pushFromFSpVal 16
+ syscall 0, 50 ; trap_effect_is_active (1 in, 1 out)
+ eqzv 
+L172:
+ jz L188
+ pushFromFSpVal 16
+ syscall 0, 53 ; trap_effect_pos (1 in, 1 out)
+ memcpyToSp 16, 16
+ pushFromPSp 16
+ memcpyToSpVal 16, 32
+ jmp L188
+L188:
+ ret 
+L189:
+ popToSp 0
+ syscall 2, 67 ; trap_attack_new_combo_group (0 in, 1 out)
+ popToSp 4
+ pushFromPSp 16
+ pushImmf 0
+ pushImmf -1
+ pushImmf 0
+ pushImmf 1
+ gosub 16, L393
+ pushImmf 0
+ popToSp 8
+ pushImm 0
+ popToSp 12
+L221:
+ pushFromFSpVal 16
+ syscall 0, 50 ; trap_effect_is_active (1 in, 1 out)
+ jz L392
+ pushFromFSp 8
+ pushImmf 0
+ subf 
+ infoezf 
+ jz L382
+ pushFromPSpVal 0
+ syscall 1, 201 ; trap_obj_dir (1 in, 1 out)
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 32
+ pushFromFSpVal 64
+ jz L259
+ pushImm 0
+ popToSpVal 64
+ jmp L343
+L259:
+ pushFromPSp 16
+ pushFromPSpVal 0
+ syscall 1, 201 ; trap_obj_dir (1 in, 1 out)
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ syscall 0, 82 ; trap_vector_outer_product (2 in, 1 out)
+ memcpyToSp 16, 64
+ pushFromPSp 64
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ syscall 0, 7 ; trap_vector_normalize (1 in, 1 out)
+ drop 
+ pushFromPSpVal 0
+ syscall 1, 201 ; trap_obj_dir (1 in, 1 out)
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ pushFromPSp 32
+ pushImmf -1.047198
+ pushImmf -0.523599
+ syscall 0, 18 ; trap_random_range (2 in, 1 out)
+ syscall 0, 83 ; trap_vector_rot (3 in, 1 out)
+ memcpyToSp 16, 64
+ pushFromPSp 64
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ pushFromPSpVal 0
+ syscall 1, 201 ; trap_obj_dir (1 in, 1 out)
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ pushImmf -1.570796
+ pushImmf 1.570796
+ syscall 0, 18 ; trap_random_range (2 in, 1 out)
+ syscall 0, 83 ; trap_vector_rot (3 in, 1 out)
+ memcpyToSp 16, 64
+ pushFromPSp 64
+ memcpyToSp 16, 32
+L343:
+ pushFromPSpVal 0
+ pushFromFSpVal 16
+ pushFromPSp 32
+ pushFromFSp 4
+ gosub 16, L420
+ drop 
+ pushFromFSp 12
+ pushImm 1
+ add 
+ popToSp 12
+ pushImm 2
+ pushFromFSp 12
+ sub 
+ info 
+ jz L375
+ jmp L392
+L373:
+ jmp L375
+L375:
+ pushImmf 2
+ popToSp 8
+ jmp L382
+L382:
+ pushFromFSp 8
+ syscall 0, 3 ; trap_frametime (0 in, 1 out)
+ subf 
+ popToSp 8
+ halt 
+ jmp L221
+L392:
+ ret 
+L393:
+ popToSp 4
+ popToSp 8
+ popToSp 12
+ popToSp 16
+ popToSp 0
+ pushFromFSp 16
+ popToSpVal 0
+ pushFromFSp 12
+ popToSpVal 4
+ pushFromFSp 8
+ popToSpVal 8
+ pushFromFSp 4
+ popToSpVal 12
+ ret 
+L420:
+ popToSp 0
+ popToSp 4
+ popToSp 8
+ popToSp 12
+ pushImm 112
+ pushImm L459
+ pushFromFSp 12
+ pushFromFSp 8
+ gosub 8, L1232
+ popToSp 16
+ pushFromFSp 16
+ pushFromFSp 4
+ pushImm 0
+ pushFromFSp 0
+ pushImm -1
+ gosub 8, L1414
+ pushFromFSp 16
+ ret 
+L459:
+ popToSp 0
+ pushFromFSp 0
+ gosub 4, L474
+ pushFromFSp 0
+ gosub 4, L541
+ pushFromFSp 0
+ gosub 4, L1153
+ ret 
+L474:
+ popToSp 0
+ pushFromFSpVal 104
+ pushImm 0
+ sub 
+ msbi 
+ jz L519
+ pushFromPSpVal 80
+ pushImmf 1
+ pushImmf 0
+ pushImmf 0
+ pushImmf 0
+ gosub 4, L393
+ pushFromPSpVal 0
+ pushFromFSpVal 104
+ pushFromPSpVal 80
+ syscall 1, 83 ; trap_obj_apply_bone_matrix (3 in, 1 out)
+ memcpyToSp 16, 16
+ pushFromPSp 16
+ memcpyToSpVal 16, 80
+ jmp L519
+L519:
+ pushFromFSp 0
+ gosub 4, L524
+ ret 
+L524:
+ popToSp 0
+ pushFromFSp 0
+ gosub 4, L155
+ pushImm 0
+ popToSpVal 64
+ pushImm 0
+ popToSpVal 68
+ ret 
+L541:
+ popToSp 0
+ pushFromPSpVal 0
+ pushImm 13
+ pushImm 0
+ pushImm 0
+ syscall 1, 21 ; trap_obj_effect_start (4 in, 1 out)
+ popToSpVal 64
+ pushFromPSpVal 0
+ pushImm 1601
+ pushFromFSpVal 96
+ pushFromFSpVal 100
+ syscall 2, 10 ; trap_attack_new (4 in, 1 out)
+ popToSpVal 68
+ pushFromFSpVal 108
+ jz L590
+ pushFromFSpVal 68
+ pushFromPSpVal 0
+ syscall 1, 88 ; trap_obj_target_pos (1 in, 1 out)
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ syscall 2, 12 ; trap_attack_set_pos (2 in, 0 out)
+ jmp L590
+L590:
+ pushFromFSp 0
+ gosub 8, L754
+ pushFromFSpVal 68
+ pushImm 0
+ sub 
+ neqz 
+ dup 
+ jz L609
+ pushFromFSpVal 68
+ syscall 2, 39 ; trap_attack_is_reflect (1 in, 1 out)
+ eqzv 
+L609:
+ dup 
+ jz L621
+ pushImm 1601
+ pushImm 0
+ sub 
+ msbi 
+ eqzv 
+L621:
+ jz L693
+ pushFromFSpVal 68
+ syscall 2, 44 ; trap_attack_reflecter (1 in, 1 out)
+ memcpyToSp 16, 20
+ pushFromPSp 20
+ memcpyToSp 16, 4
+ pushFromFSp 0
+ gosub 8, L694
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ memcpyToSpVal 16, 80
+ pushFromPSpVal 0
+ pushImm 13
+ pushImm 0
+ pushImm 0
+ syscall 1, 21 ; trap_obj_effect_start (4 in, 1 out)
+ popToSpVal 64
+ pushFromPSp 4
+ pushImm 1601
+ pushImm -1
+ pushFromFSpVal 100
+ syscall 2, 10 ; trap_attack_new (4 in, 1 out)
+ popToSpVal 68
+ pushFromFSpVal 68
+ pushFromPSpVal 0
+ syscall 2, 22 ; trap_attack_set_obj_pax (2 in, 0 out)
+ pushFromPSp 4
+ memcpyToSpVal 16, 0
+ pushFromFSp 0
+ gosub 8, L754
+ jmp L693
+L693:
+ ret 
+L694:
+ popToSp 0
+ pushFromFSpVal 48
+ syscall 1, 132 ; trap_target_free (1 in, 0 out)
+ pushFromFSpVal 68
+ syscall 2, 44 ; trap_attack_reflecter (1 in, 1 out)
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ syscall 2, 23 ; trap_btlobj_target (1 in, 1 out)
+ syscall 1, 131 ; trap_target_dup (1 in, 1 out)
+ popToSpVal 48
+ pushFromFSpVal 48
+ syscall 1, 140 ; trap_target_is_exist (1 in, 1 out)
+ eqz 
+ jz L730
+ pushFromFSpVal 48
+ pushFromPSpVal 0
+ syscall 1, 160 ; trap_target_set_obj (2 in, 0 out)
+ jmp L730
+L730:
+ pushFromFSpVal 68
+ syscall 2, 43 ; trap_attack_get_reflect_vector (1 in, 1 out)
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ memcpyToSp 16, 16
+ pushFromFSpVal 68
+ syscall 2, 13 ; trap_attack_free (1 in, 0 out)
+ pushImm 0
+ popToSpVal 68
+ pushFromPSp 16
+ ret 
+L754:
+ popToSp 0
+ pushFromFSpVal 68
+ pushImmf 50
+ pushImmf 0
+ syscall 2, 11 ; trap_attack_set_radius (3 in, 0 out)
+ pushImmf 40
+ popToSp 12
+ pushImmf 0.034907
+ popToSp 8
+ pushImmf 2
+ popToSp 4
+ pushImmf 2
+ pushImmf 0
+ subf 
+ infoezf 
+ popToSp 48
+ pushFromFSp 0
+ pushFromPSpVal 32
+ gosub 16, L1025
+ pushFromFSpVal 64
+ pushFromPSpVal 80
+ syscall 0, 41 ; trap_effect_set_dir (2 in, 0 out)
+ halt 
+ pushImmf 180
+ popToSp 16
+L809:
+ pushFromFSpVal 64
+ syscall 0, 50 ; trap_effect_is_active (1 in, 1 out)
+ jz L1024
+ pushFromFSpVal 68
+ syscall 2, 14 ; trap_attack_is_hit (1 in, 1 out)
+ jz L834
+ pushFromFSpVal 64
+ syscall 0, 51 ; trap_effect_kill (1 in, 0 out)
+ pushImm 0
+ popToSpVal 64
+ jmp L1024
+L832:
+ jmp L834
+L834:
+ pushFromFSp 48
+ dup 
+ jz L844
+ pushFromFSpVal 48
+ syscall 1, 140 ; trap_target_is_exist (1 in, 1 out)
+ eqzv 
+L844:
+ jz L895
+ pushFromFSpVal 48
+ syscall 1, 120 ; trap_target_pos (1 in, 1 out)
+ memcpyToSp 16, 64
+ pushFromPSp 64
+ pushFromPSpVal 32
+ syscall 0, 5 ; trap_vector_sub (2 in, 1 out)
+ memcpyToSp 16, 80
+ pushFromPSp 80
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ syscall 0, 6 ; trap_vector_len (1 in, 1 out)
+ pushImmf 600
+ subf 
+ infzf 
+ jz L885
+ pushImm 0
+ popToSp 48
+ jmp L893
+L885:
+ pushFromPSpVal 80
+ pushFromPSp 32
+ pushFromFSp 8
+ syscall 0, 46 ; trap_vector_homing (3 in, 0 out)
+L893:
+ jmp L895
+L895:
+ pushFromPSpVal 32
+ pushFromPSpVal 80
+ pushFromFSp 12
+ syscall 0, 45 ; trap_vector_addf (3 in, 0 out)
+ pushFromFSp 0
+ pushFromPSpVal 32
+ gosub 16, L1025
+ pushFromFSpVal 64
+ pushFromPSpVal 80
+ syscall 0, 41 ; trap_effect_set_dir (2 in, 0 out)
+ halt 
+ pushFromFSp 12
+ pushImmf -4
+ syscall 0, 3 ; trap_frametime (0 in, 1 out)
+ mulf 
+ pushImmf 30
+ gosub 16, L1069
+ popToSp 12
+ pushFromFSp 48
+ jz L952
+ pushFromFSp 8
+ pushImmf 0.001745
+ syscall 0, 3 ; trap_frametime (0 in, 1 out)
+ mulf 
+ pushImmf 0.087266
+ gosub 16, L1069
+ popToSp 8
+ jmp L986
+L952:
+ pushFromFSp 4
+ pushImmf 0
+ subf 
+ supzf 
+ jz L986
+ pushFromFSp 4
+ syscall 0, 3 ; trap_frametime (0 in, 1 out)
+ subf 
+ popToSp 4
+ pushFromFSp 4
+ pushImmf 0
+ subf 
+ infoezf 
+ jz L984
+ pushImm 1
+ popToSp 48
+ jmp L984
+L984:
+ jmp L986
+L986:
+ pushFromFSp 16
+ pushImmf 0
+ subf 
+ supzf 
+ jz L1022
+ pushFromFSp 16
+ syscall 0, 3 ; trap_frametime (0 in, 1 out)
+ subf 
+ popToSp 16
+ pushFromFSp 16
+ pushImmf 0
+ subf 
+ infoezf 
+ jz L1020
+ pushFromFSpVal 64
+ pushImmf 12
+ gosub 16, L1124
+ jmp L1020
+L1020:
+ jmp L1022
+L1022:
+ jmp L809
+L1024:
+ ret 
+L1025:
+ popToSp 4
+ popToSp 0
+ pushFromFSp 4
+ memcpyToSpVal 16, 32
+ pushFromFSpVal 64
+ pushImm 0
+ sub 
+ neqz 
+ jz L1051
+ pushFromFSpVal 64
+ pushFromFSp 4
+ syscall 0, 38 ; trap_effect_set_pos (2 in, 0 out)
+ jmp L1051
+L1051:
+ pushFromFSpVal 68
+ pushImm 0
+ sub 
+ neqz 
+ jz L1068
+ pushFromFSpVal 68
+ pushFromFSp 4
+ syscall 2, 12 ; trap_attack_set_pos (2 in, 0 out)
+ jmp L1068
+L1068:
+ ret 
+L1069:
+ popToSp 0
+ popToSp 4
+ popToSp 8
+ pushFromFSp 8
+ pushFromFSp 4
+ addf 
+ popToSp 8
+ pushFromFSp 4
+ pushImmf 0
+ subf 
+ infzf 
+ jz L1107
+ pushFromFSp 8
+ pushFromFSp 0
+ subf 
+ infzf 
+ jz L1105
+ pushFromFSp 0
+ popToSp 8
+ jmp L1105
+L1105:
+ jmp L1121
+L1107:
+ pushFromFSp 8
+ pushFromFSp 0
+ subf 
+ supzf 
+ jz L1121
+ pushFromFSp 0
+ popToSp 8
+ jmp L1121
+L1121:
+ pushFromFSp 8
+ ret 
+L1124:
+ popToSp 4
+ popToSp 0
+ pushFromFSp 4
+ pushImmf 0
+ subf 
+ supoezf 
+ jz L1148
+ pushFromFSp 0
+ pushFromFSp 4
+ pushImm 0
+ syscall 0, 52 ; trap_effect_fadeout (3 in, 0 out)
+ jmp L1152
+L1148:
+ pushFromFSp 0
+ syscall 0, 44 ; trap_effect_loop_end (1 in, 0 out)
+L1152:
+ ret 
+L1153:
+ popToSp 0
+ pushFromFSp 0
+ gosub 4, L1164
+ pushFromFSp 0
+ gosub 4, L1221
+ ret 
+L1164:
+ popToSp 0
+ pushFromFSp 0
+ gosub 4, L1175
+ pushFromFSp 0
+ gosub 4, L1198
+ ret 
+L1175:
+ popToSp 0
+ pushFromFSpVal 64
+ pushImm 0
+ sub 
+ neqz 
+ jz L1197
+ pushFromFSpVal 64
+ syscall 0, 51 ; trap_effect_kill (1 in, 0 out)
+ pushImm 0
+ popToSpVal 64
+ jmp L1197
+L1197:
+ ret 
+L1198:
+ popToSp 0
+ pushFromFSpVal 68
+ pushImm 0
+ sub 
+ neqz 
+ jz L1220
+ pushFromFSpVal 68
+ syscall 2, 13 ; trap_attack_free (1 in, 0 out)
+ pushImm 0
+ popToSpVal 68
+ jmp L1220
+L1220:
+ ret 
+L1221:
+ popToSp 0
+ pushFromFSpVal 48
+ syscall 1, 132 ; trap_target_free (1 in, 0 out)
+ pushFromFSp 0
+ syscall 0, 48 ; trap_memory_free (1 in, 0 out)
+ ret 
+L1232:
+ popToSp 0
+ popToSp 4
+ popToSp 8
+ popToSp 12
+ pushFromFSp 12
+ pushFromFSp 8
+ pushFromFSp 4
+ pushFromFSp 0
+ gosub 8, L1259
+ popToSp 16
+ pushFromFSp 16
+ gosub 8, L1364
+ pushFromFSp 16
+ ret 
+L1259:
+ popToSp 0
+ popToSp 4
+ popToSp 8
+ popToSp 12
+ pushFromFSp 12
+ pushFromFSp 8
+ pushFromFSp 4
+ gosub 8, L1289
+ popToSp 16
+ pushFromFSp 16
+ pushImm 16
+ add 
+ pushFromFSp 0
+ memcpy 0
+ pushFromFSp 16
+ ret 
+L1289:
+ popToSp 0
+ popToSp 4
+ popToSp 8
+ pushFromFSp 8
+ pushFromFSp 4
+ pushFromFSp 0
+ gosub 8, L1321
+ popToSp 12
+ pushFromFSp 12
+ pushImm 52
+ add 
+ pushFromFSp 4
+ pushFromFSp 12
+ syscall 2, 20 ; trap_magic_start_thread (2 in, 1 out)
+ memcpy 0
+ pushFromFSp 12
+ ret 
+L1321:
+ popToSp 0
+ popToSp 4
+ popToSp 8
+ pushFromFSp 8
+ syscall 0, 47 ; trap_memory_alloc (1 in, 1 out)
+ popToSp 12
+ pushFromFSp 12
+ pushFromFSp 0
+ memcpy 16
+ pushFromFSp 12
+ pushImm 16
+ add 
+ pushImm 0
+ memcpy 0
+ pushFromFSp 12
+ pushImm 48
+ add 
+ pushFromFSp 12
+ syscall 2, 23 ; trap_btlobj_target (1 in, 1 out)
+ syscall 1, 131 ; trap_target_dup (1 in, 1 out)
+ memcpy 0
+ pushFromFSp 12
+ ret 
+D1364:
+L1364:
+ popToSp 0
+ pushFromPSpVal 80
+ pushImmf 1
+ gosub 4, L1394
+ pushImm -1
+ popToSpVal 96
+ pushImm 0
+ popToSpVal 100
+ pushImm -1
+ popToSpVal 104
+ pushImm 0
+ popToSpVal 108
+ ret 
+L1394:
+ popToSp 4
+ popToSp 0
+ pushFromFSp 0
+ pushImmf 0
+ pushImmf 0
+ pushImmf 0
+ pushFromFSp 4
+ gosub 4, L393
+ ret 
+L1414:
+ popToSp 4
+ popToSp 8
+ popToSp 12
+ popToSp 16
+ popToSp 0
+ pushFromFSp 16
+ memcpyToSpVal 16, 80
+ pushFromFSp 12
+ popToSpVal 100
+ pushFromFSp 8
+ popToSpVal 96
+ pushImm 0
+ popToSpVal 108
+ pushFromFSp 4
+ popToSpVal 104
+ ret 
+TR13:
+ pushFromPWp W0
+ pushImmf 0
+ syscall 1, 128 ; trap_obj_sysjump (2 in, 0 out)
+ pushFromPWp W0
+ fetchValue 4
+ pushImm 4
+ pushImmf 8
+ syscall 1, 11 ; trap_sysobj_motion_start (3 in, 0 out)
+ pushFromPWp W0
+ syscall 1, 65 ; trap_obj_exec_fall (1 in, 0 out)
+ ret 
+TR1:
+ pushFromPWp W0
+ gosub 4, L1476
+ ret 
+L1476:
+ popToSp 0
+ pushFromFSp 0
+ gosub 4, L1501
+ pushFromPAi SAY_kh1unk_TR1_start
+ syscall 0, 2
+ pushFromFSp 0
+ pushImm 210
+ pushImmf 4
+ pushImm 0
+ gosub 4, HOLD
+ pushFromFSp 0
+ pushImm 212
+ pushImmf 4
+ pushImm 0
+ gosub 4, HOLD
+ pushFromPAi SAY_kh1unk_TR1_loop
+ syscall 0, 2
+L1482:
+ pushFromFSp 0
+ syscall 1, 10 ; trap_obj_is_act_exec (1 in, 1 out)
+ eqz 
+ jz L1497
+ pushFromFSp 0
+ pushFromPAi L4624 ; ___ai mode_battle (L4624)
+ syscall 1, 8 ; trap_obj_act_start (2 in, 0 out)
+ jmp L1497
+L1497:
+ halt 
+ jmp L1482
+D1500:
+L1500:
+ ret 
+L1501:
+ popToSp 0
+ gosub 4, L1520
+L1505:
+ syscall 1, 301 ; trap_tutorial_is_open (0 in, 1 out)
+ jz L1512
+ halt 
+ jmp L1505
+L1512:
+ pushImmf 30
+ syscall 0, 17 ; trap_random_getf (1 in, 1 out)
+ gosub 4, L1528
+ ret 
+L1520:
+ syscall 1, 34 ; trap_event_is_exec (0 in, 1 out)
+ jz L1527
+ halt 
+ jmp L1520
+L1527:
+ ret 
+L1528:
+ popToSp 0
+L1530:
+ pushFromFSp 0
+ pushImmf 0
+ subf 
+ supzf 
+ jz L1549
+ pushFromFSp 0
+ syscall 0, 3 ; trap_frametime (0 in, 1 out)
+ subf 
+ popToSp 0
+ halt 
+ jmp L1530
+L1549:
+ ret 
+TR0:
+ popToSp 0
+ pushImm 0
+ popToWp WPHASE
+ pushImm 0
+ popToWp WCOUNT
+ pushImm 0
+ popToWp WSTEP
+ pushImm 0
+ popToWp WGRAB
+ pushImm 0
+ popToWp WHIDE
+ pushImm 0
+ popToWp WEFA
+ pushImm 0
+ popToWp WEFB
+ pushImm 0
+ popToWp WEFC
+ pushImm 0
+ popToWp WEFD
+ pushImm 0
+ popToWp WEFE
+ pushImm 0
+ popToWp WEFF
+ pushImm 0
+ popToWp WEFG
+ pushImm 0
+ popToWp WEFH
+ pushImm 0
+ popToWp WEFI
+ pushImm 0
+ popToWp WEFJ
+ pushFromPAi SAY_kh1unk_TR0_init
+ syscall 0, 2
+ pushFromPWp W0
+ pushFromFSp 0
+ gosub 4, L1559
+ ret 
+L1559:
+ popToSp 4
+ popToSp 0
+ pushFromFSp 0
+ pushFromFSp 4
+ gosub 4, L2358
+ pushFromFSp 0
+ pushFromPWp W108
+ gosub 4, L2445
+ pushFromFSp 0
+ pushFromPWp W108
+ syscall 1, 7 ; trap_obj_set_act_table (2 in, 0 out)
+ pushFromPWp W108
+ pushFromPAi L4620 ; ___ai appear (L4620)
+ pushImm 100
+ pushImm L2485
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ syscall 1, 6 ; trap_act_table_add (12 in, 0 out)
+ pushFromPWp W108
+ pushFromPAi L4763 ; ___ai leave (L4763)
+ pushImm 196908
+ pushImm L2710
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ syscall 1, 6 ; trap_act_table_add (12 in, 0 out)
+ pushFromPWp W108
+ pushFromPAi L4766 ; ___ai dead (L4766)
+ pushImm 196908
+ pushImm L2770
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ syscall 1, 6 ; trap_act_table_add (12 in, 0 out)
+ pushFromPWp W108
+ pushFromPAi L4678 ; ___ai freeze (L4678)
+ pushImm 100
+ pushImm L2864
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ syscall 1, 6 ; trap_act_table_add (12 in, 0 out)
+ pushFromPWp W108
+ pushFromPAi L4682 ; ___ai event (L4682)
+ pushImm 196908
+ pushImm L2881
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm L2886
+ pushImm 0
+ syscall 1, 6 ; trap_act_table_add (12 in, 0 out)
+ pushFromPWp W108
+ pushFromPAi L4576 ; ___ai idle (L4576)
+ pushImm 100
+ pushImm L2901
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ syscall 1, 6 ; trap_act_table_add (12 in, 0 out)
+ pushFromPWp W108
+ pushFromPAi L4579 ; ___ai idle_time (L4579)
+ pushImm 100
+ pushImm L3175
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ syscall 1, 6 ; trap_act_table_add (12 in, 0 out)
+ pushFromPWp W108
+ pushFromPAi L4615 ; ___ai footwork (L4615)
+ pushImm 100
+ pushImm L3231
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ syscall 1, 6 ; trap_act_table_add (12 in, 0 out)
+ pushFromPWp W108
+ pushFromPAi L4691 ; ___ai mode_revenge (L4691)
+ pushImm 100
+ pushImm L3247
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ syscall 1, 6 ; trap_act_table_add (12 in, 0 out)
+ pushFromPWp W108
+ pushFromPAi L4703 ; ___ai mode_battle_boss (L4703)
+ pushImm 100
+ pushImm L3355
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ syscall 1, 6 ; trap_act_table_add (12 in, 0 out)
+ pushFromPWp W108
+ pushFromPAi L4720 ; ___ai mode_revenge_boss (L4720)
+ pushImm 100
+ pushImm L3421
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ syscall 1, 6 ; trap_act_table_add (12 in, 0 out)
+ pushFromPWp W108
+ pushFromPAi L4729 ; ___ai revenge (L4729)
+ pushImm 65836
+ pushImm L3487
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ syscall 1, 6 ; trap_act_table_add (12 in, 0 out)
+ pushFromPWp W108
+ pushFromPAi L4672 ; ___ai idle_short (L4672)
+ pushImm 100
+ pushImm L3546
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ syscall 1, 6 ; trap_act_table_add (12 in, 0 out)
+ pushFromPWp W108
+ pushFromPAi L4624 ; ___ai mode_battle (L4624)
+ pushImm 100
+ pushImm L4304
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ syscall 1, 6 ; trap_act_table_add (12 in, 0 out)
+ pushFromPWp W108
+ pushFromPAi TX_warp
+ pushImm 200
+ pushImm WARP
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ syscall 1, 6 ; trap_act_table_add (12 in, 0 out)
+ pushFromPWp W108
+ pushFromPAi TX_warp_thru
+ pushImm 200
+ pushImm WARPT
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ syscall 1, 6 ; trap_act_table_add (12 in, 0 out)
+ pushFromPWp W108
+ pushFromPAi TX_atk_blades
+ pushImm 200
+ pushImm THROW
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ syscall 1, 6 ; trap_act_table_add (12 in, 0 out)
+ pushFromPWp W108
+ pushFromPAi TX_kh1_walk
+ pushImm 200
+ pushImm WALK
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ syscall 1, 6 ; trap_act_table_add (12 in, 0 out)
+ pushFromPWp W108
+ pushFromPAi TX_kh1_idle
+ pushImm 200
+ pushImm IDLE
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ syscall 1, 6 ; trap_act_table_add (12 in, 0 out)
+ pushFromPWp W108
+ pushFromPAi TX_atk_lunge
+ pushImm 200
+ pushImm LUNGE
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ syscall 1, 6 ; trap_act_table_add (12 in, 0 out)
+ pushFromPWp W108
+ pushFromPAi TX_atk_dance
+ pushImm 200
+ pushImm DANCE
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ syscall 1, 6 ; trap_act_table_add (12 in, 0 out)
+ pushFromPWp W108
+ pushFromPAi TX_atk_ring
+ pushImm 200
+ pushImm RING
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ syscall 1, 6 ; trap_act_table_add (12 in, 0 out)
+ pushFromPWp W108
+ pushFromPAi TX_atk_laser
+ pushImm 200
+ pushImm LASER
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ syscall 1, 6 ; trap_act_table_add (12 in, 0 out)
+ pushFromPWp W108
+ pushFromPAi TX_atk_grab
+ pushImm 200
+ pushImm GRAB
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ syscall 1, 6 ; trap_act_table_add (12 in, 0 out)
+ pushFromPWp W108
+ pushFromPAi TX_stance
+ pushImm 200
+ pushImm STANCE
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ pushImm 0
+ syscall 1, 6 ; trap_act_table_add (12 in, 0 out)
+ pushFromFSp 0
+ pushImmf 8
+ gosub 4, L4416
+ pushFromFSp 0
+ pushImm 0
+ gosub 4, L4430
+ pushFromFSp 0
+ pushImmf 300
+ pushImmf 600
+ gosub 4, L4551
+ pushFromFSp 0
+ pushImm 252
+ pushImm 0
+ syscall 2, 9 ; trap_btlobj_set_sheet (3 in, 0 out)
+ pushFromFSp 0
+ syscall 1, 84 ; trap_obj_sheet (1 in, 1 out)
+ pushFromFSp 0
+ syscall 1, 84 ; trap_obj_sheet (1 in, 1 out)
+ pushImm 0
+ syscall 1, 228 ; trap_sheet_hp (2 in, 1 out)
+ citf 
+ pushImmf 0
+ mulf 
+ cfti 
+ pushImm 0
+ syscall 1, 231 ; trap_sheet_set_min_hp (3 in, 0 out)
+ pushFromFSp 0
+ pushImm 1
+ syscall 1, 211 ; trap_obj_pattern_enable (2 in, 0 out)
+ pushFromFSp 0
+ pushImm 44
+ add 
+ pushImmf 0
+ memcpy 0
+ pushFromFSp 0
+ pushImm 40
+ add 
+ pushImmf 0
+ memcpy 0
+ pushFromFSp 0
+ pushImm 0
+ syscall 1, 162 ; trap_target_set_before_player (2 in, 0 out)
+ ret 
+L2358:
+ popToSp 4
+ popToSp 0
+ pushFromFSp 0
+ pushFromFSp 4
+ gosub 4, L2393
+ pushImm -1
+ popToSpVal 28
+ pushImmf 30
+ popToSpVal 32
+ pushFromPSpVal 72
+ gosub 4, L2402
+ pushImmf 2000
+ popToSpVal 56
+ pushImmf 1000
+ popToSpVal 60
+ ret 
+L2393:
+ popToSp 4
+ popToSp 0
+ pushFromFSp 4
+ popToSpVal 4
+ ret 
+L2402:
+ popToSp 0
+ pushImmf 200
+ popToSpVal 0
+ pushImmf 200
+ popToSpVal 4
+ pushImmf 0
+ popToSpVal 8
+ pushImm 2
+ popToSpVal 12
+ pushImmf 8
+ popToSpVal 16
+ pushImm 3
+ popToSpVal 20
+ pushImmf 8
+ popToSpVal 24
+ pushImm 0
+ popToSpVal 32
+ ret 
+L2445:
+ popToSp 4
+ popToSp 0
+ pushFromFSp 0
+ pushFromFSp 4
+ gosub 4, L2476
+ pushFromFSp 0
+ pushImm 16
+ add 
+ pushImm 0
+ memcpy 0
+ pushFromFSp 0
+ pushImm 20
+ add 
+ pushImm 0
+ memcpy 0
+ ret 
+L2476:
+ popToSp 4
+ popToSp 0
+ pushFromFSp 4
+ syscall 1, 5 ; trap_act_table_init (1 in, 0 out)
+ ret 
+D2485:
+L2485: ;___label for action pushFromPAi L4620 ; ___ai appear
+ popToSp 0
+ pushFromFSp 0
+ syscall 1, 110 ; trap_obj_get_appear_way (1 in, 1 out)
+ dup 
+ pushImm 2
+ sub 
+ jz L2507
+ dup 
+ pushImm -1
+ sub 
+ jz L2507
+ jmp L2513
+L2507:
+ pushFromFSp 0
+ gosub 4, L2519
+ jmp L2517
+L2513:
+ pushFromFSp 0
+ gosub 4, L2682
+L2517:
+ drop 
+ ret 
+L2519:
+ popToSp 0
+ gosub 12, L2670
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ syscall 1, 147 ; trap_obj_pos (1 in, 1 out)
+ memcpyToSp 16, 64
+ pushFromPSp 64
+ pushFromFSp 0
+ syscall 1, 147 ; trap_obj_pos (1 in, 1 out)
+ memcpyToSp 16, 80
+ pushFromPSp 80
+ syscall 0, 5 ; trap_vector_sub (2 in, 1 out)
+ memcpyToSp 16, 96
+ pushFromPSp 96
+ memcpyToSp 16, 16
+ pushFromFSp 0
+ pushFromPSp 16
+ syscall 1, 79 ; trap_obj_set_dir (2 in, 0 out)
+ pushImm 4
+ popToSp 32
+ pushFromFSp 0
+ fetchValue 4
+ pushImm 44
+ pushImmf 0
+ syscall 1, 11 ; trap_sysobj_motion_start (3 in, 0 out)
+ pushFromFSp 0
+ syscall 1, 124 ; trap_obj_is_entry_fly (1 in, 1 out)
+ dup 
+ jnz L2590
+ pushFromFSp 0
+ syscall 1, 60 ; trap_obj_is_air (1 in, 1 out)
+ eqz 
+ neqzv 
+L2590:
+ jz L2599
+ pushImm 0
+ popToSp 32
+ jmp L2599
+L2599:
+ pushFromFSp 0
+ fetchValue 4
+ pushFromFSpVal 32
+ syscall 1, 20 ; trap_sysobj_fadein (2 in, 0 out)
+L2607:
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 14 ; trap_sysobj_motion_is_end (1 in, 1 out)
+ eqz 
+ jz L2658
+ gosub 12, L2670
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ syscall 1, 147 ; trap_obj_pos (1 in, 1 out)
+ memcpyToSp 16, 64
+ pushFromPSp 64
+ pushFromFSp 0
+ syscall 1, 147 ; trap_obj_pos (1 in, 1 out)
+ memcpyToSp 16, 80
+ pushFromPSp 80
+ syscall 0, 5 ; trap_vector_sub (2 in, 1 out)
+ memcpyToSp 16, 96
+ pushFromPSp 96
+ memcpyToSp 16, 16
+ pushFromFSp 0
+ pushFromPSp 16
+ syscall 1, 4 ; trap_obj_wish_dir (2 in, 0 out)
+ halt 
+ jmp L2607
+L2658:
+ pushFromFSp 0
+ fetchValue 4
+ pushFromFSp 32
+ pushImmf 0
+ syscall 1, 11 ; trap_sysobj_motion_start (3 in, 0 out)
+ ret 
+L2670:
+ pushFromPSp 0
+ pushImm 4
+ add 
+ syscall 1, 3 ; trap_sysobj_player (0 in, 1 out)
+ memcpy 0
+ pushFromPSp 0
+ ret 
+L2682:
+ popToSp 0
+ pushFromFSp 0
+ fetchValue 4
+ pushImm 0
+ pushFromFSp 0
+ pushImm 0
+ syscall 1, 67 ; trap_obj_motion_get_length (2 in, 1 out)
+ syscall 0, 17 ; trap_random_getf (1 in, 1 out)
+ pushImmf 0
+ syscall 1, 61 ; trap_sysobj_motion_frame_start (4 in, 0 out)
+ pushFromFSp 0
+ gosub 4, L1501
+ ret 
+L2710: ;___label for action pushFromPAi L4763 ; ___ai leave
+ popToSp 0
+ pushFromFSp 0
+ pushImm 3
+ syscall 1, 70
+ pushFromFSp 0
+ pushImm 202
+ pushImmf 4
+ pushImm 0
+ gosub 4, HOLD
+ pushFromFSp 0
+ fetchValue 4
+ pushImmf 30
+ syscall 1, 19
+ pushImmf 30
+ gosub 4, L1528
+ pushFromFSp 0
+ syscall 1, 28
+ gosub 4, L2766
+ ret
+L2766:
+ halt 
+ jmp L2766
+L2769:
+ ret 
+L2770: ;___label for action pushFromPAi L4766 ; ___ai dead
+ popToSp 0
+ pushFromPAi SAY_kh1unk_dead
+ syscall 0, 2
+ pushFromFSp 0
+ gosub 4, L2777
+ ret 
+L2777: ; final motion, fade and leave
+ popToSp 0
+ pushFromFSp 0
+ gosub 4, DEATH
+ pushFromFSp 0
+ syscall 1, 28
+ gosub 4, L2766
+ ret
+L2864: ;___label for action pushFromPAi L4678 ; ___ai freeze
+ popToSp 0
+ pushFromFSp 0
+ fetchValue 4
+ pushImm 0
+ pushImmf 0
+ syscall 1, 11 ; trap_sysobj_motion_start (3 in, 0 out)
+ gosub 4, L2766
+ ret 
+L2881: ;___label for action pushFromPAi L4682 ; ___ai event
+ popToSp 0
+ gosub 4, L2766
+ ret 
+L2886: ;___callback for action pushFromPAi L4682 ; ___ai event
+ popToSp 0
+ pushFromFSp 0
+ fetchValue 4
+ pushImm 0
+ pushImmf 0
+ syscall 1, 11 ; trap_sysobj_motion_start (3 in, 0 out)
+ ret 
+L2901: ;___label for action pushFromPAi L4576 ; ___ai idle
+ popToSp 0
+ pushFromFSp 0
+ pushImm 0
+ pushImm 0
+ pushImm -1
+ gosub 4, L2917
+ ret 
+L2917:
+ popToSp 4
+ popToSp 8
+ popToSp 12
+ popToSp 0
+ pushFromFSp 0
+ gosub 8, L3014
+ pushFromFSp 8
+ pushImm 3
+ sub 
+ neqz 
+ jz L2944
+ pushFromFSp 0
+ gosub 8, L3043
+ jmp L2944
+L2944:
+ pushFromFSp 0
+ fetchValue 4
+ pushFromFSp 12
+ pushFromFSp 0
+ pushFromFSp 12
+ gosub 8, L3082
+ syscall 1, 12 ; trap_sysobj_motion_change (3 in, 0 out)
+L2958:
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 14 ; trap_sysobj_motion_is_end (1 in, 1 out)
+ eqz 
+ jz L2991
+ halt 
+ pushFromFSp 0
+ pushFromFSp 12
+ gosub 8, L3144
+ jz L2980
+ jmp L2991
+L2978:
+ jmp L2980
+L2980:
+ pushFromFSp 0
+ syscall 2, 5 ; trap_enemy_is_no_control (1 in, 1 out)
+ jz L2989
+ halt 
+ jmp L2980
+L2989:
+ jmp L2958
+L2991:
+ pushFromFSp 4
+ pushImm 0
+ sub 
+ msbi 
+ jz L3013
+ pushFromFSp 0
+ fetchValue 4
+ pushFromFSp 4
+ pushImmf 0
+ syscall 1, 12 ; trap_sysobj_motion_change (3 in, 0 out)
+ jmp L3013
+L3013:
+ ret 
+L3014:
+ popToSp 0
+L3016:
+ pushFromFSp 0
+ syscall 1, 124 ; trap_obj_is_entry_fly (1 in, 1 out)
+ eqz 
+ dup 
+ jz L3029
+ pushFromFSp 0
+ syscall 1, 60 ; trap_obj_is_air (1 in, 1 out)
+ eqzv 
+L3029:
+ dup 
+ jnz L3037
+ pushFromFSp 0
+ syscall 2, 5 ; trap_enemy_is_no_control (1 in, 1 out)
+ neqzv 
+L3037:
+ jz L3042
+ halt 
+ jmp L3016
+L3042:
+ ret 
+L3043:
+ popToSp 0
+ pushFromFSp 0
+ syscall 2, 23 ; trap_btlobj_target (1 in, 1 out)
+ syscall 1, 120 ; trap_target_pos (1 in, 1 out)
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ pushFromFSp 0
+ syscall 1, 147 ; trap_obj_pos (1 in, 1 out)
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ syscall 0, 5 ; trap_vector_sub (2 in, 1 out)
+ memcpyToSp 16, 64
+ pushFromPSp 64
+ memcpyToSp 16, 16
+ pushFromFSp 0
+ pushFromPSp 16
+ syscall 1, 4 ; trap_obj_wish_dir (2 in, 0 out)
+ ret 
+L3082:
+ popToSp 4
+ popToSp 0
+ pushFromFSp 0
+ fetchValue 36
+ popToSp 8
+ pushFromFSp 4
+ dup 
+ pushImm 0
+ sub 
+ jz L3103
+ jmp L3140
+L3103:
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 15 ; trap_sysobj_motion_id (1 in, 1 out)
+ pushImm 2
+ sub 
+ neqz 
+ dup 
+ jz L3129
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 15 ; trap_sysobj_motion_id (1 in, 1 out)
+ pushImm 1
+ sub 
+ neqz 
+ eqzv 
+L3129:
+ jz L3138
+ pushImmf 0
+ popToSp 8
+ jmp L3138
+L3138:
+ jmp L3140
+L3140:
+ drop 
+ pushFromFSp 8
+ ret 
+L3144:
+ popToSp 4
+ popToSp 0
+ pushImm 0
+ popToSp 8
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 15 ; trap_sysobj_motion_id (1 in, 1 out)
+ pushFromFSp 4
+ sub 
+ neqz 
+ jz L3172
+ pushImm 1
+ popToSp 8
+ jmp L3172
+L3172:
+ pushFromFSp 8
+ ret 
+L3175: ;___label for action pushFromPAi L4579 ; ___ai idle_time
+ popToSp 0
+ pushImmf 15
+ pushImmf 45
+ syscall 0, 18 ; trap_random_range (2 in, 1 out)
+ popToSp 4
+ pushFromFSp 0
+ gosub 4, L3014
+ pushFromFSp 0
+ gosub 4, L3043
+ pushFromFSp 0
+ fetchValue 4
+ pushImm 0
+ pushFromFSp 0
+ pushImm 0
+ gosub 4, L3082
+ syscall 1, 12 ; trap_sysobj_motion_change (3 in, 0 out)
+L3211:
+ pushFromFSp 4
+ pushImmf 0
+ subf 
+ supzf 
+ jz L3230
+ pushFromFSp 4
+ syscall 0, 3 ; trap_frametime (0 in, 1 out)
+ subf 
+ popToSp 4
+ halt 
+ jmp L3211
+L3230:
+ ret 
+L3231: ;___label for action pushFromPAi L4615 ; ___ai footwork
+ popToSp 0
+ pushFromFSp 0
+ pushImm 47
+ pushImm 0
+ pushImm -1
+ gosub 4, L2917
+ ret 
+L3247: ;___label for action pushFromPAi L4691 ; ___ai mode_revenge
+ popToSp 0
+ pushFromFSp 0
+ pushImm 1
+ gosub 4, L3289
+ pushFromFSp 0
+ gosub 4, L3304
+ pushFromFSp 0
+ fetchValue 52
+ subf 
+ infzf 
+ jz L3276
+ pushFromFSp 0
+ pushFromPAi L4605 ; ___ai rvg_short (L4605)
+ syscall 1, 8 ; trap_obj_act_start (2 in, 0 out)
+ jmp L3282
+L3276:
+ pushFromFSp 0
+ pushFromPAi L4610 ; ___ai rvg_long (L4610)
+ syscall 1, 8 ; trap_obj_act_start (2 in, 0 out)
+L3282:
+ pushFromFSp 0
+ pushFromPAi L4624 ; ___ai mode_battle (L4624)
+ syscall 1, 9 ; trap_obj_act_push (2 in, 0 out)
+ ret 
+L3289:
+ popToSp 4
+ popToSp 0
+ pushFromFSp 0
+ syscall 2, 23 ; trap_btlobj_target (1 in, 1 out)
+ pushFromFSp 0
+ pushFromFSp 4
+ syscall 1, 121 ; trap_target_search (3 in, 0 out)
+ ret 
+L3304:
+ popToSp 0
+ pushFromFSp 0
+ syscall 2, 23 ; trap_btlobj_target (1 in, 1 out)
+ syscall 1, 120 ; trap_target_pos (1 in, 1 out)
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ pushFromFSp 0
+ syscall 1, 147 ; trap_obj_pos (1 in, 1 out)
+ memcpyToSp 16, 64
+ pushFromPSp 64
+ syscall 0, 5 ; trap_vector_sub (2 in, 1 out)
+ memcpyToSp 16, 80
+ pushFromPSp 80
+ memcpyToSp 16, 16
+ pushFromPSp 16
+ pushImm 4
+ add 
+ pushImmf 0
+ memcpy 0
+ pushFromPSp 16
+ syscall 0, 7 ; trap_vector_normalize (1 in, 1 out)
+ popToSp 32
+ pushFromFSp 32
+ ret 
+L3355: ;___label for action pushFromPAi L4703 ; ___ai mode_battle_boss
+ popToSp 0
+ pushFromFSp 0
+ pushImm 2
+ gosub 4, L3289
+ pushFromFSp 0
+ fetchValue 24
+ dup 
+ pushImm 0
+ sub 
+ jz L3377
+ jmp L3385
+L3377:
+ pushFromFSp 0
+ pushFromPAi L4643 ; ___ai btl_normal (L4643)
+ syscall 1, 8 ; trap_obj_act_start (2 in, 0 out)
+ jmp L3419
+L3385:
+ dup 
+ pushImm 1
+ sub 
+ jz L3394
+ jmp L3402
+L3394:
+ pushFromFSp 0
+ pushFromPAi L4654 ; ___ai btl_hard (L4654)
+ syscall 1, 8 ; trap_obj_act_start (2 in, 0 out)
+ jmp L3419
+L3402:
+ dup 
+ pushImm 2
+ sub 
+ jz L3411
+ jmp L3419
+L3411:
+ pushFromFSp 0
+ pushFromPAi L4664 ; ___ai btl_super_hard (L4664)
+ syscall 1, 8 ; trap_obj_act_start (2 in, 0 out)
+ jmp L3419
+L3419:
+ drop 
+ ret 
+L3421: ;___label for action pushFromPAi L4720 ; ___ai mode_revenge_boss
+ popToSp 0
+ pushFromFSp 0
+ pushImm 2
+ gosub 4, L3289
+ pushFromFSp 0
+ fetchValue 24
+ dup 
+ pushImm 0
+ sub 
+ jz L3443
+ jmp L3451
+L3443:
+ pushFromFSp 0
+ pushFromPAi L4685 ; ___ai rvg_normal (L4685)
+ syscall 1, 8 ; trap_obj_act_start (2 in, 0 out)
+ jmp L3485
+L3451:
+ dup 
+ pushImm 1
+ sub 
+ jz L3460
+ jmp L3468
+L3460:
+ pushFromFSp 0
+ pushFromPAi L4698 ; ___ai rvg_hard (L4698)
+ syscall 1, 8 ; trap_obj_act_start (2 in, 0 out)
+ jmp L3485
+L3468:
+ dup 
+ pushImm 2
+ sub 
+ jz L3477
+ jmp L3485
+L3477:
+ pushFromFSp 0
+ pushFromPAi L4712 ; ___ai rvg_super_hard (L4712)
+ syscall 1, 8 ; trap_obj_act_start (2 in, 0 out)
+ jmp L3485
+L3485:
+ drop 
+ ret 
+L3487: ;___label for action pushFromPAi L4729 ; ___ai revenge
+ popToSp 0
+ pushFromFSp 0
+ gosub 4, REVENGE
+ ret
+L3546: ;___label for action pushFromPAi L4672 ; ___ai idle_short
+ popToSp 0
+ pushFromFSp 0
+ gosub 4, L3578
+ pushImmf 60
+ pushImmf 90
+ syscall 0, 18 ; trap_random_range (2 in, 1 out)
+ popToSp 4
+ pushFromFSp 0
+ pushFromFSp 4
+ pushImmf 0
+ pushImmf 0
+ pushImm 0
+ gosub 4, L3585
+ ret 
+L3578:
+ popToSp 0
+ pushFromFSp 0
+ gosub 4, L3043
+ ret 
+L3585:
+ popToSp 4
+ popToSp 8
+ popToSp 12
+ popToSp 16
+ popToSp 0
+ pushImm 0
+ popToSp 20
+ pushFromFSp 0
+ fetchValue 4
+ pushFromFSp 20
+ pushImmf 8
+ syscall 1, 12 ; trap_sysobj_motion_change (3 in, 0 out)
+ pushImm 0
+ popToSp 24
+L3616:
+ pushImmf 0
+ pushFromFSp 16
+ subf 
+ infzf 
+ jz L3755
+ pushImmf 0
+ pushFromFSp 12
+ subf 
+ infzf 
+ dup 
+ jz L3644
+ pushFromFSp 0
+ gosub 12, L3304
+ pushFromFSp 12
+ subf 
+ infzf 
+ eqzv 
+L3644:
+ jz L3679
+ pushFromFSp 4
+ pushImm 1
+ sub 
+ msb 
+ dup 
+ jnz L3663
+ pushFromFSp 4
+ pushFromFSp 24
+ sub 
+ msb 
+ neqzv 
+L3663:
+ jz L3669
+ jmp L3755
+L3667:
+ jmp L3677
+L3669:
+ pushFromFSp 24
+ pushImm 1
+ add 
+ popToSp 24
+L3677:
+ jmp L3679
+L3679:
+ pushImmf 0
+ pushFromFSp 8
+ subf 
+ infzf 
+ dup 
+ jz L3698
+ pushFromFSp 0
+ gosub 12, L3304
+ pushFromFSp 8
+ subf 
+ supzf 
+ eqzv 
+L3698:
+ jz L3733
+ pushFromFSp 4
+ pushImm 1
+ sub 
+ msb 
+ dup 
+ jnz L3717
+ pushFromFSp 4
+ pushFromFSp 24
+ sub 
+ msb 
+ neqzv 
+L3717:
+ jz L3723
+ jmp L3755
+L3721:
+ jmp L3731
+L3723:
+ pushFromFSp 24
+ pushImm 1
+ add 
+ popToSp 24
+L3731:
+ jmp L3733
+L3733:
+ pushFromFSp 0
+ pushFromFSp 20
+ gosub 12, L3144
+ jz L3745
+ jmp L3755
+L3743:
+ jmp L3745
+L3745:
+ pushFromFSp 16
+ syscall 0, 3 ; trap_frametime (0 in, 1 out)
+ subf 
+ popToSp 16
+ halt 
+ jmp L3616
+L3755:
+ ret 
+L3863:
+ popToSp 0
+ pushFromFSp 0
+ gosub 12, L3890
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ memcpyToSp 16, 16
+ pushFromPSp 16
+ pushImm 4
+ add 
+ pushImmf 0
+ memcpy 0
+ pushFromPSp 16
+ ret 
+L3890:
+ popToSp 0
+ pushFromFSp 0
+ syscall 2, 23 ; trap_btlobj_target (1 in, 1 out)
+ syscall 1, 120 ; trap_target_pos (1 in, 1 out)
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ pushFromFSp 0
+ syscall 1, 147 ; trap_obj_pos (1 in, 1 out)
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ syscall 0, 5 ; trap_vector_sub (2 in, 1 out)
+ memcpyToSp 16, 64
+ pushFromPSp 64
+ memcpyToSp 16, 16
+ pushFromPSp 16
+ ret 
+L3965:
+ popToSp 0
+ pushImmf 1
+ syscall 0, 17 ; trap_random_getf (1 in, 1 out)
+ popToSp 4
+ pushFromFSp 4
+ ret 
+L4083:
+ popToSp 0
+L4085:
+ pushFromFSp 0
+ syscall 1, 14 ; trap_sysobj_motion_is_end (1 in, 1 out)
+ eqz 
+ jz L4095
+ halt 
+ jmp L4085
+L4095:
+ ret 
+L4096:
+ popToSp 0
+ pushFromFSp 0
+ syscall 2, 23 ; trap_btlobj_target (1 in, 1 out)
+ syscall 1, 120 ; trap_target_pos (1 in, 1 out)
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ pushFromFSp 0
+ syscall 1, 147 ; trap_obj_pos (1 in, 1 out)
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ syscall 0, 5 ; trap_vector_sub (2 in, 1 out)
+ memcpyToSp 16, 64
+ pushFromPSp 64
+ memcpyToSp 16, 16
+ pushFromFSp 0
+ pushFromPSp 16
+ syscall 1, 79 ; trap_obj_set_dir (2 in, 0 out)
+ ret 
+FLATDIST:
+ popToSp 0
+ pushFromFSp 0
+ syscall 2, 23
+ syscall 1, 120
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ memcpyToSp 16, 16
+ pushFromFSp 0
+ syscall 1, 147
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 32
+ pushFromPSp 16
+ pushFromPSp 32
+ syscall 0, 5
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 16
+ pushFromPSp 16
+ pushImm 4
+ add
+ pushImmf 0
+ memcpy 0
+ pushFromPSp 16
+ syscall 0, 6
+ ret
+TODIR:
+ popToSp 0
+ pushFromFSp 0
+ syscall 2, 23
+ syscall 1, 120
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ memcpyToSp 16, 16
+ pushFromFSp 0
+ syscall 1, 147
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 32
+ pushFromPSp 16
+ pushFromPSp 32
+ syscall 0, 5
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 16
+ pushFromPSp 16
+ pushImm 4
+ add
+ pushImmf 0
+ memcpy 0
+ pushFromPSp 16
+ syscall 0, 7
+ drop
+ pushFromPSp 16
+ pushImm 12
+ add
+ pushImmf 1
+ memcpy 0
+ pushFromPSp 16
+ ret
+WAIT:
+ popToSp 0
+Z1:
+ pushFromFSp 0
+ pushImmf 0
+ subf
+ supzf
+ jz Z2
+ halt
+ pushFromFSp 0
+ syscall 0, 3
+ subf
+ popToSp 0
+ jmp Z1
+Z2:
+ ret
+FACE:
+ popToSp 0
+ pushFromFSp 0
+ gosub 16, TODIR
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ memcpyToSp 16, 16
+ pushFromFSp 0
+ pushFromPSp 16
+ syscall 1, 4
+ ret
+HOLD:
+ popToSp 12
+ popToSp 8
+ popToSp 4
+ popToSp 0
+ pushFromFSp 0
+ fetchValue 4
+ pushFromFSp 4
+ pushFromFSp 8
+ syscall 1, 12
+ pushFromFSp 0
+ pushFromFSp 4
+ syscall 1, 67
+ pushImmf 2.2
+ mulf
+ pushImmf 8
+ addf
+ popToSp 16
+ halt
+Z3:
+ pushFromFSp 16
+ pushImmf 0
+ subf
+ supzf
+ jz Z4
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 14
+ eqz
+ jz Z4
+ pushFromFSp 12
+ jz Z5
+ pushFromFSp 0
+ gosub 8, FACE
+Z5:
+ halt
+ pushFromFSp 16
+ syscall 0, 3
+ subf
+ popToSp 16
+ jmp Z3
+Z4:
+ ret
+ACT:
+ popToSp 0
+ pushFromFSp 0
+ pushImm 0
+ sub
+ eqz
+ jz Z7
+ pushImm 0
+ ret
+Z7:
+ pushFromFSp 0
+ syscall 0, 50
+ ret
+SWORDS:
+ popToSp 4
+ popToSp 0
+ pushImm 1
+ jz Z9
+ pushFromFSp 4
+ jz Z11
+ pushFromFWp WEFA
+ gosub 4, ACT
+ jz Z13
+ pushFromFWp WEFA
+ syscall 0, 51
+Z13:
+ pushFromFWp WEFB
+ gosub 4, ACT
+ eqz
+ jz Z15
+ pushFromFSp 0
+ pushImm 2
+ pushImm 1
+ pushImm 0
+ syscall 1, 87
+ popToWp WEFB
+Z15:
+ pushFromFWp WEFC
+ gosub 4, ACT
+ eqz
+ jz Z17
+ pushFromFSp 0
+ pushImm 1
+ pushImm 1
+ pushImm 0
+ syscall 1, 87
+ popToWp WEFC
+Z17:
+ jmp Z12
+Z11:
+ pushFromFWp WEFB
+ gosub 4, ACT
+ jz Z19
+ pushFromFWp WEFB
+ syscall 0, 51
+Z19:
+ pushFromFWp WEFC
+ gosub 4, ACT
+ jz Z21
+ pushFromFWp WEFC
+ syscall 0, 51
+Z21:
+Z12:
+Z9:
+ ret
+BLADESOFF:
+ popToSp 0
+ pushImm 1
+ jz Z23
+ pushFromFWp WEFF
+ gosub 4, ACT
+ jz Z25
+ pushFromFWp WEFF
+ syscall 0, 51
+Z25:
+ pushFromFWp WEFG
+ gosub 4, ACT
+ jz Z27
+ pushFromFWp WEFG
+ syscall 0, 51
+Z27:
+ pushFromFWp WEFH
+ gosub 4, ACT
+ jz Z29
+ pushFromFWp WEFH
+ syscall 0, 51
+Z29:
+ pushFromFWp WEFI
+ gosub 4, ACT
+ jz Z31
+ pushFromFWp WEFI
+ syscall 0, 51
+Z31:
+ pushFromFWp WEFJ
+ gosub 4, ACT
+ jz Z33
+ pushFromFWp WEFJ
+ syscall 0, 51
+Z33:
+ pushImm 0
+ popToWp WEFF
+ pushImm 0
+ popToWp WEFG
+ pushImm 0
+ popToWp WEFH
+ pushImm 0
+ popToWp WEFI
+ pushImm 0
+ popToWp WEFJ
+Z23:
+ ret
+ENDCHARGE:
+ popToSp 0
+ pushImm 1
+ jz Z35
+ pushFromFWp WEFD
+ gosub 4, ACT
+ jz Z37
+ pushFromFWp WEFD
+ syscall 0, 51
+Z37:
+ pushFromFWp WEFE
+ gosub 4, ACT
+ jz Z39
+ pushFromFWp WEFE
+ syscall 0, 51
+Z39:
+Z35:
+ ret
+GLIDE:
+ popToSp 8
+ popToSp 4
+ popToSp 0
+ pushImm 1
+ popToWp WHIDE
+ pushFromFSp 0
+ pushImm 3
+ syscall 1, 70
+ pushFromFSp 0
+ gosub 32, FACE
+ pushFromFSp 0
+ fetchValue 4
+ pushImm 202
+ pushImmf 0
+ syscall 1, 12
+ pushFromFSp 0
+ fetchValue 4
+ pushImmf 8
+ syscall 1, 19
+ pushImm 1
+ jz Z41
+ pushFromFSp 0
+ pushImm 0
+ gosub 32, SWORDS
+ pushFromFSp 0
+ pushImm 0
+ pushImm 1
+ pushImm 0
+ syscall 1, 87
+ popToWp WEFA
+Z41:
+ pushImmf 12
+ pushFromFSp 8
+ addf
+ gosub 32, WAIT
+ pushFromFSp 0
+ syscall 2, 23
+ syscall 1, 120
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ memcpyToSp 16, 16
+ pushFromFSp 0
+ gosub 32, TODIR
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 32
+ pushFromPSp 16
+ pushFromPSp 32
+ pushImmf 800
+ syscall 0, 36
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ syscall 0, 4
+ memcpyToSp 16, 64
+ pushFromPSp 64
+ memcpyToSp 16, 16
+ pushImmf 50
+ popToSp 48
+ pushImmf 20
+ popToSp 52
+ pushFromFSp 4
+ eqz
+ jz Z43
+ pushImmf 300
+ popToSp 48
+ pushImmf 32
+ popToSp 52
+Z43:
+ pushImmf 90
+ popToSp 56
+ pushImmf 0
+ popToSp 60
+ pushFromFSp 0
+ syscall 1, 147
+ memcpyToSp 16, 80
+ pushFromPSp 80
+ memcpyToSp 16, 64
+Z45:
+ pushFromFSp 56
+ pushImmf 0
+ subf
+ supzf
+ jz Z46
+ pushFromFSp 60
+ pushImmf 12
+ subf
+ infzf
+ jz Z46
+ pushFromFSp 4
+ eqz
+ jz Z47
+ pushFromFSp 0
+ syscall 2, 23
+ syscall 1, 120
+ memcpyToSp 16, 80
+ pushFromPSp 80
+ memcpyToSp 16, 16
+Z47:
+ pushFromFSp 0
+ syscall 1, 147
+ memcpyToSp 16, 96
+ pushFromPSp 96
+ memcpyToSp 16, 80
+ pushFromPSp 16
+ pushFromPSp 80
+ syscall 0, 5
+ memcpyToSp 16, 96
+ pushFromPSp 96
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ pushImm 4
+ add
+ pushImmf 0
+ memcpy 0
+ pushFromPSp 32
+ syscall 0, 6
+ pushFromFSp 48
+ subf
+ infzf
+ jz Z49
+ jmp Z46
+Z49:
+ pushFromPSp 32
+ syscall 0, 7
+ drop
+ pushFromPSp 32
+ pushImm 12
+ add
+ pushImmf 1
+ memcpy 0
+ pushFromFSp 0
+ pushFromPSp 32
+ pushFromFSp 52
+ syscall 1, 111
+ halt
+ pushFromFSp 56
+ syscall 0, 3
+ subf
+ popToSp 56
+ pushFromFSp 0
+ syscall 1, 147
+ memcpyToSp 16, 96
+ pushFromPSp 96
+ memcpyToSp 16, 80
+ pushFromPSp 80
+ pushFromPSp 64
+ syscall 0, 5
+ memcpyToSp 16, 96
+ pushFromPSp 96
+ memcpyToSp 16, 32
+ pushFromPSp 80
+ memcpyToSp 16, 64
+ pushFromPSp 32
+ syscall 0, 6
+ pushFromFSp 52
+ pushImmf 0.1
+ mulf
+ subf
+ infzf
+ jz Z51
+ pushFromFSp 60
+ syscall 0, 3
+ addf
+ popToSp 60
+ jmp Z52
+Z51:
+ pushImmf 0
+ popToSp 60
+Z52:
+ jmp Z45
+Z46:
+ pushImmf 15
+ gosub 32, WAIT
+ pushFromFSp 0
+ gosub 32, TODIR
+ memcpyToSp 16, 96
+ pushFromPSp 96
+ memcpyToSp 16, 32
+ pushFromFSp 0
+ pushFromPSp 32
+ syscall 1, 79
+ pushFromFSp 0
+ fetchValue 4
+ pushImm 0
+ pushImmf 0
+ syscall 1, 11
+ pushFromFSp 0
+ fetchValue 4
+ pushImmf 8
+ syscall 1, 20
+ pushFromFSp 0
+ pushImm 3
+ syscall 1, 71
+ pushImm 0
+ popToWp WHIDE
+ pushFromFSp 0
+ pushImm 1
+ gosub 32, SWORDS
+ pushImmf 10
+ gosub 32, WAIT
+ ret
+WARP:
+ popToSp 0
+ pushFromPAi SAY_kh1unk_act_warp
+ syscall 0, 2
+ pushFromFSp 0
+ pushImm 0
+ pushImmf 35
+ gosub 4, GLIDE
+ ret
+WARPT:
+ popToSp 0
+ pushFromPAi SAY_kh1unk_act_warp_thru
+ syscall 0, 2
+ pushFromFSp 0
+ pushImm 1
+ pushImmf 35
+ gosub 4, GLIDE
+ ret
+WALK:
+ popToSp 0
+ pushFromPAi SAY_kh1unk_act_kh1_walk
+ syscall 0, 2
+ pushFromFSp 0
+ gosub 16, FLATDIST
+ pushImmf 385
+ subf
+ infoezf
+ jz Z53
+ ret
+Z53:
+ pushFromFSp 0
+ fetchValue 4
+ pushImm 1
+ pushImmf 8
+ syscall 1, 12
+ pushImmf 120
+ popToSp 4
+Z55:
+ pushFromFSp 4
+ pushImmf 0
+ subf
+ supzf
+ jz Z56
+ pushFromFSp 0
+ gosub 16, FLATDIST
+ pushImmf 315
+ subf
+ supzf
+ jz Z56
+ pushFromFSp 0
+ gosub 16, TODIR
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ memcpyToSp 16, 16
+ pushFromFSp 0
+ pushFromPSp 16
+ syscall 1, 4
+ pushFromFSp 0
+ pushFromPSp 16
+ pushImmf 4
+ syscall 1, 111
+ halt
+ pushFromFSp 4
+ syscall 0, 3
+ subf
+ popToSp 4
+ jmp Z55
+Z56:
+ pushFromFSp 0
+ fetchValue 4
+ pushImm 0
+ pushImmf 8
+ syscall 1, 12
+ pushImmf 4
+ gosub 16, WAIT
+ ret
+IDLE:
+ popToSp 0
+ pushFromPAi SAY_kh1unk_act_kh1_idle
+ syscall 0, 2
+ pushFromFSp 0
+ fetchValue 4
+ pushImm 0
+ pushImmf 8
+ syscall 1, 12
+ pushImmf 20
+ pushImmf 40
+ syscall 0, 18
+ popToSp 4
+Z57:
+ pushFromFSp 4
+ pushImmf 0
+ subf
+ supzf
+ jz Z58
+ pushFromFSp 0
+ gosub 4, FACE
+ halt
+ pushFromFSp 4
+ syscall 0, 3
+ subf
+ popToSp 4
+ jmp Z57
+Z58:
+ ret
+NEWB:
+ popToSp 12
+ popToSp 8
+ popToSp 4
+ popToSp 0
+ pushImm 144
+ pushFromFSp 4
+ pushFromFSp 0
+ gosub 8, L1289
+ popToSp 16
+ pushFromFSp 16
+ pushImm 72
+ add
+ pushFromFSp 8
+ memcpy 0
+ pushFromFSp 16
+ pushImm 76
+ add
+ pushFromFSp 12
+ memcpy 0
+ pushFromFSp 16
+ pushImm 92
+ add
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 15
+ memcpy 0
+ pushFromFSp 16
+ ret
+BLADE:
+ popToSp 20
+ popToSp 16
+ popToSp 12
+ popToSp 8
+ popToSp 4
+ popToSp 0
+ pushFromFSp 0
+ pushImm BLADE_T
+ pushFromFSp 8
+ pushFromFSp 12
+ gosub 12, NEWB
+ popToSp 24
+ pushFromFSp 24
+ pushImm 80
+ add
+ pushFromFSp 4
+ memcpy 0
+ pushFromFSp 24
+ pushImm 84
+ add
+ pushFromFSp 16
+ memcpy 0
+ pushFromFSp 24
+ pushImm 88
+ add
+ pushFromFSp 20
+ memcpy 0
+ ret
+BLADES:
+ popToSp 16
+ popToSp 12
+ popToSp 8
+ popToSp 4
+ popToSp 0
+ pushFromFSp 0
+ pushImm 188
+ pushFromFSp 4
+ pushFromFSp 8
+ pushFromFSp 12
+ pushFromFSp 16
+ gosub 8, BLADE
+ pushFromFSp 0
+ pushImm 126
+ pushFromFSp 4
+ pushFromFSp 8
+ pushFromFSp 12
+ pushFromFSp 16
+ gosub 8, BLADE
+ ret
+BLADE_T:
+ popToSp 0
+ pushFromFSp 0
+ gosub 16, L524
+ halt
+Z59:
+ pushFromFSp 0
+ fetchValue 84
+ pushImmf 0
+ subf
+ supzf
+ jz Z60
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 15
+ pushFromFSp 0
+ fetchValue 92
+ sub
+ eqz
+ jz Z60
+ pushFromFSp 0
+ pushImm 84
+ add
+ pushFromFSp 0
+ fetchValue 84
+ syscall 0, 3
+ subf
+ memcpy 0
+ halt
+ jmp Z59
+Z60:
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 15
+ pushFromFSp 0
+ fetchValue 92
+ sub
+ eqz
+ jz Z61
+ pushFromFSp 0
+ pushImm 68
+ add
+ pushFromFSp 0
+ pushFromFSp 0
+ fetchValue 72
+ pushImm -1
+ pushImm 0
+ syscall 2, 10
+ memcpy 0
+ pushFromFSp 0
+ fetchValue 68
+ pushFromFSp 0
+ fetchValue 76
+ pushImmf 0
+ syscall 2, 11
+Z63:
+ pushFromFSp 0
+ fetchValue 88
+ pushImmf 0
+ subf
+ supzf
+ jz Z64
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 15
+ pushFromFSp 0
+ fetchValue 92
+ sub
+ eqz
+ jz Z64
+ pushImmf 0
+ popToSp 32
+ pushImmf 0
+ popToSp 36
+ pushImmf 0
+ popToSp 40
+ pushImmf 1
+ popToSp 44
+ pushFromPSp 32
+ memcpyToSp 16, 16
+ pushFromFSp 0
+ fetchValue 80
+ pushImm 0
+ sub
+ msbi
+ jz Z65
+ pushFromFSp 0
+ pushFromFSp 0
+ fetchValue 80
+ pushFromPSp 16
+ syscall 1, 83
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ memcpyToSp 16, 16
+ jmp Z66
+Z65:
+ pushFromFSp 0
+ syscall 1, 147
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ memcpyToSp 16, 16
+ pushFromPSp 16
+ pushImm 4
+ add
+ pushFromPSp 16
+ fetchValue 4
+ pushImmf 90
+ subf
+ memcpy 0
+Z66:
+ pushFromFSp 0
+ fetchValue 68
+ pushFromPSp 16
+ syscall 2, 12
+ pushFromFSp 0
+ fetchValue 68
+ syscall 2, 14
+ jz Z67
+ pushImm 1
+ popToWp WGRAB
+Z67:
+ pushFromFSp 0
+ pushImm 88
+ add
+ pushFromFSp 0
+ fetchValue 88
+ syscall 0, 3
+ subf
+ memcpy 0
+ halt
+ jmp Z63
+Z64:
+Z61:
+ pushFromFSp 0
+ gosub 16, L1153
+ ret
+SHOT:
+ popToSp 68
+ popToSp 64
+ popToSp 60
+ popToSp 56
+ popToSp 52
+ popToSp 48
+ memcpyToSp 16, 32
+ memcpyToSp 16, 16
+ popToSp 8
+ popToSp 4
+ popToSp 0
+ pushFromFSp 0
+ pushImm SHOT_T
+ pushFromFSp 4
+ pushFromFSp 8
+ gosub 24, NEWB
+ popToSp 72
+ pushFromFSp 72
+ pushImm 112
+ add
+ pushFromPSp 16
+ memcpy 16
+ pushFromFSp 72
+ pushImm 96
+ add
+ pushFromPSp 32
+ memcpy 16
+ pushFromFSp 72
+ pushImm 84
+ add
+ pushFromFSp 52
+ memcpy 0
+ pushFromFSp 72
+ pushImm 88
+ add
+ pushFromFSp 56
+ memcpy 0
+ pushFromFSp 72
+ pushImm 128
+ add
+ pushFromFSp 48
+ memcpy 0
+ pushFromFSp 72
+ pushImm 132
+ add
+ pushFromFSp 64
+ memcpy 0
+ pushFromFSp 72
+ pushImm 136
+ add
+ pushFromFSp 68
+ memcpy 0
+ pushFromFSp 72
+ pushImm 140
+ add
+ pushFromFSp 60
+ memcpy 0
+ ret
+SHOT_T:
+ popToSp 0
+ pushFromFSp 0
+ gosub 4, L524
+ halt
+ pushFromFSp 0
+ fetchValue 140
+ pushImm 0
+ sub
+ msbi
+ jz Z69
+ pushFromFSp 0
+ pushImm 64
+ add
+ pushFromFSp 0
+ pushFromFSp 0
+ fetchValue 140
+ pushFromFSp 0
+ pushImm 112
+ add
+ pushImm 1
+ pushImm 0
+ syscall 1, 22
+ memcpy 0
+Z69:
+Z71:
+ pushFromFSp 0
+ fetchValue 84
+ pushImmf 0
+ subf
+ supzf
+ jz Z72
+ pushFromFSp 0
+ pushImm 84
+ add
+ pushFromFSp 0
+ fetchValue 84
+ syscall 0, 3
+ subf
+ memcpy 0
+ halt
+ jmp Z71
+Z72:
+ pushFromFSp 0
+ fetchValue 64
+ pushImm 0
+ sub
+ neqz
+ jz Z73
+ pushFromFSp 0
+ fetchValue 64
+ gosub 4, ACT
+ jz Z75
+ pushFromFSp 0
+ fetchValue 64
+ syscall 0, 51
+Z75:
+Z73:
+ pushFromFSp 0
+ gosub 4, FLY
+ ret
+FLY:
+ popToSp 0
+ pushFromFSp 0
+ fetchValue 132
+ pushImm 0
+ sub
+ msbi
+ jz Z77
+ pushFromFSp 0
+ pushImm 64
+ add
+ pushFromFSp 0
+ pushFromFSp 0
+ fetchValue 132
+ pushFromFSp 0
+ pushImm 112
+ add
+ pushImm 1
+ pushImm 0
+ syscall 1, 22
+ memcpy 0
+Z77:
+ pushFromFSp 0
+ fetchValue 140
+ pushImm 0
+ sub
+ msbi
+ jz Z79
+ pushFromFSp 0
+ syscall 2, 23
+ syscall 1, 120
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ memcpyToSp 16, 16
+ pushFromPSp 16
+ pushImm 4
+ add
+ pushFromPSp 16
+ fetchValue 4
+ pushImmf 80
+ subf
+ memcpy 0
+ pushFromPSp 16
+ pushFromFSp 0
+ pushImm 112
+ add
+ syscall 0, 5
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ memcpyToSp 16, 16
+ pushFromPSp 16
+ syscall 0, 7
+ drop
+ pushFromPSp 16
+ pushImm 12
+ add
+ pushImmf 1
+ memcpy 0
+ pushFromFSp 0
+ pushImm 96
+ add
+ pushFromPSp 16
+ memcpy 16
+Z79:
+ pushFromFSp 0
+ pushImm 68
+ add
+ pushFromFSp 0
+ pushFromFSp 0
+ fetchValue 72
+ pushImm -1
+ pushImm 0
+ syscall 2, 10
+ memcpy 0
+ pushFromFSp 0
+ fetchValue 68
+ pushFromFSp 0
+ fetchValue 76
+ pushImmf 0
+ syscall 2, 11
+Z81:
+ pushFromFSp 0
+ fetchValue 88
+ pushImmf 0
+ subf
+ supzf
+ jz Z82
+ pushFromFSp 0
+ pushImm 112
+ add
+ pushFromFSp 0
+ pushImm 96
+ add
+ pushFromFSp 0
+ fetchValue 128
+ syscall 0, 3
+ mulf
+ syscall 0, 45
+ pushFromFSp 0
+ fetchValue 64
+ gosub 20, ACT
+ jz Z83
+ pushFromFSp 0
+ fetchValue 64
+ pushFromFSp 0
+ pushImm 112
+ add
+ syscall 0, 38
+ pushFromFSp 0
+ fetchValue 64
+ pushFromFSp 0
+ pushImm 96
+ add
+ syscall 0, 41
+Z83:
+ pushFromFSp 0
+ fetchValue 68
+ pushFromFSp 0
+ pushImm 112
+ add
+ syscall 2, 12
+ pushFromFSp 0
+ fetchValue 68
+ syscall 2, 14
+ jz Z85
+ pushFromFSp 0
+ fetchValue 128
+ pushImmf 59
+ subf
+ supzf
+ jz Z87
+ pushImm 1
+ popToWp WGRAB
+Z87:
+ jmp Z82
+Z85:
+ pushFromFSp 0
+ pushImm 88
+ add
+ pushFromFSp 0
+ fetchValue 88
+ syscall 0, 3
+ subf
+ memcpy 0
+ halt
+ jmp Z81
+Z82:
+ pushFromFSp 0
+ fetchValue 136
+ pushImm 0
+ sub
+ msbi
+ jz Z89
+ pushFromFSp 0
+ fetchValue 64
+ gosub 20, ACT
+ jz Z91
+ pushFromFSp 0
+ fetchValue 64
+ syscall 0, 51
+Z91:
+ pushFromFSp 0
+ syscall 1, 147
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ fetchValue 4
+ popToSp 48
+ pushFromFSp 0
+ pushImm 112
+ add
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ pushImm 4
+ add
+ pushFromFSp 48
+ pushImmf 160
+ subf
+ memcpy 0
+ pushFromFSp 0
+ pushImm 24
+ pushFromPSp 32
+ pushImm 1
+ pushImm 0
+ syscall 1, 22
+ drop
+ pushFromPSp 32
+ pushImm 4
+ add
+ pushFromFSp 48
+ pushImmf 120
+ subf
+ memcpy 0
+ pushFromFSp 0
+ pushImm 64
+ add
+ pushFromFSp 0
+ pushFromFSp 0
+ fetchValue 136
+ pushFromPSp 32
+ pushImm 1
+ pushImm 0
+ syscall 1, 22
+ memcpy 0
+ pushFromFSp 0
+ fetchValue 68
+ pushFromPSp 32
+ syscall 2, 12
+ pushFromFSp 0
+ fetchValue 68
+ pushFromFSp 0
+ fetchValue 76
+ pushImmf 2.5
+ mulf
+ pushImmf 0
+ syscall 2, 11
+ pushImmf 24
+ popToSp 52
+Z93:
+ pushFromFSp 52
+ pushImmf 0
+ subf
+ supzf
+ jz Z94
+ halt
+ pushFromFSp 52
+ syscall 0, 3
+ subf
+ popToSp 52
+ jmp Z93
+Z94:
+ jmp Z90
+Z89:
+ pushFromFSp 0
+ fetchValue 64
+ gosub 20, ACT
+ jz Z95
+ pushFromFSp 0
+ fetchValue 64
+ syscall 0, 51
+Z95:
+Z90:
+ pushFromFSp 0
+ gosub 20, L1153
+ ret
+LUNGE:
+ popToSp 0
+ pushFromPAi SAY_kh1unk_act_atk_lunge
+ syscall 0, 2
+ pushFromFSp 0
+ fetchValue 4
+ pushImm 213
+ pushImmf 8
+ syscall 1, 12
+ pushFromFSp 0
+ pushImm 1601
+ pushImmf 80
+ pushImmf 6
+ pushImmf 26
+ gosub 4, BLADES
+ pushImm 1
+ jz Z97
+ pushFromFSp 0
+ gosub 4, BLADESOFF
+ pushFromFSp 0
+ pushImmf 8
+ gosub 4, TICKFACE
+ pushFromFSp 0
+ pushImm 9
+ pushImm 1
+ pushImm 0
+ syscall 1, 87
+ popToWp WEFF
+ pushFromFSp 0
+ pushImmf 4
+ gosub 4, TICKFACE
+ pushImm 0
+ popToWp WEFH
+Z97:
+ pushFromFSp 0
+ pushImm 213
+ pushImm 1
+ gosub 4, FINISH
+ pushFromFSp 0
+ fetchValue 4
+ pushImm 214
+ pushImmf 0
+ syscall 1, 12
+ pushFromFSp 0
+ pushImm 654
+ pushImmf 80
+ pushImmf 24
+ pushImmf 18
+ gosub 4, BLADES
+ pushImmf 30
+ popToSp 4
+Z99:
+ pushFromFSp 4
+ pushImmf 0
+ subf
+ supzf
+ jz Z100
+ pushFromFSp 0
+ gosub 4, FACE
+ halt
+ pushFromFSp 4
+ syscall 0, 3
+ subf
+ popToSp 4
+ jmp Z99
+Z100:
+ pushFromFSp 0
+ pushImm 214
+ pushImm 0
+ gosub 4, FINISH
+ pushFromFSp 0
+ gosub 4, BLADESOFF
+ ret
+TICKFACE:
+ popToSp 4
+ popToSp 0
+Z101:
+ pushFromFSp 4
+ pushImmf 0
+ subf
+ supzf
+ jz Z102
+ pushFromFSp 0
+ gosub 4, FACE
+ halt
+ pushFromFSp 4
+ syscall 0, 3
+ subf
+ popToSp 4
+ jmp Z101
+Z102:
+ ret
+FINISH:
+ popToSp 8
+ popToSp 4
+ popToSp 0
+ pushFromFSp 0
+ pushFromFSp 4
+ syscall 1, 67
+ pushImmf 2.2
+ mulf
+ pushImmf 8
+ addf
+ popToSp 12
+ halt
+Z103:
+ pushFromFSp 12
+ pushImmf 0
+ subf
+ supzf
+ jz Z104
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 15
+ pushFromFSp 4
+ sub
+ eqz
+ jz Z104
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 14
+ eqz
+ jz Z104
+ pushFromFSp 8
+ jz Z105
+ pushFromFSp 0
+ gosub 8, FACE
+Z105:
+ halt
+ pushFromFSp 12
+ syscall 0, 3
+ subf
+ popToSp 12
+ jmp Z103
+Z104:
+ ret
+STEP:
+ popToSp 16
+ popToSp 12
+ popToSp 8
+ popToSp 4
+ popToSp 0
+ pushFromFSp 0
+ gosub 36, TODIR
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ pushImmf -0.6
+ pushImmf 0.6
+ syscall 0, 18
+ pushImmf 3.141593
+ addf
+ syscall 0, 13
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ pushFromFSp 16
+ pushFromFSp 12
+ syscall 0, 18
+ syscall 0, 36
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 32
+ pushFromFSp 0
+ pushFromFSp 4
+ syscall 1, 67
+ pushImmf 2.2
+ mulf
+ pushImmf 8
+ addf
+ popToSp 48
+ halt
+Z107:
+ pushFromFSp 48
+ pushImmf 0
+ subf
+ supzf
+ jz Z108
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 15
+ pushFromFSp 4
+ sub
+ eqz
+ jz Z108
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 14
+ eqz
+ jz Z108
+ pushFromFSp 0
+ syscall 2, 23
+ syscall 1, 120
+ memcpyToSp 16, 80
+ pushFromPSp 80
+ memcpyToSp 16, 64
+ pushFromFSp 0
+ syscall 1, 147
+ memcpyToSp 16, 96
+ pushFromPSp 96
+ memcpyToSp 16, 80
+ pushFromPSp 64
+ pushFromPSp 32
+ syscall 0, 4
+ memcpyToSp 16, 96
+ pushFromPSp 96
+ pushFromPSp 80
+ syscall 0, 5
+ memcpyToSp 16, 112
+ pushFromPSp 112
+ memcpyToSp 16, 64
+ pushFromPSp 64
+ pushImm 4
+ add
+ pushImmf 0
+ memcpy 0
+ pushFromFSp 0
+ gosub 36, FACE
+ pushFromPSp 64
+ syscall 0, 6
+ pushImmf 30
+ subf
+ supzf
+ jz Z109
+ pushFromPSp 64
+ syscall 0, 7
+ drop
+ pushFromPSp 64
+ pushImm 12
+ add
+ pushImmf 1
+ memcpy 0
+ pushFromFSp 0
+ pushFromPSp 64
+ pushFromFSp 8
+ syscall 1, 111
+Z109:
+ halt
+ pushFromFSp 48
+ syscall 0, 3
+ subf
+ popToSp 48
+ jmp Z107
+Z108:
+ ret
+DANCE:
+ popToSp 0
+ pushFromPAi SAY_kh1unk_act_atk_dance
+ syscall 0, 2
+ pushFromFSp 0
+ fetchValue 4
+ pushImm 215
+ pushImmf 8
+ syscall 1, 12
+ pushImm 1
+ jz Z111
+ pushFromFSp 0
+ gosub 8, BLADESOFF
+ pushFromFSp 0
+ pushImm 4
+ pushImm 1
+ pushImm 0
+ syscall 1, 87
+ drop
+ pushFromFSp 0
+ pushImm 3
+ pushImm 1
+ pushImm 0
+ syscall 1, 87
+ drop
+ pushFromFSp 0
+ pushImmf 8
+ gosub 8, TICKFACE
+ pushFromFSp 0
+ pushImm 6
+ pushImm 1
+ pushImm 0
+ syscall 1, 87
+ popToWp WEFF
+ pushFromFSp 0
+ pushImm 5
+ pushImm 1
+ pushImm 0
+ syscall 1, 87
+ popToWp WEFG
+Z111:
+ pushFromFSp 0
+ pushImm 215
+ pushImm 1
+ gosub 8, FINISH
+ pushImm 1
+ jz Z113
+ pushImm 0
+ popToWp WEFH
+ pushImm 0
+ popToWp WEFI
+Z113:
+ pushImmf 10
+ popToSp 4
+ pushImm 216
+ popToSp 8
+Z115:
+ pushFromFSp 8
+ pushImm 221
+ sub
+ info
+ jz Z116
+ pushImmf 150
+ popToSp 12
+ pushImmf 200
+ popToSp 16
+ pushFromFSp 0
+ gosub 8, FLATDIST
+ pushImmf 400
+ subf
+ supzf
+ jz Z117
+ pushFromFSp 4
+ pushImmf 1.3
+ mulf
+ popToSp 4
+ pushImmf 50
+ popToSp 12
+ pushImmf 100
+ popToSp 16
+Z117:
+ pushFromFSp 0
+ fetchValue 4
+ pushFromFSp 8
+ pushImmf 0
+ syscall 1, 12
+ pushFromFSp 8
+ pushImm 216
+ sub
+ eqz
+ jz Z119
+ pushFromFSp 0
+ pushImm 1601
+ pushImmf 80
+ pushImmf 24
+ pushImmf 36
+ gosub 8, BLADES
+Z119:
+ pushFromFSp 8
+ pushImm 217
+ sub
+ eqz
+ jz Z121
+ pushFromFSp 0
+ pushImm 1601
+ pushImmf 80
+ pushImmf 2
+ pushImmf 40
+ gosub 8, BLADES
+Z121:
+ pushFromFSp 8
+ pushImm 218
+ sub
+ eqz
+ jz Z123
+ pushFromFSp 0
+ pushImm 1601
+ pushImmf 80
+ pushImmf 4
+ pushImmf 38
+ gosub 8, BLADES
+Z123:
+ pushFromFSp 8
+ pushImm 219
+ sub
+ eqz
+ jz Z125
+ pushFromFSp 0
+ pushImm 1601
+ pushImmf 80
+ pushImmf 0
+ pushImmf 22
+ gosub 8, BLADES
+Z125:
+ pushFromFSp 8
+ pushImm 220
+ sub
+ eqz
+ jz Z127
+ pushFromFSp 0
+ pushImm 1601
+ pushImmf 80
+ pushImmf 8
+ pushImmf 60
+ gosub 8, BLADES
+Z127:
+ pushFromFSp 8
+ pushImm 221
+ sub
+ eqz
+ jz Z129
+ pushFromFSp 0
+ pushImm 654
+ pushImmf 110
+ pushImmf 0
+ pushImmf 18
+ gosub 8, BLADES
+Z129:
+ pushFromFSp 0
+ pushFromFSp 8
+ pushFromFSp 4
+ pushFromFSp 16
+ pushFromFSp 12
+ gosub 8, STEP
+ pushFromFSp 8
+ pushImm 1
+ add
+ popToSp 8
+ jmp Z115
+Z116:
+ pushFromFSp 0
+ gosub 8, BLADESOFF
+ pushFromFSp 0
+ pushImm 222
+ pushImmf 0
+ pushImm 0
+ gosub 8, HOLD
+ ret
+BULLETS:
+ popToSp 0
+ pushFromFSp 0
+ syscall 1, 147
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ memcpyToSp 16, 16
+ pushFromPSp 16
+ pushImm 4
+ add
+ pushFromPSp 16
+ fetchValue 4
+ pushImmf 110
+ subf
+ memcpy 0
+ pushFromFSp 0
+ gosub 36, TODIR
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ pushImmf 1.570796
+ syscall 0, 13
+ memcpyToSp 16, 64
+ pushFromPSp 64
+ memcpyToSp 16, 48
+ pushImm 0
+ popToSp 64
+Z131:
+ pushFromFSp 64
+ pushImm 12
+ sub
+ msb
+ jz Z132
+ pushFromFSp 64
+ citf
+ pushImmf 0.5235988
+ mulf
+ popToSp 68
+ pushFromPSp 16
+ pushFromPSp 48
+ pushFromFSp 68
+ cos
+ pushImmf 90
+ mulf
+ syscall 0, 36
+ memcpyToSp 16, 96
+ pushFromPSp 96
+ syscall 0, 4
+ memcpyToSp 16, 112
+ pushFromPSp 112
+ memcpyToSp 16, 80
+ pushFromPSp 80
+ pushImm 4
+ add
+ pushFromPSp 80
+ fetchValue 4
+ pushFromFSp 68
+ sin
+ pushImmf 90
+ mulf
+ addf
+ memcpy 0
+ pushFromFSp 0
+ pushImm 1601
+ pushImmf 40
+ pushFromPSp 80
+ pushFromPSp 32
+ pushImmf 54
+ pushImmf 30
+ pushFromFSp 64
+ citf
+ pushImmf 2
+ mulf
+ addf
+ pushImmf 60
+ pushImm 17
+ pushImm 16
+ pushImm -1
+ gosub 36, SHOT
+ pushFromFSp 64
+ pushImm 1
+ add
+ popToSp 64
+ jmp Z131
+Z132:
+ ret
+RING:
+ popToSp 0
+ pushFromPAi SAY_kh1unk_act_atk_ring
+ syscall 0, 2
+ pushImm 0
+ popToSp 4
+ pushFromFWp WPHASE
+ pushImm 2
+ sub
+ eqz
+ jz Z133
+ pushImmf 3
+ pushImmf 5.99
+ syscall 0, 18
+ cfti
+ popToSp 4
+ pushFromFSp 0
+ pushImm 226
+ pushImmf 8
+ pushImm 1
+ gosub 4, HOLD
+Z133:
+ pushImm 1
+ jz Z135
+ pushFromFSp 0
+ pushImm 15
+ pushImm 1
+ pushImm 0
+ syscall 1, 87
+ drop
+ pushFromFSp 0
+ gosub 4, BULLETS
+Z135:
+ pushFromFSp 0
+ pushFromFSp 4
+ gosub 4, STRAFE
+ ret
+STRAFE:
+ popToSp 4
+ popToSp 0
+ pushFromFSp 0
+ gosub 20, TODIR
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ pushImmf 1.570796
+ syscall 0, 13
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 16
+Z137:
+ pushFromFSp 4
+ pushImm 0
+ sub
+ msbi
+ jz Z138
+ pushImm 227
+ popToSp 32
+ pushImmf 16
+ popToSp 36
+ pushImmf -0.0244346
+ popToSp 40
+ pushFromFSp 4
+ pushImm 0
+ sub
+ eqz
+ jz Z139
+ pushImm 228
+ popToSp 32
+ pushImmf 8
+ popToSp 36
+ pushImmf -0.0174533
+ popToSp 40
+Z139:
+ pushFromFSp 0
+ fetchValue 4
+ pushFromFSp 32
+ pushImmf 0
+ syscall 1, 11
+ pushImm 1
+ eqz
+ jz Z141
+ pushFromFSp 0
+ pushImm -1
+ pushImm 1601
+ pushImmf 170
+ pushImmf 4
+ pushImmf 28
+ gosub 20, BLADE
+Z141:
+ pushFromFSp 0
+ pushFromFSp 32
+ syscall 1, 67
+ pushImmf 2.2
+ mulf
+ pushImmf 4
+ addf
+ popToSp 44
+ halt
+Z143:
+ pushFromFSp 44
+ pushImmf 0
+ subf
+ supzf
+ jz Z144
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 15
+ pushFromFSp 32
+ sub
+ eqz
+ jz Z144
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 14
+ eqz
+ jz Z144
+ pushFromPSp 16
+ pushFromFSp 40
+ syscall 0, 3
+ mulf
+ syscall 0, 13
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 16
+ pushFromFSp 0
+ pushFromPSp 16
+ pushFromFSp 36
+ syscall 1, 111
+ pushFromFSp 0
+ gosub 20, FACE
+ halt
+ pushFromFSp 44
+ syscall 0, 3
+ subf
+ popToSp 44
+ jmp Z143
+Z144:
+ pushFromFSp 4
+ pushImm 1
+ sub
+ popToSp 4
+ jmp Z137
+Z138:
+ ret
+APPROACH:
+ popToSp 4
+ popToSp 0
+ pushFromFSp 0
+ pushFromFSp 4
+ syscall 1, 67
+ pushImmf 2.2
+ mulf
+ pushImmf 8
+ addf
+ popToSp 8
+ halt
+Z145:
+ pushFromFSp 8
+ pushImmf 0
+ subf
+ supzf
+ jz Z146
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 15
+ pushFromFSp 4
+ sub
+ eqz
+ jz Z146
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 14
+ eqz
+ jz Z146
+ pushFromFSp 0
+ gosub 16, FACE
+ pushFromFSp 0
+ gosub 16, FLATDIST
+ pushImmf 400
+ subf
+ supzf
+ jz Z147
+ pushFromFSp 0
+ gosub 16, TODIR
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ memcpyToSp 16, 16
+ pushFromFSp 0
+ pushFromPSp 16
+ pushImmf 10
+ syscall 1, 111
+Z147:
+ halt
+ pushFromFSp 8
+ syscall 0, 3
+ subf
+ popToSp 8
+ jmp Z145
+Z146:
+ ret
+BEAM:
+ popToSp 4
+ popToSp 0
+ pushFromFSp 0
+ pushImm BEAM_T
+ pushImm 1601
+ pushImmf 60
+ gosub 20, NEWB
+ popToSp 8
+ pushFromFSp 0
+ gosub 20, TODIR
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ pushFromFSp 4
+ syscall 0, 13
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 16
+ pushFromPSp 16
+ pushImm 4
+ add
+ pushImmf 0.2
+ memcpy 0
+ pushFromPSp 16
+ syscall 0, 7
+ drop
+ pushFromPSp 16
+ pushImm 12
+ add
+ pushImmf 1
+ memcpy 0
+ pushFromFSp 8
+ pushImm 96
+ add
+ pushFromPSp 16
+ memcpy 16
+ pushFromFSp 8
+ pushImm 128
+ add
+ pushImmf -60
+ pushImmf 60
+ syscall 0, 18
+ memcpy 0
+ pushFromFSp 8
+ pushImm 136
+ add
+ pushImmf -60
+ pushImmf 60
+ syscall 0, 18
+ memcpy 0
+ pushFromFSp 8
+ pushImm 88
+ add
+ pushImmf 0
+ memcpy 0
+ pushFromFSp 8
+ pushImm 132
+ add
+ pushImm 0
+ memcpy 0
+ ret
+BEAMDIR:
+ popToSp 0
+ pushFromFSp 0
+ syscall 2, 23
+ syscall 1, 120
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ memcpyToSp 16, 16
+ pushFromPSp 16
+ pushFromPSp 16
+ fetchValue 0
+ pushFromFSp 0
+ fetchValue 128
+ addf
+ memcpy 0
+ pushFromPSp 16
+ pushImm 4
+ add
+ pushFromPSp 16
+ fetchValue 4
+ pushImmf 80
+ subf
+ memcpy 0
+ pushFromPSp 16
+ pushImm 8
+ add
+ pushFromPSp 16
+ fetchValue 8
+ pushFromFSp 0
+ fetchValue 136
+ addf
+ memcpy 0
+ pushFromPSp 16
+ pushFromFSp 0
+ pushImm 112
+ add
+ syscall 0, 5
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ memcpyToSp 16, 16
+ pushFromPSp 16
+ syscall 0, 7
+ drop
+ pushFromFSp 0
+ pushImm 96
+ add
+ pushFromPSp 16
+ pushFromFSp 0
+ pushImm 96
+ add
+ syscall 0, 5
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ pushImmf 0.02
+ syscall 0, 3
+ mulf
+ syscall 0, 36
+ memcpyToSp 16, 64
+ pushFromPSp 64
+ syscall 0, 4
+ memcpyToSp 16, 80
+ pushFromPSp 80
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ fetchValue 4
+ pushImmf 0.5
+ subf
+ supzf
+ jz Z149
+ pushFromPSp 32
+ pushImm 4
+ add
+ pushImmf 0.5
+ memcpy 0
+Z149:
+ pushFromPSp 32
+ fetchValue 4
+ pushImmf -0.5
+ subf
+ infzf
+ jz Z151
+ pushFromPSp 32
+ pushImm 4
+ add
+ pushImmf -0.5
+ memcpy 0
+Z151:
+ pushFromPSp 32
+ syscall 0, 7
+ drop
+ pushFromPSp 32
+ pushImm 12
+ add
+ pushImmf 1
+ memcpy 0
+ pushFromFSp 0
+ pushImm 96
+ add
+ pushFromPSp 32
+ memcpy 16
+ ret
+BEAMHIT:
+ popToSp 0
+ pushFromFSp 0
+ syscall 1, 147
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ memcpyToSp 16, 16
+ pushImmf 1000
+ popToSp 32
+ pushFromFSp 0
+ fetchValue 100
+ pushImmf 0.05
+ subf
+ supzf
+ jz Z153
+ pushFromPSp 16
+ fetchValue 4
+ pushFromFSp 0
+ fetchValue 116
+ subf
+ pushFromFSp 0
+ fetchValue 100
+ divf
+ popToSp 36
+ pushFromFSp 36
+ pushFromFSp 32
+ subf
+ infzf
+ jz Z155
+ pushFromFSp 36
+ popToSp 32
+Z155:
+Z153:
+ pushFromFSp 32
+ pushImmf 1000
+ subf
+ infzf
+ jz Z157
+ pushFromFSp 0
+ pushImm 112
+ add
+ pushFromFSp 0
+ pushImm 96
+ add
+ pushFromFSp 32
+ syscall 0, 36
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ syscall 0, 4
+ memcpyToSp 16, 64
+ pushFromPSp 64
+ memcpyToSp 16, 16
+ pushFromPSp 16
+ pushImm 12
+ add
+ pushImmf 1
+ memcpy 0
+ pushFromFSp 0
+ fetchValue 132
+ gosub 24, ACT
+ jz Z159
+ pushFromFSp 0
+ fetchValue 132
+ pushFromPSp 16
+ syscall 0, 38
+ jmp Z160
+Z159:
+ pushFromFSp 0
+ pushImm 132
+ add
+ pushFromFSp 0
+ pushImm 30
+ pushFromPSp 16
+ pushImm 1
+ pushImm 0
+ syscall 1, 22
+ memcpy 0
+Z160:
+ jmp Z158
+Z157:
+ pushFromFSp 0
+ fetchValue 132
+ gosub 24, ACT
+ jz Z161
+ pushFromFSp 0
+ fetchValue 132
+ syscall 0, 51
+Z161:
+Z158:
+ pushFromFSp 0
+ syscall 2, 23
+ syscall 1, 120
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 16
+ pushFromPSp 16
+ pushImm 4
+ add
+ pushFromPSp 16
+ fetchValue 4
+ pushImmf 80
+ subf
+ memcpy 0
+ pushFromPSp 16
+ pushFromFSp 0
+ pushImm 112
+ add
+ syscall 0, 5
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 16
+ pushFromPSp 16
+ fetchValue 0
+ pushFromFSp 0
+ fetchValue 96
+ mulf
+ pushFromPSp 16
+ fetchValue 4
+ pushFromFSp 0
+ fetchValue 100
+ mulf
+ addf
+ pushFromPSp 16
+ fetchValue 8
+ pushFromFSp 0
+ fetchValue 104
+ mulf
+ addf
+ popToSp 36
+ pushFromFSp 36
+ pushFromFSp 32
+ subf
+ supzf
+ jz Z163
+ pushFromFSp 32
+ popToSp 36
+Z163:
+ pushFromFSp 36
+ pushImmf 0
+ subf
+ infzf
+ jz Z165
+ pushImmf 0
+ popToSp 36
+Z165:
+ pushFromFSp 0
+ pushImm 112
+ add
+ pushFromFSp 0
+ pushImm 96
+ add
+ pushFromFSp 36
+ syscall 0, 36
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ syscall 0, 4
+ memcpyToSp 16, 64
+ pushFromPSp 64
+ memcpyToSp 16, 16
+ pushFromPSp 16
+ pushImm 12
+ add
+ pushImmf 1
+ memcpy 0
+ pushFromFSp 0
+ pushImm 88
+ add
+ pushFromFSp 0
+ fetchValue 88
+ syscall 0, 3
+ subf
+ memcpy 0
+ pushFromFSp 0
+ fetchValue 88
+ pushImmf 0
+ subf
+ infoezf
+ jz Z167
+ pushFromFSp 0
+ fetchValue 68
+ pushImm 0
+ sub
+ neqz
+ jz Z169
+ pushFromFSp 0
+ fetchValue 68
+ syscall 2, 13
+Z169:
+ pushFromFSp 0
+ pushImm 68
+ add
+ pushFromFSp 0
+ pushFromFSp 0
+ fetchValue 72
+ pushImm -1
+ pushImm 0
+ syscall 2, 10
+ memcpy 0
+ pushFromFSp 0
+ fetchValue 68
+ pushFromFSp 0
+ fetchValue 76
+ pushImmf 0
+ syscall 2, 11
+ pushFromFSp 0
+ pushImm 88
+ add
+ pushImmf 30
+ memcpy 0
+Z167:
+ pushFromFSp 0
+ fetchValue 68
+ pushFromPSp 16
+ syscall 2, 12
+ ret
+BEAM_T:
+ popToSp 0
+ pushFromFSp 0
+ gosub 16, L524
+ halt
+Z171:
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 15
+ pushImm 237
+ sub
+ eqz
+ jz Z172
+ halt
+ jmp Z171
+Z172:
+Z173:
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 15
+ pushImm 238
+ sub
+ eqz
+ jz Z174
+ pushFromFSp 0
+ pushImm 112
+ add
+ pushFromFSp 0
+ pushImm 83
+ pushImmf 0
+ popToSp 16
+ pushImmf 0
+ popToSp 20
+ pushImmf 0
+ popToSp 24
+ pushImmf 1
+ popToSp 28
+ pushFromPSp 16
+ syscall 1, 83
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ memcpy 16
+ pushFromFSp 0
+ gosub 16, BEAMDIR
+ pushFromFSp 0
+ fetchValue 64
+ gosub 16, ACT
+ eqz
+ jz Z175
+ pushFromFSp 0
+ pushImm 64
+ add
+ pushFromFSp 0
+ pushImm 29
+ pushFromFSp 0
+ pushImm 112
+ add
+ pushImm 1
+ pushImm 0
+ syscall 1, 22
+ memcpy 0
+Z175:
+ pushFromFSp 0
+ fetchValue 64
+ pushImm 0
+ sub
+ neqz
+ jz Z177
+ pushFromFSp 0
+ fetchValue 64
+ pushFromFSp 0
+ pushImm 112
+ add
+ syscall 0, 38
+ pushFromFSp 0
+ fetchValue 64
+ pushFromFSp 0
+ pushImm 96
+ add
+ syscall 0, 41
+Z177:
+ pushFromFSp 0
+ gosub 16, BEAMHIT
+ halt
+ jmp Z173
+Z174:
+ pushFromFSp 0
+ fetchValue 132
+ gosub 16, ACT
+ jz Z179
+ pushFromFSp 0
+ fetchValue 132
+ syscall 0, 51
+Z179:
+ pushFromFSp 0
+ fetchValue 64
+ gosub 16, ACT
+ jz Z181
+ pushFromFSp 0
+ fetchValue 64
+ syscall 0, 51
+Z181:
+ pushFromFSp 0
+ pushImm 64
+ add
+ pushImm 0
+ memcpy 0
+ pushFromFSp 0
+ gosub 16, L1153
+ ret
+LASER:
+ popToSp 0
+ pushFromPAi SAY_kh1unk_act_atk_laser
+ syscall 0, 2
+ pushFromFSp 0
+ fetchValue 4
+ pushImm 237
+ pushImmf 8
+ syscall 1, 12
+ pushImm 1
+ jz Z183
+ pushFromFSp 0
+ pushImm 26
+ pushImm 1
+ pushImm 0
+ syscall 1, 87
+ drop
+ pushFromFSp 0
+ pushImm 27
+ pushImm 1
+ pushImm 0
+ syscall 1, 87
+ popToWp WEFD
+ pushFromFSp 0
+ pushImmf 0
+ gosub 4, BEAM
+ pushFromFSp 0
+ pushImmf 0.5236
+ gosub 4, BEAM
+ pushFromFSp 0
+ pushImmf -0.5236
+ gosub 4, BEAM
+ pushFromFSp 0
+ pushImmf 1.0472
+ gosub 4, BEAM
+ pushFromFSp 0
+ pushImmf -1.0472
+ gosub 4, BEAM
+Z183:
+ pushFromFSp 0
+ pushImm 237
+ gosub 4, APPROACH
+ pushImm 1
+ jz Z185
+ pushFromFSp 0
+ pushImm 0
+ gosub 4, SWORDS
+ pushFromFSp 0
+ pushImm 28
+ pushImm 1
+ pushImm 0
+ syscall 1, 87
+ popToWp WEFE
+Z185:
+ pushImm 10
+ popToSp 4
+Z187:
+ pushImm 0
+ pushFromFSp 4
+ sub
+ msb
+ jz Z188
+ pushFromFSp 0
+ fetchValue 4
+ pushImm 238
+ pushImmf 0
+ syscall 1, 11
+ pushImm 1
+ eqz
+ jz Z189
+ pushFromFSp 0
+ pushImm -1
+ pushImm 1601
+ pushImmf 240
+ pushImmf 14
+ pushImmf 24
+ gosub 4, BLADE
+Z189:
+ pushFromFSp 0
+ pushImm 238
+ gosub 4, APPROACH
+ pushFromFSp 4
+ pushImm 1
+ sub
+ popToSp 4
+ jmp Z187
+Z188:
+ pushFromFSp 0
+ pushImm 1
+ gosub 4, SWORDS
+ pushFromFSp 0
+ gosub 4, ENDCHARGE
+ pushFromFSp 0
+ pushImm 239
+ pushImmf 0
+ pushImm 1
+ gosub 4, HOLD
+ ret
+THROWN:
+ popToSp 20
+ popToSp 16
+ popToSp 12
+ popToSp 8
+ popToSp 4
+ popToSp 0
+ pushFromFSp 0
+ pushImm THROWN_T
+ pushImm 654
+ pushImmf 70
+ gosub 12, NEWB
+ popToSp 24
+ pushFromFSp 24
+ pushImm 80
+ add
+ pushFromFSp 4
+ memcpy 0
+ pushFromFSp 24
+ pushImm 84
+ add
+ pushFromFSp 8
+ memcpy 0
+ pushFromFSp 24
+ pushImm 128
+ add
+ pushFromFSp 12
+ memcpy 0
+ pushFromFSp 24
+ pushImm 96
+ add
+ pushFromFSp 16
+ memcpy 0
+ pushFromFSp 24
+ pushImm 100
+ add
+ pushFromFSp 20
+ memcpy 0
+ ret
+THROWN_T:
+ popToSp 0
+ pushFromFSp 0
+ gosub 4, L524
+ halt
+Z191:
+ pushFromFSp 0
+ fetchValue 84
+ pushImmf 0
+ subf
+ supzf
+ jz Z192
+ pushFromFSp 0
+ pushImm 84
+ add
+ pushFromFSp 0
+ fetchValue 84
+ syscall 0, 3
+ subf
+ memcpy 0
+ halt
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 15
+ pushFromFSp 0
+ fetchValue 92
+ sub
+ neqz
+ jz Z193
+ pushFromFSp 0
+ gosub 4, L1153
+ ret
+Z193:
+ jmp Z191
+Z192:
+ pushFromFSp 0
+ gosub 4, AIMTHROW
+ pushFromFSp 0
+ pushImm 132
+ add
+ pushImm 22
+ memcpy 0
+ pushFromFSp 0
+ pushImm 136
+ add
+ pushImm 23
+ memcpy 0
+ pushFromFSp 0
+ pushImm 140
+ add
+ pushImm -1
+ memcpy 0
+ pushFromFSp 0
+ gosub 4, FLY
+ ret
+AIMTHROW:
+ popToSp 0
+ pushFromFSp 0
+ fetchValue 96
+ popToSp 4
+ pushFromFSp 0
+ fetchValue 100
+ pushImmf 0.35
+ pushFromFSp 4
+ pushImmf 300
+ subf
+ pushImmf 0.0002917
+ mulf
+ subf
+ mulf
+ popToSp 8
+ pushFromFSp 0
+ pushFromFSp 0
+ fetchValue 80
+ pushImmf 0
+ popToSp 32
+ pushImmf 0
+ popToSp 36
+ pushImmf 0
+ popToSp 40
+ pushImmf 1
+ popToSp 44
+ pushFromPSp 32
+ syscall 1, 83
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 16
+ pushFromFSp 0
+ pushImm 112
+ add
+ pushFromPSp 16
+ memcpy 16
+ pushFromFSp 0
+ gosub 28, TODIR
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ pushFromFSp 8
+ syscall 0, 13
+ memcpyToSp 16, 64
+ pushFromPSp 64
+ pushFromFSp 4
+ pushImmf 0
+ pushImmf 200
+ syscall 0, 18
+ addf
+ syscall 0, 36
+ memcpyToSp 16, 80
+ pushFromPSp 80
+ memcpyToSp 16, 32
+ pushFromFSp 0
+ syscall 1, 147
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 16
+ pushFromPSp 16
+ pushFromPSp 32
+ syscall 0, 4
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ pushImm 4
+ add
+ pushFromPSp 16
+ fetchValue 4
+ pushImmf 120
+ subf
+ memcpy 0
+ pushFromPSp 32
+ pushFromFSp 0
+ pushImm 112
+ add
+ syscall 0, 5
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 32
+ pushFromFSp 0
+ pushImm 88
+ add
+ pushFromPSp 32
+ syscall 0, 6
+ pushFromFSp 0
+ fetchValue 128
+ divf
+ memcpy 0
+ pushFromPSp 32
+ syscall 0, 7
+ drop
+ pushFromPSp 32
+ pushImm 12
+ add
+ pushImmf 1
+ memcpy 0
+ pushFromFSp 0
+ pushImm 96
+ add
+ pushFromPSp 32
+ memcpy 16
+ ret
+THROW:
+ popToSp 0
+ pushFromPAi SAY_kh1unk_act_atk_blades
+ syscall 0, 2
+ pushFromFSp 0
+ gosub 16, FLATDIST
+ popToSp 4
+ pushImmf 300
+ popToSp 8
+ pushImmf 20
+ popToSp 12
+ pushFromFSp 4
+ pushImmf 500
+ subf
+ supoezf
+ jz Z195
+ pushFromFSp 4
+ pushImmf 900
+ subf
+ infzf
+ jz Z195
+ pushImmf 600
+ popToSp 8
+ pushImmf 15
+ popToSp 12
+Z195:
+ pushFromFSp 4
+ pushImmf 900
+ subf
+ supoezf
+ jz Z197
+ pushFromFSp 4
+ pushImmf 1200
+ subf
+ infzf
+ jz Z197
+ pushImmf 900
+ popToSp 8
+ pushImmf 10
+ popToSp 12
+Z197:
+ pushFromFSp 0
+ gosub 16, TODIR
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ memcpyToSp 16, 16
+ pushFromFSp 0
+ pushFromPSp 16
+ syscall 1, 79
+ pushFromFSp 0
+ fetchValue 4
+ pushImm 229
+ pushImmf 4
+ syscall 1, 12
+ pushImm 1
+ jz Z199
+ pushFromFSp 0
+ pushImm 20
+ pushImm 1
+ pushImm 0
+ syscall 1, 87
+ drop
+ pushFromFSp 0
+ pushImm 21
+ pushImm 1
+ pushImm 0
+ syscall 1, 87
+ drop
+ pushFromFSp 0
+ pushImm 168
+ pushImmf 14
+ pushFromFSp 12
+ pushFromFSp 8
+ pushImmf -1
+ gosub 16, THROWN
+ pushFromFSp 0
+ pushImm 97
+ pushImmf 28
+ pushFromFSp 12
+ pushFromFSp 8
+ pushImmf 1
+ gosub 16, THROWN
+ jmp Z200
+Z199:
+ pushFromFSp 0
+ pushImm 1601
+ pushImmf 80
+ pushImmf 10
+ pushImmf 18
+ gosub 16, BLADES
+Z200:
+ pushFromFSp 0
+ pushImm 229
+ pushImm 0
+ gosub 16, FINISH
+ ret
+STANCE:
+ popToSp 0
+ pushFromPAi SAY_kh1unk_act_stance
+ syscall 0, 2
+ pushFromFSp 0
+ fetchValue 4
+ pushImm 210
+ pushImmf 4
+ syscall 1, 12
+ pushImm 1
+ jz Z201
+ pushFromFSp 0
+ gosub 8, BLADESOFF
+ pushFromFSp 0
+ pushImmf 20
+ gosub 8, TICKFACE
+ pushFromFSp 0
+ pushImm 11
+ pushImm 1
+ pushImm 0
+ syscall 1, 87
+ popToWp WEFJ
+Z201:
+ pushFromFSp 0
+ pushImm 210
+ pushImm 1
+ gosub 8, FINISH
+ pushFromFSp 0
+ syscall 1, 84
+ pushImm 0
+ syscall 1, 228
+ popToSp 4
+ pushImmf 45
+ pushImmf 75
+ syscall 0, 18
+ popToSp 8
+ pushFromFSp 0
+ fetchValue 4
+ pushImm 211
+ pushImmf 4
+ syscall 1, 12
+Z203:
+ pushFromFSp 8
+ pushImmf 0
+ subf
+ supzf
+ jz Z204
+ pushFromFSp 0
+ gosub 8, FACE
+ halt
+ pushFromFSp 8
+ syscall 0, 3
+ subf
+ popToSp 8
+ pushFromFSp 0
+ syscall 1, 84
+ pushImm 0
+ syscall 1, 228
+ pushFromFSp 4
+ sub
+ msb
+ jz Z205
+ pushFromFSp 0
+ gosub 8, LUNGE
+ ret
+Z205:
+ jmp Z203
+Z204:
+ pushFromFSp 0
+ fetchValue 4
+ pushImm 212
+ pushImmf 0
+ syscall 1, 12
+ pushImm 1
+ jz Z207
+ pushFromFSp 0
+ gosub 8, BLADESOFF
+ pushFromFSp 0
+ pushImm 10
+ pushImm 1
+ pushImm 0
+ syscall 1, 87
+ drop
+ pushFromFSp 0
+ pushImm 12
+ pushImm 1
+ pushImm 0
+ syscall 1, 87
+ drop
+Z207:
+ pushFromFSp 0
+ pushImm 212
+ pushImm 0
+ gosub 8, FINISH
+ ret
+TETHER:
+ popToSp 0
+ pushFromFSp 0
+ pushImm TETHER_T
+ pushImm 0
+ pushImmf 0
+ gosub 4, NEWB
+ popToSp 4
+ ret
+TETHER_T:
+ popToSp 0
+ pushFromFSp 0
+ gosub 28, L524
+ halt
+ pushFromFSp 0
+ pushImm 64
+ add
+ pushFromFSp 0
+ pushImm 34
+ pushFromFSp 0
+ pushImm 112
+ add
+ pushImm 1
+ pushImm 0
+ syscall 1, 22
+ memcpy 0
+ pushFromFSp 0
+ syscall 2, 23
+ syscall 1, 120
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ memcpyToSp 16, 16
+ pushFromPSp 16
+ pushImm 4
+ add
+ pushFromPSp 16
+ fetchValue 4
+ pushImmf 90
+ subf
+ memcpy 0
+ pushFromFSp 0
+ pushImm 132
+ add
+ pushFromFSp 0
+ pushImm 35
+ pushFromPSp 16
+ pushImm 1
+ pushImm 0
+ syscall 1, 22
+ memcpy 0
+Z209:
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 15
+ pushFromFSp 0
+ fetchValue 92
+ sub
+ eqz
+ jz Z210
+ pushFromFSp 0
+ fetchValue 64
+ gosub 28, ACT
+ jz Z210
+ pushFromFSp 0
+ pushImm 168
+ pushImmf 0
+ popToSp 48
+ pushImmf 0
+ popToSp 52
+ pushImmf 0
+ popToSp 56
+ pushImmf 1
+ popToSp 60
+ pushFromPSp 48
+ syscall 1, 83
+ memcpyToSp 16, 64
+ pushFromPSp 64
+ memcpyToSp 16, 32
+ pushFromFSp 0
+ syscall 2, 23
+ syscall 1, 120
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 16
+ pushFromPSp 16
+ pushImm 4
+ add
+ pushFromPSp 16
+ fetchValue 4
+ pushImmf 90
+ subf
+ memcpy 0
+ pushFromFSp 0
+ fetchValue 64
+ pushFromPSp 32
+ syscall 0, 38
+ pushFromPSp 32
+ pushFromPSp 16
+ syscall 0, 5
+ memcpyToSp 16, 64
+ pushFromPSp 64
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ syscall 0, 6
+ popToSp 64
+ pushFromPSp 48
+ syscall 0, 7
+ drop
+ pushFromPSp 48
+ pushImm 12
+ add
+ pushImmf 1
+ memcpy 0
+ pushFromFSp 0
+ fetchValue 64
+ pushImmf 1
+ popToSp 80
+ pushImmf 1
+ popToSp 84
+ pushFromFSp 64
+ pushImmf 800
+ divf
+ popToSp 88
+ pushImmf 1
+ popToSp 92
+ pushFromPSp 80
+ syscall 0, 39
+ pushFromFSp 0
+ fetchValue 64
+ pushFromPSp 48
+ syscall 0, 41
+ halt
+ jmp Z209
+Z210:
+ pushFromFSp 0
+ fetchValue 64
+ gosub 28, ACT
+ jz Z211
+ pushFromFSp 0
+ fetchValue 64
+ syscall 0, 51
+Z211:
+ pushFromFSp 0
+ pushImm 64
+ add
+ pushImm 0
+ memcpy 0
+ pushFromFSp 0
+ syscall 2, 23
+ syscall 1, 120
+ memcpyToSp 16, 80
+ pushFromPSp 80
+ memcpyToSp 16, 16
+ pushFromPSp 16
+ pushImm 4
+ add
+ pushFromPSp 16
+ fetchValue 4
+ pushImmf 90
+ subf
+ memcpy 0
+ pushFromFSp 0
+ pushImm 38
+ pushFromPSp 16
+ pushImm 1
+ pushImm 0
+ syscall 1, 22
+ drop
+ pushFromFSp 0
+ gosub 28, L1153
+ ret
+ORB:
+ popToSp 4
+ popToSp 0
+ pushFromFSp 0
+ pushImm ORB_T
+ pushImm 0
+ pushImmf 0
+ gosub 8, NEWB
+ popToSp 8
+ pushFromFSp 8
+ pushImm 84
+ add
+ pushFromFSp 4
+ memcpy 0
+ ret
+ORB_T:
+ popToSp 0
+ pushFromFSp 0
+ gosub 32, L524
+ halt
+Z213:
+ pushFromFSp 0
+ fetchValue 84
+ pushImmf 0
+ subf
+ supzf
+ jz Z214
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 15
+ pushFromFSp 0
+ fetchValue 92
+ sub
+ eqz
+ jz Z214
+ pushFromFSp 0
+ pushImm 84
+ add
+ pushFromFSp 0
+ fetchValue 84
+ syscall 0, 3
+ subf
+ memcpy 0
+ halt
+ jmp Z213
+Z214:
+Z215:
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 15
+ pushFromFSp 0
+ fetchValue 92
+ sub
+ eqz
+ jz Z216
+ pushFromFSp 0
+ fetchValue 64
+ gosub 32, ACT
+ eqz
+ jz Z217
+ pushFromFSp 0
+ pushImm 88
+ add
+ pushImmf 0
+ memcpy 0
+ pushFromFSp 0
+ pushImm 64
+ add
+ pushFromFSp 0
+ pushImm 36
+ pushFromFSp 0
+ syscall 2, 23
+ syscall 1, 120
+ memcpyToSp 16, 16
+ pushFromPSp 16
+ pushImm 1
+ pushImm 0
+ syscall 1, 22
+ memcpy 0
+Z217:
+ pushFromFSp 0
+ pushImm 168
+ pushImmf 0
+ popToSp 32
+ pushImmf 0
+ popToSp 36
+ pushImmf 0
+ popToSp 40
+ pushImmf 1
+ popToSp 44
+ pushFromPSp 32
+ syscall 1, 83
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 16
+ pushFromFSp 0
+ syscall 2, 23
+ syscall 1, 120
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ pushImm 4
+ add
+ pushFromPSp 32
+ fetchValue 4
+ pushImmf 90
+ subf
+ memcpy 0
+ pushFromFSp 0
+ fetchValue 88
+ pushImmf 1.5708
+ mulf
+ sin
+ popToSp 48
+ pushFromPSp 32
+ pushImmf 1
+ pushFromFSp 48
+ subf
+ syscall 0, 36
+ memcpyToSp 16, 64
+ pushFromPSp 64
+ pushFromPSp 16
+ pushFromFSp 48
+ syscall 0, 36
+ memcpyToSp 16, 80
+ pushFromPSp 80
+ syscall 0, 4
+ memcpyToSp 16, 96
+ pushFromPSp 96
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ pushImm 4
+ add
+ pushFromPSp 32
+ fetchValue 4
+ pushFromFSp 0
+ fetchValue 88
+ pushImmf 3.1416
+ mulf
+ sin
+ pushImmf 60
+ mulf
+ subf
+ memcpy 0
+ pushFromPSp 32
+ pushImm 12
+ add
+ pushImmf 1
+ memcpy 0
+ pushFromFSp 0
+ fetchValue 64
+ pushImm 0
+ sub
+ neqz
+ jz Z219
+ pushFromFSp 0
+ fetchValue 64
+ pushFromPSp 32
+ syscall 0, 38
+Z219:
+ pushFromFSp 0
+ pushImm 88
+ add
+ pushFromFSp 0
+ fetchValue 88
+ syscall 0, 3
+ pushImmf 0.016667
+ mulf
+ addf
+ memcpy 0
+ pushFromFSp 0
+ fetchValue 88
+ pushImmf 1
+ subf
+ supoezf
+ jz Z221
+ pushFromFSp 0
+ pushImm 88
+ add
+ pushImmf 0
+ memcpy 0
+Z221:
+ halt
+ jmp Z215
+Z216:
+ pushFromFSp 0
+ fetchValue 64
+ gosub 32, ACT
+ jz Z223
+ pushFromFSp 0
+ fetchValue 64
+ syscall 0, 51
+Z223:
+ pushFromFSp 0
+ pushImm 64
+ add
+ pushImm 0
+ memcpy 0
+ pushFromFSp 0
+ gosub 32, L1153
+ ret
+GRAB:
+ popToSp 0
+ pushFromPAi SAY_kh1unk_act_atk_grab
+ syscall 0, 2
+ pushFromFSp 0
+ gosub 20, FLATDIST
+ pushImmf 1200
+ subf
+ supzf
+ jz Z225
+ pushFromFSp 0
+ pushImm 0
+ pushImmf 35
+ gosub 20, GLIDE
+Z225:
+ pushImm 0
+ popToWp WGRAB
+ pushFromFSp 0
+ fetchValue 4
+ pushImm 230
+ pushImmf 8
+ syscall 1, 12
+ pushImm 1
+ jz Z227
+ pushFromFSp 0
+ syscall 1, 147
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ memcpyToSp 16, 16
+ pushFromPSp 16
+ pushImm 4
+ add
+ pushFromPSp 16
+ fetchValue 4
+ pushImmf 100
+ subf
+ memcpy 0
+ pushFromFSp 0
+ gosub 20, TODIR
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 32
+ pushFromFSp 0
+ pushImm 1601
+ pushImmf 60
+ pushFromPSp 16
+ pushFromPSp 32
+ pushImmf 60
+ pushImmf 8
+ pushImmf 20
+ pushImm -1
+ pushImm -1
+ pushImm -1
+ gosub 20, SHOT
+ pushFromFSp 0
+ pushImmf 8
+ gosub 20, TICKFACE
+ pushFromFSp 0
+ pushImm 32
+ pushImm 1
+ pushImm 0
+ syscall 1, 87
+ drop
+ pushFromFSp 0
+ pushImm 33
+ pushImm 1
+ pushImm 0
+ syscall 1, 87
+ drop
+ jmp Z228
+Z227:
+ pushFromFSp 0
+ gosub 20, FLATDIST
+ pushImmf 300
+ subf
+ infzf
+ jz Z229
+ pushFromFSp 0
+ pushImm -1
+ pushImm 1601
+ pushImmf 240
+ pushImmf 8
+ pushImmf 12
+ gosub 20, BLADE
+Z229:
+Z228:
+ pushFromFSp 0
+ pushImm 230
+ pushImm 1
+ gosub 20, FINISH
+ pushImm 1
+ jz Z231
+ pushFromFWp WGRAB
+ eqz
+ jz Z231
+ pushImmf 14
+ gosub 20, WAIT
+Z231:
+ pushFromFWp WGRAB
+ jz Z233
+ pushFromFSp 0
+ fetchValue 4
+ pushImm 231
+ pushImmf 0
+ syscall 1, 12
+ pushImm 1
+ jz Z235
+ pushFromFSp 0
+ gosub 20, TETHER
+ pushFromFSp 0
+ pushImmf 0
+ gosub 20, ORB
+ pushFromFSp 0
+ pushImmf 30
+ gosub 20, ORB
+ pushFromFSp 0
+ pushImmf 60
+ gosub 20, ORB
+Z235:
+ pushFromFSp 0
+ pushImm 1601
+ pushImmf 90
+ pushImmf 120
+ pushImmf 30
+ gosub 20, BLADES
+ pushFromFSp 0
+ pushImm 654
+ pushImmf 110
+ pushImmf 154
+ pushImmf 24
+ gosub 20, BLADES
+ pushFromFSp 0
+ pushImm 231
+ pushImm 1
+ gosub 20, FINISH
+ jmp Z234
+Z233:
+ pushFromFWp WPHASE
+ pushImm 1
+ sub
+ eqz
+ jz Z237
+ pushFromFWp WCOUNT
+ pushImm 2
+ add
+ popToWp WCOUNT
+Z237:
+ pushFromFSp 0
+ pushImm 232
+ pushImmf 0
+ pushImm 0
+ gosub 20, HOLD
+Z234:
+ ret
+DECIDE:
+ popToSp 0
+ pushImmf 1
+ syscall 0, 17
+ popToSp 4
+ pushFromFSp 0
+ gosub 8, FLATDIST
+ popToSp 8
+ pushFromFWp WSTEP
+ popToSp 12
+ pushFromFSp 0
+ syscall 1, 84
+ pushImm 0
+ syscall 1, 230
+ popToSp 16
+ pushFromFSp 12
+ pushImm 0
+ sub
+ eqz
+ jz Z239
+ pushFromFWp WPHASE
+ pushImm 0
+ sub
+ eqz
+ jz Z241
+ pushFromFSp 16
+ pushImmf 0.7
+ subf
+ infzf
+ jz Z241
+ pushImm 1
+ popToWp WPHASE
+ pushImm 0
+ popToWp WCOUNT
+ pushImm 50
+ popToWp WSTEP
+ pushFromFSp 8
+ pushImmf 600
+ subf
+ supzf
+ jz Z243
+ pushFromFSp 0
+ pushFromPAi TX_warp
+ syscall 1, 8
+Z243:
+ ret
+Z241:
+ pushFromFWp WPHASE
+ pushImm 1
+ sub
+ eqz
+ jz Z245
+ pushFromFSp 16
+ pushImmf 0.3
+ subf
+ infzf
+ jz Z245
+ pushImm 2
+ popToWp WPHASE
+ pushImm 0
+ popToWp WCOUNT
+ pushImm 60
+ popToWp WSTEP
+ pushFromFSp 0
+ pushFromPAi TX_atk_laser
+ syscall 1, 8
+ ret
+Z245:
+ pushFromFWp WPHASE
+ pushImm 0
+ sub
+ eqz
+ jz Z247
+ pushImm 1
+ popToSp 12
+ jmp Z248
+Z247:
+ pushFromFWp WPHASE
+ pushImm 1
+ sub
+ eqz
+ jz Z249
+ pushImm 4
+ pushFromFWp WCOUNT
+ sub
+ msb
+ jz Z251
+ pushImm 0
+ popToWp WCOUNT
+ pushImm 50
+ popToWp WSTEP
+ pushFromFSp 8
+ pushImmf 1200
+ subf
+ supzf
+ jz Z253
+ pushFromFSp 0
+ pushFromPAi TX_warp
+ syscall 1, 8
+Z253:
+ ret
+Z251:
+ pushFromFWp WCOUNT
+ pushImm 1
+ add
+ popToWp WCOUNT
+ pushImm 20
+ popToSp 12
+ jmp Z250
+Z249:
+ pushFromFWp WCOUNT
+ pushImm 0
+ sub
+ eqz
+ jz Z255
+ pushImm 1
+ popToWp WCOUNT
+ pushImm 50
+ popToWp WSTEP
+ ret
+Z255:
+ pushImm 2
+ pushFromFWp WCOUNT
+ sub
+ msb
+ jz Z257
+ pushImm 0
+ popToWp WCOUNT
+ pushImm 40
+ popToWp WSTEP
+ pushFromFSp 4
+ pushImmf 0.7
+ subf
+ infzf
+ jz Z259
+ pushFromFSp 0
+ pushFromPAi TX_atk_grab
+ syscall 1, 8
+Z259:
+ ret
+Z257:
+ pushFromFWp WCOUNT
+ pushImm 1
+ add
+ popToWp WCOUNT
+ pushImm 20
+ popToSp 12
+Z250:
+Z248:
+Z239:
+ pushFromFSp 12
+ pushImm 1
+ sub
+ eqz
+ jz Z261
+ pushImm 5
+ popToWp WSTEP
+ pushFromFSp 8
+ pushImmf 350
+ subf
+ infzf
+ jz Z263
+ pushFromFSp 4
+ pushImmf 0.6
+ subf
+ infzf
+ jz Z265
+ pushFromFSp 0
+ pushFromPAi TX_stance
+ syscall 1, 8
+ jmp Z266
+Z265:
+ pushFromFSp 4
+ pushImmf 0.75
+ subf
+ infzf
+ jz Z267
+ pushFromFSp 0
+ pushFromPAi TX_atk_lunge
+ syscall 1, 8
+ jmp Z268
+Z267:
+ pushFromFSp 0
+ pushFromPAi TX_atk_blades
+ syscall 1, 8
+Z268:
+Z266:
+ jmp Z264
+Z263:
+ pushFromFSp 8
+ pushImmf 600
+ subf
+ infzf
+ jz Z269
+ pushFromFSp 4
+ pushImmf 0.45
+ subf
+ infzf
+ jz Z271
+ pushFromFSp 0
+ pushFromPAi TX_atk_lunge
+ syscall 1, 8
+ jmp Z272
+Z271:
+ pushFromFSp 0
+ pushFromPAi TX_atk_blades
+ syscall 1, 8
+Z272:
+ jmp Z270
+Z269:
+ pushImm 3
+ popToWp WSTEP
+ pushFromFSp 4
+ pushImmf 0.3
+ subf
+ infzf
+ jz Z273
+ pushImm 2
+ popToWp WSTEP
+ pushFromFSp 0
+ pushFromPAi TX_warp
+ syscall 1, 8
+Z273:
+Z270:
+Z264:
+ ret
+Z261:
+ pushFromFSp 12
+ pushImm 2
+ sub
+ eqz
+ jz Z275
+ pushImm 3
+ popToWp WSTEP
+ pushFromFSp 0
+ pushFromPAi TX_atk_lunge
+ syscall 1, 8
+ ret
+Z275:
+ pushFromFSp 12
+ pushImm 3
+ sub
+ eqz
+ jz Z277
+ pushImm 4
+ popToWp WSTEP
+ pushFromFSp 4
+ pushImmf 0.6
+ subf
+ infzf
+ jz Z279
+ pushFromFSp 0
+ pushFromPAi TX_atk_blades
+ syscall 1, 8
+ jmp Z280
+Z279:
+ pushFromFSp 4
+ pushImmf 0.8
+ subf
+ infzf
+ jz Z281
+ pushFromFSp 0
+ pushFromPAi TX_atk_lunge
+ syscall 1, 8
+ jmp Z282
+Z281:
+ pushFromFSp 0
+ pushFromPAi TX_kh1_idle
+ syscall 1, 8
+Z282:
+Z280:
+ ret
+Z277:
+ pushFromFSp 12
+ pushImm 4
+ sub
+ eqz
+ jz Z283
+ pushImm 5
+ popToWp WSTEP
+ pushFromFSp 4
+ pushImmf 0.8
+ subf
+ infzf
+ jz Z285
+ pushFromFSp 0
+ pushFromPAi TX_warp
+ syscall 1, 8
+Z285:
+ ret
+Z283:
+ pushFromFSp 12
+ pushImm 5
+ sub
+ eqz
+ jz Z287
+ pushImm 0
+ popToWp WSTEP
+ pushFromFSp 0
+ pushFromPAi TX_kh1_walk
+ syscall 1, 8
+ ret
+Z287:
+ pushFromFSp 12
+ pushImm 20
+ sub
+ eqz
+ jz Z289
+ pushFromFSp 8
+ pushImmf 600
+ subf
+ infzf
+ jz Z291
+ pushImm 21
+ popToWp WSTEP
+ pushFromFSp 0
+ pushFromPAi TX_warp_thru
+ syscall 1, 8
+ jmp Z292
+Z291:
+ pushImm 23
+ popToWp WSTEP
+ pushFromFSp 0
+ pushFromPAi TX_warp
+ syscall 1, 8
+Z292:
+ ret
+Z289:
+ pushFromFSp 12
+ pushImm 21
+ sub
+ eqz
+ jz Z293
+ pushImm 22
+ popToWp WSTEP
+ pushFromFSp 4
+ pushImmf 0.7
+ subf
+ infzf
+ jz Z295
+ pushFromFSp 0
+ pushFromPAi TX_atk_ring
+ syscall 1, 8
+ jmp Z296
+Z295:
+ pushFromFSp 0
+ pushFromPAi TX_atk_blades
+ syscall 1, 8
+Z296:
+ ret
+Z293:
+ pushFromFSp 12
+ pushImm 22
+ sub
+ eqz
+ jz Z297
+ pushImm 24
+ popToWp WSTEP
+ pushFromFSp 4
+ pushImmf 0.6
+ subf
+ infzf
+ jz Z299
+ pushFromFSp 0
+ pushFromPAi TX_warp
+ syscall 1, 8
+ jmp Z300
+Z299:
+ pushFromFSp 0
+ pushFromPAi TX_kh1_idle
+ syscall 1, 8
+Z300:
+ ret
+Z297:
+ pushFromFSp 12
+ pushImm 23
+ sub
+ eqz
+ jz Z301
+ pushImm 24
+ popToWp WSTEP
+ pushFromFWp WPHASE
+ pushImm 1
+ sub
+ eqz
+ jz Z303
+ pushFromFSp 4
+ pushImmf 0.4
+ subf
+ infzf
+ jz Z305
+ pushFromFSp 0
+ pushFromPAi TX_atk_blades
+ syscall 1, 8
+ jmp Z306
+Z305:
+ pushFromFSp 4
+ pushImmf 0.7
+ subf
+ infzf
+ jz Z307
+ pushFromFSp 0
+ pushFromPAi TX_stance
+ syscall 1, 8
+ jmp Z308
+Z307:
+ pushFromFSp 0
+ pushFromPAi TX_atk_lunge
+ syscall 1, 8
+Z308:
+Z306:
+ jmp Z304
+Z303:
+ pushFromFSp 4
+ pushImmf 0.2
+ subf
+ infzf
+ jz Z309
+ pushFromFSp 0
+ pushFromPAi TX_atk_blades
+ syscall 1, 8
+ jmp Z310
+Z309:
+ pushFromFSp 4
+ pushImmf 0.5
+ subf
+ infzf
+ jz Z311
+ pushFromFSp 0
+ pushFromPAi TX_atk_dance
+ syscall 1, 8
+ jmp Z312
+Z311:
+ pushFromFSp 4
+ pushImmf 0.8
+ subf
+ infzf
+ jz Z313
+ pushFromFSp 0
+ pushFromPAi TX_atk_ring
+ syscall 1, 8
+ jmp Z314
+Z313:
+ pushFromFSp 0
+ pushFromPAi TX_atk_lunge
+ syscall 1, 8
+Z314:
+Z312:
+Z310:
+Z304:
+ ret
+Z301:
+ pushFromFSp 12
+ pushImm 24
+ sub
+ eqz
+ jz Z315
+ pushImm 25
+ popToWp WSTEP
+ pushFromFWp WPHASE
+ pushImm 2
+ sub
+ eqz
+ jz Z317
+ pushFromFSp 4
+ pushImmf 0.4
+ subf
+ infzf
+ jz Z317
+ pushFromFSp 0
+ pushFromPAi TX_atk_grab
+ syscall 1, 8
+Z317:
+ ret
+Z315:
+ pushFromFSp 12
+ pushImm 25
+ sub
+ eqz
+ jz Z319
+ pushImm 0
+ popToWp WSTEP
+ pushFromFWp WPHASE
+ pushImm 1
+ sub
+ eqz
+ jz Z321
+ pushFromFSp 4
+ pushImmf 0.35
+ subf
+ infzf
+ jz Z323
+ pushFromFSp 0
+ pushFromPAi TX_atk_dance
+ syscall 1, 8
+ jmp Z324
+Z323:
+ pushFromFSp 4
+ pushImmf 0.65
+ subf
+ infzf
+ jz Z325
+ pushFromFSp 0
+ pushFromPAi TX_atk_ring
+ syscall 1, 8
+ jmp Z326
+Z325:
+ pushFromFSp 0
+ pushFromPAi TX_atk_blades
+ syscall 1, 8
+Z326:
+Z324:
+ jmp Z322
+Z321:
+ pushFromFSp 4
+ pushImmf 0.4
+ subf
+ infzf
+ jz Z327
+ pushFromFSp 0
+ pushFromPAi TX_atk_dance
+ syscall 1, 8
+ jmp Z328
+Z327:
+ pushFromFSp 4
+ pushImmf 0.9
+ subf
+ infzf
+ jz Z329
+ pushFromFSp 0
+ pushFromPAi TX_atk_ring
+ syscall 1, 8
+ jmp Z330
+Z329:
+ pushFromFSp 0
+ pushFromPAi TX_atk_blades
+ syscall 1, 8
+Z330:
+Z328:
+Z322:
+ ret
+Z319:
+ pushFromFSp 12
+ pushImm 40
+ sub
+ eqz
+ jz Z331
+ pushImm 0
+ popToWp WSTEP
+ pushFromFSp 0
+ pushFromPAi TX_atk_laser
+ syscall 1, 8
+ ret
+Z331:
+ pushFromFSp 12
+ pushImm 50
+ sub
+ eqz
+ jz Z333
+ pushImm 51
+ popToWp WSTEP
+ pushFromFSp 0
+ pushFromPAi TX_atk_grab
+ syscall 1, 8
+ ret
+Z333:
+ pushFromFSp 12
+ pushImm 51
+ sub
+ eqz
+ jz Z335
+ pushImm 0
+ popToWp WSTEP
+ pushFromFSp 0
+ pushFromPAi TX_atk_dance
+ syscall 1, 8
+ ret
+Z335:
+ pushFromFSp 12
+ pushImm 60
+ sub
+ eqz
+ jz Z337
+ pushImm 51
+ popToWp WSTEP
+ pushFromFSp 0
+ pushFromPAi TX_atk_ring
+ syscall 1, 8
+ ret
+Z337:
+ pushFromFSp 12
+ pushImm 70
+ sub
+ eqz
+ jz Z339
+ pushImm 73
+ popToWp WSTEP
+ pushFromFSp 8
+ pushImmf 350
+ subf
+ infzf
+ jz Z341
+ pushFromFSp 4
+ pushImmf 0.7
+ subf
+ infzf
+ jz Z343
+ pushFromFSp 0
+ pushFromPAi TX_stance
+ syscall 1, 8
+ jmp Z344
+Z343:
+ pushFromFSp 0
+ pushFromPAi TX_atk_lunge
+ syscall 1, 8
+Z344:
+ jmp Z342
+Z341:
+ pushFromFSp 8
+ pushImmf 600
+ subf
+ infzf
+ jz Z345
+ pushFromFSp 4
+ pushImmf 0.8
+ subf
+ infzf
+ jz Z347
+ pushFromFSp 0
+ pushFromPAi TX_atk_lunge
+ syscall 1, 8
+ jmp Z348
+Z347:
+ pushFromFSp 0
+ pushFromPAi TX_stance
+ syscall 1, 8
+Z348:
+ jmp Z346
+Z345:
+ pushFromFSp 0
+ pushFromPAi TX_atk_blades
+ syscall 1, 8
+Z346:
+Z342:
+ ret
+Z339:
+ pushFromFSp 12
+ pushImm 71
+ sub
+ eqz
+ jz Z349
+ pushImm 0
+ popToWp WSTEP
+ pushFromFWp WPHASE
+ pushImm 0
+ sub
+ eqz
+ jz Z354
+ jmp Z353
+Z354:
+ pushFromFSp 4
+ pushImmf 0.6
+ subf
+ supoezf
+ jz Z351
+Z353:
+ pushFromFSp 0
+ pushFromPAi TX_atk_blades
+ syscall 1, 8
+ jmp Z352
+Z351:
+ pushFromFSp 0
+ pushFromPAi TX_atk_ring
+ syscall 1, 8
+Z352:
+ ret
+Z349:
+ pushFromFSp 12
+ pushImm 73
+ sub
+ eqz
+ jz Z355
+ pushImm 0
+ popToWp WSTEP
+ pushFromFWp WPHASE
+ pushImm 1
+ sub
+ eqz
+ jz Z357
+ pushFromFSp 4
+ pushImmf 0.7
+ subf
+ infzf
+ jz Z357
+ pushFromFSp 0
+ pushFromPAi TX_atk_ring
+ syscall 1, 8
+Z357:
+ ret
+Z355:
+ pushImm 0
+ popToWp WSTEP
+ ret
+SHOWUP:
+ popToSp 0
+ pushFromFWp WHIDE
+ jz Z359
+ pushImm 0
+ popToWp WHIDE
+ pushFromFSp 0
+ pushImm 3
+ syscall 1, 71
+ pushFromFSp 0
+ fetchValue 4
+ pushImmf 8
+ syscall 1, 20
+Z359:
+ pushFromFSp 0
+ pushImm 1
+ gosub 4, SWORDS
+ pushFromFSp 0
+ gosub 4, ENDCHARGE
+ pushFromFSp 0
+ gosub 4, BLADESOFF
+ ret
+BATTLE:
+ popToSp 0
+ pushFromFSp 0
+ gosub 4, SHOWUP
+ pushFromFSp 0
+ pushImm 2
+ gosub 4, L3289
+ pushFromFSp 0
+ pushImmf 60
+ syscall 2, 76
+ pushFromFSp 0
+ gosub 4, DECIDE
+ ret
+REVENGE:
+ popToSp 0
+ pushFromFSp 0
+ gosub 4, SHOWUP
+ pushImmf 1
+ syscall 0, 17
+ popToSp 4
+ pushFromFSp 4
+ pushImmf 0.4
+ subf
+ infzf
+ jz Z361
+ pushImm 71
+ popToWp WSTEP
+ pushFromFSp 0
+ pushFromPAi TX_warp_thru
+ syscall 1, 8
+ ret
+Z361:
+ pushFromFSp 4
+ pushImmf 0.7
+ subf
+ infzf
+ jz Z363
+ pushImm 70
+ popToWp WSTEP
+ pushFromFSp 0
+ pushFromPAi L4624
+ syscall 1, 8
+ ret
+Z363:
+ pushImm 73
+ popToWp WSTEP
+ pushFromFSp 4
+ pushImmf 0.82
+ subf
+ infzf
+ jz Z365
+ pushFromFSp 0
+ pushFromPAi TX_stance
+ syscall 1, 8
+ jmp Z366
+Z365:
+ pushFromFSp 4
+ pushImmf 0.94
+ subf
+ infzf
+ jz Z367
+ pushFromFSp 0
+ pushFromPAi TX_atk_blades
+ syscall 1, 8
+ jmp Z368
+Z367:
+ pushFromFSp 0
+ pushFromPAi TX_atk_lunge
+ syscall 1, 8
+Z368:
+Z366:
+ ret
+DEATH:
+ popToSp 0
+ pushFromFSp 0
+ pushImm 3
+ syscall 1, 70
+ pushFromFSp 0
+ pushImm 6
+ syscall 1, 70
+ pushFromFSp 0
+ fetchValue 4
+ pushImm 73
+ pushImmf 4
+ syscall 1, 12
+ pushImm 1
+ jz Z369
+ pushFromFSp 0
+ gosub 4, ENDCHARGE
+ pushFromFSp 0
+ pushImm 0
+ gosub 4, SWORDS
+ pushFromFSp 0
+ gosub 4, BLADESOFF
+ pushFromFWp WEFA
+ gosub 4, ACT
+ jz Z371
+ pushFromFWp WEFA
+ syscall 0, 51
+Z371:
+ pushFromFSp 0
+ pushImm 39
+ pushImm 1
+ pushImm 0
+ syscall 1, 87
+ drop
+Z369:
+ pushFromFSp 0
+ pushImm 73
+ pushImm 0
+ gosub 4, FINISH
+ pushFromFSp 0
+ fetchValue 4
+ pushImmf 60
+ syscall 1, 19
+ pushImmf 60
+ gosub 4, WAIT
+ ret
+L4304: ;___label for action pushFromPAi L4624 ; ___ai mode_battle
+ popToSp 0
+ pushFromPAi SAY_kh1unk_act_mode_battle
+ syscall 0, 2
+ pushFromFSp 0
+ gosub 4, BATTLE
+ ret
+L4416:
+ popToSp 4
+ popToSp 0
+ pushFromFSp 0
+ pushImm 36
+ add 
+ pushFromFSp 4
+ memcpy 0
+ ret 
+L4430:
+ popToSp 4
+ popToSp 0
+ pushFromFSp 4
+ dup 
+ pushImm 5
+ sub 
+ jz L4445
+ jmp L4467
+L4445:
+ pushFromFSp 0
+ pushImm 56
+ add 
+ pushImmf 2500
+ memcpy 0
+ pushFromFSp 0
+ pushImm 60
+ add 
+ pushImmf 1800
+ memcpy 0
+ jmp L4549
+L4467:
+ dup 
+ pushImm 6
+ sub 
+ jz L4476
+ jmp L4498
+L4476:
+ pushFromFSp 0
+ pushImm 56
+ add 
+ pushImmf 2500
+ memcpy 0
+ pushFromFSp 0
+ pushImm 60
+ add 
+ pushImmf 1200
+ memcpy 0
+ jmp L4549
+L4498:
+ syscall 1, 23 ; trap_area_world (0 in, 1 out)
+ pushImm 10
+ sub 
+ eqz 
+ jz L4529
+ pushFromFSp 0
+ pushImm 56
+ add 
+ pushImmf 2500
+ memcpy 0
+ pushFromFSp 0
+ pushImm 60
+ add 
+ pushImmf 1200
+ memcpy 0
+ jmp L4549
+L4529:
+ pushFromFSp 0
+ pushImm 56
+ add 
+ pushImmf 2000
+ memcpy 0
+ pushFromFSp 0
+ pushImm 60
+ add 
+ pushImmf 1200
+ memcpy 0
+L4549:
+ drop 
+ ret 
+L4551:
+ popToSp 4
+ popToSp 8
+ popToSp 0
+ pushFromFSp 0
+ pushImm 48
+ add 
+ pushFromFSp 8
+ memcpy 0
+ pushFromFSp 0
+ pushImm 52
+ add 
+ pushFromFSp 4
+ memcpy 0
+ ret 
+L4576:
+D4576:
+TXT4576:
+ db 'idle',0,0
+L4579:
+TXT4579:
+ db 'idle_time',0
+L4584:
+TXT4584:
+ db 'atk_dush',0,0
+TXT4589:
+ db 'btl_attack',0,0
+TXT4595:
+ db 'btl_short',0
+TXT4600:
+ db 'btl_long',0,0
+TXT4605:
+L4605:
+ db 'rvg_short',0
+TXT4610:
+L4610:
+ db 'rvg_long',0,0
+L4615:
+TXT4615:
+ db 'footwork',0,0
+L4620:
+TXT4620:
+ db 'appear',0,0
+L4624:
+TXT4624:
+ db 'mode_battle',0
+L4630:
+TXT4630:
+ db 'atk_dush_escape',0
+L4638:
+TXT4638:
+ db 'atk_jump',0,0
+TXT4643:
+L4643:
+ db 'btl_normal',0,0
+L4649:
+TXT4649:
+ db 'atk_dark',0,0
+TXT4654:
+L4654:
+ db 'btl_hard',0,0
+L4659:
+TXT4659:
+ db 'atk_combo',0
+TXT4664:
+L4664:
+ db 'btl_super_hard',0,0
+L4672:
+TXT4672:
+ db 'idle_short',0,0
+L4678:
+TXT4678:
+ db 'freeze',0,0
+L4682:
+TXT4682:
+ db 'event',0
+TXT4685:
+L4685:
+ db 'rvg_normal',0,0
+L4691:
+TXT4691:
+ db 'mode_revenge',0,0
+TXT4698:
+L4698:
+ db 'rvg_hard',0,0
+L4703:
+TXT4703:
+ db 'mode_battle_boss',0,0
+TXT4712:
+L4712:
+ db 'rvg_super_hard',0,0
+L4720:
+TXT4720:
+ db 'mode_revenge_boss',0
+L4729:
+TXT4729:
+ db 'revenge',0
+TXT4733:
+L4733:
+ db 'rst_normal',0,0
+TXT4739:
+L4739:
+ db 'rst_hard',0,0
+TXT4744:
+ db 'jump start',0,0
+TXT4750:
+L4750:
+ db 'rst_super_hard',0,0
+TXT4758:
+ db 'jump end',0,0
+L4763:
+TXT4763:
+ db 'leave',0
+L4766:
+TXT4766:
+ db 'dead',0,0
+
+TX_warp:
+ db 'warp',0,0
+TX_warp_thru:
+ db 'warp_thru',0
+TX_atk_blades:
+ db 'atk_blades',0,0
+TX_kh1_walk:
+ db 'kh1_walk',0,0
+TX_kh1_idle:
+ db 'kh1_idle',0,0
+TX_atk_lunge:
+ db 'atk_lunge',0
+TX_atk_dance:
+ db 'atk_dance',0
+TX_atk_ring:
+ db 'atk_ring',0,0
+TX_atk_laser:
+ db 'atk_laser',0
+TX_atk_grab:
+ db 'atk_grab',0,0
+TX_stance:
+ db 'stance',0,0
+
+SAY_kh1unk_TR0_init:
+ db 'kh1unk_TR0_init',0
+SAY_kh1unk_TR1_start:
+ db 'kh1unk_TR1_start',0,0
+SAY_kh1unk_TR1_loop:
+ db 'kh1unk_TR1_loop',0
+SAY_kh1unk_dead:
+ db 'kh1unk_dead',0
+SAY_kh1unk_act_warp:
+ db 'kh1unk_act_warp',0
+SAY_kh1unk_act_warp_thru:
+ db 'kh1unk_act_warp_thru',0,0
+SAY_kh1unk_act_atk_blades:
+ db 'kh1unk_act_atk_blades',0
+SAY_kh1unk_act_kh1_walk:
+ db 'kh1unk_act_kh1_walk',0
+SAY_kh1unk_act_kh1_idle:
+ db 'kh1unk_act_kh1_idle',0
+SAY_kh1unk_act_atk_lunge:
+ db 'kh1unk_act_atk_lunge',0,0
+SAY_kh1unk_act_atk_dance:
+ db 'kh1unk_act_atk_dance',0,0
+SAY_kh1unk_act_atk_ring:
+ db 'kh1unk_act_atk_ring',0
+SAY_kh1unk_act_atk_laser:
+ db 'kh1unk_act_atk_laser',0,0
+SAY_kh1unk_act_atk_grab:
+ db 'kh1unk_act_atk_grab',0
+SAY_kh1unk_act_stance:
+ db 'kh1unk_act_stance',0
+SAY_kh1unk_act_mode_battle:
+ db 'kh1unk_act_mode_battle',0,0
+
+ section .bss
+W0:
+ resb 108
+W108:
+ resb 4100
+WPHASE:
+ resb 4
+WCOUNT:
+ resb 4
+WSTEP:
+ resb 4
+WGRAB:
+ resb 4
+WHIDE:
+ resb 4
+WEFA:
+ resb 4
+WEFB:
+ resb 4
+WEFC:
+ resb 4
+WEFD:
+ resb 4
+WEFE:
+ resb 4
+WEFF:
+ resb 4
+WEFG:
+ resb 4
+WEFH:
+ resb 4
+WEFI:
+ resb 4
+WEFJ:
+ resb 4
