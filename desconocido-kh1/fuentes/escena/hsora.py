@@ -18,6 +18,8 @@ def U(m,t):   # KH1 pose with the head's own movement taken out
     W=np.array(A.P.pose_from_data(F.M,m,float(t),floor_height=None)['world_matrices']).reshape(-1,4,4)@RZ
     return W@np.linalg.inv(np.linalg.inv(KB[151])@W[151])
 TEETH=[167,197]; TR=.8; ROT=.5; EYE=(.55,.75,.75)   # size of the lips' movement and turn; KH1's eyes turn more than KH2's lids allow (vanilla: 0.26 up, 0.36 aside)
+ARCH={184:(0,.42,0),190:(0,.40,0),194:(0,.40,0),191:(0,-.38,-.05),192:(0,-.38,-.05),195:(0,-.38,-.05),196:(0,-.38,-.05)}   # KH1's open mouth is an arch: upper lip high and flat, corners low
+def gap(X): return float(np.clip(((X[220][3,1]-X[308][3,1])-(CALM[220][3,1]-CALM[308][3,1]))/1.1,0,1))   # how open KH1's mouth is
 CALM=U(h(0xcf),0)         # KH1's closed, resting mouth: that is what KH2's bind pose has
 V=json.load(open('/tmp/w/van/EEX09101A.anb.json')); LID=[169,170,171,172,173,174,176,177,178,179,180,181]
 OPEN={}; SHUT={}
@@ -46,15 +48,18 @@ def blink(t):  # 0 open, 1 shut: one blink of 8 ticks (30 a second) from tick t 
 def lids(X): return np.array([np.clip((.22-(X[k][3,1]-KB[k][3,1]))/2.07,-.15,1) for k in(174,188)])
 def face(X,W):   # W: the body's pose; returns it with KH1's expression X on
     W=np.array(W); head=np.linalg.inv(HB[140])@W[140]
-    Y={}
+    Y={}; go=gap(X)
     for b,ks in M.items():
         R0=CALM if b in MOUTH else KB
         d=np.mean([X[k][3,:3]-R0[k][3,:3] for k in ks],0); r=np.mean([axis(nz(R0[k][:3,:3]).T@nz(X[k][:3,:3])) for k in ks],0)
-        if b in LIPS: d=d*TR; r=r*ROT
+        if b in LIPS: d=d*TR+go*np.array(ARCH.get(b,(0,0,0))); r=r*ROT
         if b in(144,145,146,148,149,150,185): d=d*.8
         if b in(182,187): r=r*np.array(EYE)
         Z=np.eye(4); Z[:3,:3]=HB[b][:3,:3]@rodr(r); Z[3,:3]=HB[b][3,:3]+d; Y[b]=Z@head
     for b in range(142,198): W[b]=Y[b] if b in Y else (TL[b] if b in TEETH else HL[b])@W[HP[b]]   # teeth: fixed to the head and to the jaw, as KH2 does
+    # clenched teeth behind open lips (KH1's bared teeth): the lower row stays just above the lower lip and the upper row comes down in front of it
+    hi=np.linalg.inv(head); tip=(np.array([0,140.15,5.48,1])@np.linalg.inv(HB[167])@W[167]@hi)[1]; s_=max(0,tip-(Y[162]@hi)[3,1]-.65)*go; q_=max(0,s_-.25); s_=min(s_,.3+.4*max(0,s_-.3))
+    for b,dy in((167,-s_),(197,-q_)): m_=np.eye(4); m_[3,1]=dy; W[b]=W[b]@hi@m_@head
     k=lids(X)
     for b in LID: v=[lid(b,c,k[0 if b<175 else 1]) for c in range(9)]; W[b]=p100.mat(v[:3],v[3:6],v[6:])@W[HP[b]]
     return W

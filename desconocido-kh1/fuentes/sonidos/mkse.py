@@ -8,9 +8,10 @@ FMT=bytearray(TPL[0x2240+32:0x2240+82]); struct.pack_into('<II',FMT,4,48000,6600
 LIM={9152:(150,40),9174:(330,60),9175:(150,40),9190:(210,40),9180:(240,60),9193:(150,40)}
 FX={0:9152,3:9153,4:9154,9:9156,10:9157,12:9158,13:9159,14:9160,15:9161,17:9163,20:9166,22:9167,23:9168,24:9169,25:9170,27:9171,29:9172,30:9173,32:9174,34:9175,36:9177,37:9188,38:9189,39:9190,40:9191,45:9195,46:9196,49:9180}
 MOT=list(range(9198,9209)); MOT.remove(9203); GAIN=1.6
+loud=lambda y:max(np.sqrt((y[k:k+2400]**2).mean()) for k in range(0,len(y),2400))
 used=sorted(set(FX.values())|set(MOT)); wav={}; os.makedirs('wav',exist_ok=True)
 for i in used:
-    y,m,n,end=render(i,*LIM.get(i,(600,0))); y=np.tanh(y*GAIN)*.97
+    y,m,n,end=render(i,*LIM.get(i,(600,0))); y=y*min(GAIN,.17/loud(y),.5/abs(y).max())   # no louder than Luxord's own sounds (loudest: rms .20, peak .67); test 21's went up to rms .63 and distorted
     y=np.concatenate([y,np.zeros((-len(y)%32,2))]); raw=(y*32767).astype('<i2').tobytes()
     D=subprocess.run(['./msadpcm'],input=raw,capture_output=True,check=True).stdout; assert len(D)//44*32==len(y)
     f=FMT; wav[i]=(f,D); open(f'wav/{i}.wav','wb').write(b'RIFF'+struct.pack('<I',4+58+8+len(D))+b'WAVEfmt '+struct.pack('<I',50)+f+b'data'+struct.pack('<I',len(D))+D)

@@ -1,6 +1,6 @@
 """KH1 pc13 kgr 1 -> KH2 events: 609/119 = the Unknown's entrance (script thread 1, entry 11, cameras 0-27), 610 = after the defeat (entry 13, cameras 28-44).
 The lists below follow KH1's script line by line; W() is its Set_wait_timer (1/30 s)."""
-import struct,json,math,sys,subprocess
+import os,struct,json,math,sys,subprocess
 sys.path.insert(0,'/home/user/kh1boss/scene'); import void as V
 K='/home/user/kh1boss/'; BGM=698; BOSS=2562; Z0=4425
 b=open('/tmp/w/kh1/pc13.ard','rb').read(); base=0x37800+0x600; T=struct.unpack_from('<45I',b,base+16)
@@ -22,8 +22,11 @@ WALK=5.2     # boss, from the feet of the walk motion
 # boss motions: number -> (anb, ticks)
 IDLE,STEP,TURN,GRIP,HAND,CAST,THROW=1,2,3,4,5,6,7
 class Scene:
-    def __init__(s): s.t=0; s.shots=[]; s.bm=[]; s.bmove=[]; s.bpos=[]; s.alpha=[]; s.walpha=[]; s.sora=[]; s.salpha=[]; s.text=[]; s.fade=[]; s.fx=[]; s.bgm=None
+    def __init__(s): s.t=0; s.shots=[]; s.bm=[]; s.bmove=[]; s.bpos=[]; s.alpha=[]; s.walpha=[]; s.sora=[]; s.salpha=[]; s.text=[]; s.fade=[]; s.fx=[]; s.bgm=None; s.snd=[]; s.vox=[]
     def W(s,n): s.t+=n
+    def se(s,*n):      # sounds of the scene's own KH1 file (Play_SE2), by their place in it
+        for i in n: s.snd.append((s.t,i))
+    def vo(s,n,d=0): s.vox.append((s.t+d,n))   # Play_voice
     def cam(s,k,speed=1.,first=0): s.shots.append([s.t,None,k,speed,first,None])
     def cards(s,L): s.shots.append([s.t,None,-1,1.,0,L])          # L = [(ticks, card centre)]
     def boss(s,k,start=0,ls=-1,le=-1,blend=0,after=None,speed=1.):   # after=idle: idle loop once the motion has ended
@@ -44,51 +47,51 @@ class Scene:
     def back(s,n=15): s.f(0,n)
 def entrance():
     s=Scene(); W=s.W
-    s.so(102,0,(0,60),0,2152,-387,-105); s.salpha.append((0,0,0,1)); s.boss(IDLE,0,0,120); s.bat(1413,-90); s.al(0,0,1); s.walpha.append((0,0,0,1)); s.cam(0); W(40)
+    s.so(102,0,(0,60),0,2152,-387,-105); s.salpha.append((0,0,0,1)); s.boss(IDLE,0,0,120); s.bat(1413,-90); s.al(0,0,1); s.walpha.append((0,0,0,1)); s.cam(0); s.se(0); W(40)
     s.so(101,0,None,0,2152,-387,-105); s.salpha.append((s.t+5,0,128,40)); W(40+75)
-    s.cam(1,.7); s.salpha.append((s.t,128,128,1)); s.so(101,50,None,0,1268,-13); s.on(0,0); W(69); s.so(102,0,(0,60),6,768,-13); W(6)
+    s.cam(1,.7); s.se(1,2); s.salpha.append((s.t,128,128,1)); s.so(101,50,None,0,1268,-13); s.on(0,0); W(69); s.so(102,0,(0,60),6,768,-13); W(6)
     s.bwalk(1413,80); s.boss(STEP,0,0,36); s.al(0,56,15); W(20); s.al(56,10,15); W(20); s.al(10,72,15); W(20); s.al(72,0,15); W(21); s.off(0)
-    s.cam(2); s.so(103,0,None,0,709); s.bat(1000,-90); W(100)
-    s.cam(3); s.so(103,100); s.bwalk(808,45); s.boss(STEP,0,0,36); s.al(0,128,1); W(5); s.al(128,64,15); s.on(0,0); W(28); s.f(2,10); W(11)
+    s.cam(2); s.so(103,0,None,0,709); s.bat(1000,-90); s.vo(3,90); W(100)
+    s.cam(3); s.se(3); s.so(103,100); s.bwalk(808,45); s.boss(STEP,0,0,36); s.al(0,128,1); W(5); s.al(128,64,15); s.on(0,0); W(28); s.f(2,10); W(11)
     L=[(15,V.wcard(0))]+[(5,V.wcard(i)) for i in range(1,V.NW-1)]+[(12,V.wcard(V.NW-1))]
-    s.cards(L); s.f(5,8); W(sum(x[0] for x in L)-11); s.f(2,10); W(11)
-    s.cam(4,.75); s.so(104,60,(127,157)); s.bwalk(638,52); s.boss(STEP,0,0,36); s.al(64,128,15); s.f(5,5); s.off(0,True); W(52)
+    s.cards(L); s.se(4); s.f(5,8); W(sum(x[0] for x in L)-11); s.f(2,10); W(11)
+    s.cam(4,.75); s.se(5,6); s.so(104,60,(127,157)); s.bwalk(638,52); s.boss(STEP,0,0,36); s.al(64,128,15); s.f(5,5); s.off(0,True); W(52)
     s.cam(5); s.bat(-535,-90); s.boss(IDLE,0,0,120); W(40)
     s.cam(6); s.boss(TURN,0,after=IDLE); W(120)
-    s.cam(7,.8); s.so(105,0,(99,141)); W(13); s.say(48,'¿Quién eres?'); W(27+92)
-    s.line(0); s.cam(8); s.back(); W(16); s.say(46,'¿Ansem?'); W(42+31)
-    s.cam(9); s.boss(GRIP,0,57,111); W(45)
-    s.line(1); s.cam(10,.7); s.back(); W(31); s.boss(HAND,0,25,47,8); W(20); s.on(1,0); W(71)          # the lightning in the hand
-    s.line(2); s.cam(11); s.so(106,0,(70,95),0,536); s.back(); W(10); s.say(62,'¿Qué quieres decir?'); W(52+36); s.so(107,0,None,10); W(18)
-    s.cam(12,.5); s.so(107); s.bat(-535,90); s.boss(CAST,10,88,126); W(35)
+    s.cam(7,.8); s.se(7,8); s.so(105,0,(99,141)); W(13); s.vo(0); s.say(48,'¿Quién eres?'); W(27+92)
+    s.line(0); s.cam(8); s.back(); W(16); s.vo(1); s.say(46,'¿Ansem?'); W(42+31)
+    s.cam(9); s.se(9,10); s.boss(GRIP,0,57,111); W(45)
+    s.line(1); s.cam(10,.7); s.se(11,12); s.back(); W(31); s.boss(HAND,0,25,47,8); W(20); s.on(1,0); W(71)          # the lightning in the hand
+    s.line(2); s.cam(11); s.se(13); s.so(106,0,(70,95),0,536); s.back(); W(10); s.vo(2); s.say(62,'¿Qué quieres decir?'); W(52+36); s.so(107,0,None,10); s.vo(4,7); W(18)
+    s.cam(12,.5); s.se(14); s.so(107); s.bat(-535,90); s.boss(CAST,10,88,126); W(35)
     s.cam(13,.4); s.off(1); s.walpha.append((s.t,0,128,6)); s.so(107,10); W(13); s.cam(14,.6); s.so(107,16); W(9); s.cam(15); s.so(107,16,(51,75)); W(17)
-    s.cam(16); s.on(2); s.on(8,0); W(110)
-    s.cam(17); s.off(2); s.off(8); s.on(3,1); W(115); s.so(108,0,(33,57),10); W(10); s.off(3); s.on(4); W(5)
-    s.cam(18); s.boss(THROW,0,after=IDLE); s.on(5); W(74)
-    s.cam(19); s.off(4); s.off(5); s.on(6); s.so(109); W(120)
-    s.cam(20); s.off(6); s.on(9); W(70); s.bgm=s.t; W(20)
-    s.line(3); s.cam(21,.5); s.so(110,0,(0,140)); s.on(7); s.back(); W(90)
-    s.line(4); s.cam(22); s.back(); W(80)
-    s.line(5); s.cam(23,.75); s.back(); W(99); s.cam(24); W(61)
+    s.cam(16); s.se(15); s.on(2); s.on(8,0); W(110)
+    s.cam(17); s.vo(5); s.se(16,17); s.off(2); s.off(8); s.on(3,1); W(115); s.so(108,0,(33,57),10); W(10); s.off(3); s.on(4); W(5)
+    s.cam(18); s.se(18,19); s.boss(THROW,0,after=IDLE); s.on(5); W(74)
+    s.cam(19); s.se(20); s.off(4); s.off(5); s.on(6); s.so(109); W(120)
+    s.cam(20); s.se(21); s.off(6); s.on(9); W(70); s.bgm=s.t; W(20)
+    s.line(3); s.cam(21,.5); s.se(22); s.so(110,0,(0,140)); s.on(7); s.back(); W(90)
+    s.line(4); s.cam(22); s.se(23); s.back(); W(80)
+    s.line(5); s.cam(23,.75); s.back(); W(99); s.cam(24); s.se(24); W(61)
     s.line(6); s.cam(25); s.back(); W(100)
-    s.cam(26); s.off(7); s.off(9); s.so(111,0,(53,93)); W(80)
+    s.cam(26); s.se(25); s.off(7); s.off(9); s.so(111,0,(53,93)); W(80)
     s.cam(27); W(40); s.f(1,20); W(22); return s
 def defeat():
     s=Scene(); W=s.W; M1,M2,M3=11,12,13
-    s.so(121,0,(0,36),0,536); s.bat(-535,90); s.boss(M1,0,after=IDLE); s.al(128,128,1); s.on(0,0); s.cam(28,.5); W(69)
+    s.so(121,0,(0,36),0,536); s.bat(-535,90); s.boss(M1,0,after=IDLE); s.al(128,128,1); s.on(0,0); s.cam(28,.5); s.se(0); W(69)
     s.cam(29); s.boss(M1,5,after=IDLE); W(120)
-    s.cam(30); s.boss(M2,0,after=IDLE); s.on(1,0); W(25); s.off(0,True); W(8+33)
-    s.line(7,fade=6); s.cam(31); s.so(122); s.back(); W(68)
-    s.cam(32); s.so(121,0,(0,36)); s.boss(IDLE,0,0,120); W(82)
-    s.line(8); s.cam(33); s.back(); s.so(102,0,(0,60)); W(10); s.say(56,'¿De qué estás hablando?'); W(7); s.so(123); W(3); s.cam(34); W(8+58)
-    s.cam(35); s.so(124,0,None,0,-490); W(5); s.cam(36,.5); s.so(124,14); W(3); s.al(128,32,8); s.on(2,0); W(43)     # Sora goes through him
+    s.cam(30); s.se(1); s.boss(M2,0,after=IDLE); s.on(1,0); W(25); s.off(0,True); W(8+33)
+    s.line(7,fade=6); s.cam(31); s.se(2); s.vo(2,13); s.so(122); s.back(); W(68)
+    s.cam(32); s.se(3,4); s.so(121,0,(0,36)); s.boss(IDLE,0,0,120); W(82)
+    s.line(8); s.cam(33); s.se(5); s.back(); s.so(102,0,(0,60)); W(10); s.vo(0); s.say(56,'¿De qué estás hablando?'); W(7); s.so(123); W(3); s.cam(34); W(8+58)
+    s.cam(35); s.se(6,7); s.so(124,0,None,0,-490); W(5); s.cam(36,.5); s.so(124,14); W(3); s.al(128,32,8); s.on(2,0); W(43)     # Sora goes through him
     s.cam(37); s.so(125,30,None,0,-650); s.off(2,True); s.al(32,128,12); W(24); s.so(126); W(21)
-    s.cam(38); s.so(126,20,(91,151),0,-700); W(30); s.cam(39); s.bat(-535,127); W(80)
-    s.line(9); s.cam(40); s.bat(-535,90); s.boss(M3,0,after=IDLE); s.back(); W(88)
-    s.line(10); s.cam(41,.8); s.so(127,0,(82,134)); s.back(); W(20); s.say(70,'¡Espera! ¿Quién eres?...'); W(68)
-    s.al(128,64,20); s.on(2,0); W(5); s.so(128,0,(48,106),10); W(15); s.cam(42); s.off(2); W(50)
-    s.line(11); s.cam(43,.8); s.al(64,96,1); s.so(129,0,(124,175),0,-710,0,90); s.back(); W(50)
-    s.cam(44,.6); s.bat(-485,90); s.al(96,0,75); s.on(2,0); W(165)
+    s.cam(38); s.so(126,20,(91,151),0,-700); W(30); s.cam(39); s.se(8,9); s.bat(-535,127); W(80)
+    s.line(9); s.cam(40); s.se(10,11); s.bat(-535,90); s.boss(M3,0,after=IDLE); s.back(); W(88)
+    s.line(10); s.cam(41,.8); s.se(12,13); s.so(127,0,(82,134)); s.back(); W(20); s.vo(1); s.say(70,'¡Espera! ¿Quién eres?...'); W(68)
+    s.al(128,64,20); s.on(2,0); W(5); s.so(128,0,(48,106),10); s.vo(3,10); W(15); s.cam(42); s.off(2); W(50)
+    s.line(11); s.cam(43,.8); s.se(14); s.al(64,96,1); s.so(129,0,(124,175),0,-710,0,90); s.back(); W(50)
+    s.cam(44,.6); s.se(15); s.bat(-485,90); s.al(96,0,75); s.on(2,0); W(165)
     s.line(12,122); s.f(1,3); s.cam(42); W(14); return s
 LEN={1:120,2:36,3:50,4:111,5:47,6:126,7:60,11:168,12:120,13:185}
 def close(s):
@@ -107,6 +110,7 @@ def events(name,s,story,first):
     S=[]; m=lambda o,i,n:S.append(['ReadMotion',dict(ObjectId=o,ActorId=i,DeleteFlag=0,Name=n)])   # flag set below: 1 = keep it after its first use
     act=[(BOSS,0,'b_ex3010'),(572,1,'h_ex500'),(573,2,'w_ex010')]
     for o,i,n in act: S.append(['ReadActor',dict(ObjectId=o,ActorId=i,Name=n)])
+    if s.audio is None: raise SystemExit('run scene/sound.py first')
     S.append(['ReadEffect',dict(Id=0,Name=s.pax)])
     Q=[]; CQ=[]; q=lambda f,o,t,**k:Q.append((f,o,[t,k]))
     pos=lambda f,i,x,z,r:q(f,3,'SeqActorPosition',SubId=0,Unk02=0,PositionX=x,PositionY=0,PositionZ=z-2,RotationX=0,RotationY=r,RotationZ=0,Scale=0,ActorId=i,Frame=f)
@@ -125,6 +129,8 @@ def events(name,s,story,first):
         for f,x,y,t in P: q(f,4,'SeqAlpha',StartFrame=f,EndFrame=f,StartAlpha=x,EndAlpha=y,Time=t,PutId=i)
     q(0,4,'AttachEffect',FrameStart=0,FrameEnd=0,AttachEffectId=1,ActorId=2,BoneIndex=234,PaxEntryIndex=0,Type=1)   # keyblade in the hand
     for i,(st,e,_) in enumerate(s.text): q(st,5,'SeqSubtitle',FrameStart=st,Index=i,MessageId=first[i],HideFlag=0); q(e,5,'SeqSubtitle',FrameStart=e,Index=i,MessageId=first[i],HideFlag=1)
+    for f,nm in s.audio: S.append(['ReadAudio',dict(Name=nm)])
+    q(0,2,'SeqVoices',Voices=[dict(FrameStart=f,Name=nm) for f,nm in s.audio])
     for f,n,ty in s.fade: q(f,4,'SeqFade',FrameIndex=f,Duration=n,Type=ty)
     live={}; nid=20; se=lambda f,i,e,ty,fd=0:q(f,6,'SeqEffect',FrameStart=f,FrameLoop=0,EffectId=i,PaxId=0,PaxEntryIndex=e,EndType=ty,FadeFrame=fd)
     for ty,f,e,who in s.fx:
@@ -165,7 +171,7 @@ def events(name,s,story,first):
         a('SetCameraData',CameraId=c,PositionX=ch(lambda p:p[0][0]),PositionY=ch(lambda p:-p[0][1]),PositionZ=ch(lambda p:Z0-p[0][2]),LookAtX=ch(lambda p:p[1][0]),LookAtY=ch(lambda p:-p[1][1]),LookAtZ=ch(lambda p:Z0-p[1][2]),Roll=ch(lambda p:0.),FieldOfView=ch(fov))
         CQ.append(['SeqCamera',dict(PutId=c,FrameStart=st,FrameEnd=e,CameraId=0)])
     return E+CQ+[x[2] for x in sorted(Q,key=lambda x:(x[0],x[1]))]
-S1=close(entrance()); S2=close(defeat()); S1.pax='eh_event_609'; S2.pax='eh_event_610'
+S1=close(entrance()); S2=close(defeat()); AU=json.load(open(K+'scene/audio.json')) if os.path.exists(K+'scene/audio.json') else {}; S1.audio=AU.get('609'); S2.audio=AU.get('610'); S1.pax='eh_event_609'; S2.pax='eh_event_610'
 # texts of Luxord's scenes 118 and 119, which the Unknown's replace: numbers of our own cannot be used, the game looks in sys.bar first (test 18)
 ID1=[16452,16453,16454]; ID2=[16455,16451]
 if __name__=='__main__':

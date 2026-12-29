@@ -10,6 +10,7 @@ Trabajo en curso. El jefe es un objeto nuevo de KH2 (id 2562, `B_EX3010`), así 
 
 ## Estado
 
-- Probado en el juego (hasta la prueba 20): modelo, animaciones, IA, sala, música, efectos y sonidos, sin cierres. Las dos escenas y el combate se completan, y Sora ya sale con su modelo detallado.
-- Sin probar en el juego (prueba 21): corrección de la cara y las manos de Sora, láseres del ataque final más luminosos y sala a oscuras durante ese ataque. Sin confirmar: el salto hacia atrás con los remates (prueba 20).
-- Falta: voces y sonidos de las escenas, estela de las espadas y la Esencia Tangible de hb12.
+- Probado en el juego (hasta la prueba 21): modelo, animaciones, IA, sala, música, efectos y sonidos, sin cierres. Las dos escenas y el combate se completan, y Sora ya sale con su modelo detallado.
+- Sin probar en el juego (prueba 22): voces de KH1 y parte de los efectos de sonido en las dos escenas, boca de Sora, presentación con las cámaras de Xemnas 1 al saltar la escena y volumen de los ataques. Sin confirmar: láseres y sala a oscuras del ataque final (prueba 21) y salto hacia atrás con los remates (prueba 20).
+- Faltan capas de los sonidos: usan bancos compartidos de KH1 (2 y 614) que no están en los archivos que tenemos.
+- Falta: completar los sonidos, estela de las espadas y la Esencia Tangible de hb12.

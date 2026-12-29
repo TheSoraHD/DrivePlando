@@ -76,7 +76,7 @@ def unroll(ev,limit):
 def render(i,limit=600,fade=0):
     x=dict(S)[i]; h,T,_=tracks(x); res=[]; miss=0; end=0
     for tb in T:
-        ev,te=unroll(parse(tb),limit); end=max(end,te); B=OWN;pr=0;vol=100.;tgt=None;bend=0.;bs=None;pan=64;notes=[];V=np.zeros(te+1)
+        ev,te=unroll(parse(tb),limit); end=max(end,te); B=OWN;pr=0;vol=100.;tgt=None;bend=0.;bs=None;pan=64;pns=None;notes=[];V=np.zeros(te+1)
         cur=None; vola=[];bena=[];q=0; pending=[]
         VT=np.full(te+2,0.);PT=np.full(te+2,0.);AT=np.full(te+2,64.)
         for t in range(te+1):
@@ -95,6 +95,10 @@ def render(i,limit=600,fade=0):
                     notes.append([t,None,a[0],B,pr])
                 elif c==0x18:
                     if notes and notes[-1][1] is None: notes[-1][1]=t
+                elif c==0x27: pns=(a[1],a[0])
+                if c==0x26: pns=None
+            if pns:
+                n=max(1,pns[1]); pan+=(pns[0]-pan)/n; pns=(pns[0],n-1) if n>1 else None
             if tgt:
                 n=max(1,tgt[1]); vol+=(tgt[0]-vol)/n; tgt=(tgt[0],n-1) if n>1 else None
             if bs:

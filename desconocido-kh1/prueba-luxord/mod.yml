@@ -775,3 +775,591 @@ assets:
   - name: remastered/map/eh14.map/-21.png
   source:
   - name: files/remastered/map/-21.png
+- name: voice/us/event/eh609s00.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s00.win32.scd
+  - name: voice/gr/event/eh609s00.win32.scd
+  - name: voice/it/event/eh609s00.win32.scd
+  - name: voice/sp/event/eh609s00.win32.scd
+  - name: voice/uk/event/eh609s00.win32.scd
+  - name: voice/jp/event/eh609s00.win32.scd
+  - name: voice/fm/event/eh609s00.win32.scd
+  source:
+  - name: files/voice/eh609s00.win32.scd
+- name: voice/us/event/eh609s01.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s01.win32.scd
+  - name: voice/gr/event/eh609s01.win32.scd
+  - name: voice/it/event/eh609s01.win32.scd
+  - name: voice/sp/event/eh609s01.win32.scd
+  - name: voice/uk/event/eh609s01.win32.scd
+  - name: voice/jp/event/eh609s01.win32.scd
+  - name: voice/fm/event/eh609s01.win32.scd
+  source:
+  - name: files/voice/eh609s01.win32.scd
+- name: voice/us/event/eh609s02.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s02.win32.scd
+  - name: voice/gr/event/eh609s02.win32.scd
+  - name: voice/it/event/eh609s02.win32.scd
+  - name: voice/sp/event/eh609s02.win32.scd
+  - name: voice/uk/event/eh609s02.win32.scd
+  - name: voice/jp/event/eh609s02.win32.scd
+  - name: voice/fm/event/eh609s02.win32.scd
+  source:
+  - name: files/voice/eh609s02.win32.scd
+- name: voice/us/event/eh609s03.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s03.win32.scd
+  - name: voice/gr/event/eh609s03.win32.scd
+  - name: voice/it/event/eh609s03.win32.scd
+  - name: voice/sp/event/eh609s03.win32.scd
+  - name: voice/uk/event/eh609s03.win32.scd
+  - name: voice/jp/event/eh609s03.win32.scd
+  - name: voice/fm/event/eh609s03.win32.scd
+  source:
+  - name: files/voice/eh609s03.win32.scd
+- name: voice/us/event/eh609s04.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s04.win32.scd
+  - name: voice/gr/event/eh609s04.win32.scd
+  - name: voice/it/event/eh609s04.win32.scd
+  - name: voice/sp/event/eh609s04.win32.scd
+  - name: voice/uk/event/eh609s04.win32.scd
+  - name: voice/jp/event/eh609s04.win32.scd
+  - name: voice/fm/event/eh609s04.win32.scd
+  source:
+  - name: files/voice/eh609s04.win32.scd
+- name: voice/us/event/eh609s05.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s05.win32.scd
+  - name: voice/gr/event/eh609s05.win32.scd
+  - name: voice/it/event/eh609s05.win32.scd
+  - name: voice/sp/event/eh609s05.win32.scd
+  - name: voice/uk/event/eh609s05.win32.scd
+  - name: voice/jp/event/eh609s05.win32.scd
+  - name: voice/fm/event/eh609s05.win32.scd
+  source:
+  - name: files/voice/eh609s05.win32.scd
+- name: voice/us/event/eh609s06.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s06.win32.scd
+  - name: voice/gr/event/eh609s06.win32.scd
+  - name: voice/it/event/eh609s06.win32.scd
+  - name: voice/sp/event/eh609s06.win32.scd
+  - name: voice/uk/event/eh609s06.win32.scd
+  - name: voice/jp/event/eh609s06.win32.scd
+  - name: voice/fm/event/eh609s06.win32.scd
+  source:
+  - name: files/voice/eh609s06.win32.scd
+- name: voice/us/event/eh609s07.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s07.win32.scd
+  - name: voice/gr/event/eh609s07.win32.scd
+  - name: voice/it/event/eh609s07.win32.scd
+  - name: voice/sp/event/eh609s07.win32.scd
+  - name: voice/uk/event/eh609s07.win32.scd
+  - name: voice/jp/event/eh609s07.win32.scd
+  - name: voice/fm/event/eh609s07.win32.scd
+  source:
+  - name: files/voice/eh609s07.win32.scd
+- name: voice/us/event/eh609s08.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s08.win32.scd
+  - name: voice/gr/event/eh609s08.win32.scd
+  - name: voice/it/event/eh609s08.win32.scd
+  - name: voice/sp/event/eh609s08.win32.scd
+  - name: voice/uk/event/eh609s08.win32.scd
+  - name: voice/jp/event/eh609s08.win32.scd
+  - name: voice/fm/event/eh609s08.win32.scd
+  source:
+  - name: files/voice/eh609s08.win32.scd
+- name: voice/us/event/eh609s09.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s09.win32.scd
+  - name: voice/gr/event/eh609s09.win32.scd
+  - name: voice/it/event/eh609s09.win32.scd
+  - name: voice/sp/event/eh609s09.win32.scd
+  - name: voice/uk/event/eh609s09.win32.scd
+  - name: voice/jp/event/eh609s09.win32.scd
+  - name: voice/fm/event/eh609s09.win32.scd
+  source:
+  - name: files/voice/eh609s09.win32.scd
+- name: voice/us/event/eh609s10.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s10.win32.scd
+  - name: voice/gr/event/eh609s10.win32.scd
+  - name: voice/it/event/eh609s10.win32.scd
+  - name: voice/sp/event/eh609s10.win32.scd
+  - name: voice/uk/event/eh609s10.win32.scd
+  - name: voice/jp/event/eh609s10.win32.scd
+  - name: voice/fm/event/eh609s10.win32.scd
+  source:
+  - name: files/voice/eh609s10.win32.scd
+- name: voice/us/event/eh609s11.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s11.win32.scd
+  - name: voice/gr/event/eh609s11.win32.scd
+  - name: voice/it/event/eh609s11.win32.scd
+  - name: voice/sp/event/eh609s11.win32.scd
+  - name: voice/uk/event/eh609s11.win32.scd
+  - name: voice/jp/event/eh609s11.win32.scd
+  - name: voice/fm/event/eh609s11.win32.scd
+  source:
+  - name: files/voice/eh609s11.win32.scd
+- name: voice/us/event/eh609s12.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s12.win32.scd
+  - name: voice/gr/event/eh609s12.win32.scd
+  - name: voice/it/event/eh609s12.win32.scd
+  - name: voice/sp/event/eh609s12.win32.scd
+  - name: voice/uk/event/eh609s12.win32.scd
+  - name: voice/jp/event/eh609s12.win32.scd
+  - name: voice/fm/event/eh609s12.win32.scd
+  source:
+  - name: files/voice/eh609s12.win32.scd
+- name: voice/us/event/eh609s13.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s13.win32.scd
+  - name: voice/gr/event/eh609s13.win32.scd
+  - name: voice/it/event/eh609s13.win32.scd
+  - name: voice/sp/event/eh609s13.win32.scd
+  - name: voice/uk/event/eh609s13.win32.scd
+  - name: voice/jp/event/eh609s13.win32.scd
+  - name: voice/fm/event/eh609s13.win32.scd
+  source:
+  - name: files/voice/eh609s13.win32.scd
+- name: voice/us/event/eh609s14.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s14.win32.scd
+  - name: voice/gr/event/eh609s14.win32.scd
+  - name: voice/it/event/eh609s14.win32.scd
+  - name: voice/sp/event/eh609s14.win32.scd
+  - name: voice/uk/event/eh609s14.win32.scd
+  - name: voice/jp/event/eh609s14.win32.scd
+  - name: voice/fm/event/eh609s14.win32.scd
+  source:
+  - name: files/voice/eh609s14.win32.scd
+- name: voice/us/event/eh609s15.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s15.win32.scd
+  - name: voice/gr/event/eh609s15.win32.scd
+  - name: voice/it/event/eh609s15.win32.scd
+  - name: voice/sp/event/eh609s15.win32.scd
+  - name: voice/uk/event/eh609s15.win32.scd
+  - name: voice/jp/event/eh609s15.win32.scd
+  - name: voice/fm/event/eh609s15.win32.scd
+  source:
+  - name: files/voice/eh609s15.win32.scd
+- name: voice/us/event/eh609s16.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s16.win32.scd
+  - name: voice/gr/event/eh609s16.win32.scd
+  - name: voice/it/event/eh609s16.win32.scd
+  - name: voice/sp/event/eh609s16.win32.scd
+  - name: voice/uk/event/eh609s16.win32.scd
+  - name: voice/jp/event/eh609s16.win32.scd
+  - name: voice/fm/event/eh609s16.win32.scd
+  source:
+  - name: files/voice/eh609s16.win32.scd
+- name: voice/us/event/eh609s17.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s17.win32.scd
+  - name: voice/gr/event/eh609s17.win32.scd
+  - name: voice/it/event/eh609s17.win32.scd
+  - name: voice/sp/event/eh609s17.win32.scd
+  - name: voice/uk/event/eh609s17.win32.scd
+  - name: voice/jp/event/eh609s17.win32.scd
+  - name: voice/fm/event/eh609s17.win32.scd
+  source:
+  - name: files/voice/eh609s17.win32.scd
+- name: voice/us/event/eh609s18.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s18.win32.scd
+  - name: voice/gr/event/eh609s18.win32.scd
+  - name: voice/it/event/eh609s18.win32.scd
+  - name: voice/sp/event/eh609s18.win32.scd
+  - name: voice/uk/event/eh609s18.win32.scd
+  - name: voice/jp/event/eh609s18.win32.scd
+  - name: voice/fm/event/eh609s18.win32.scd
+  source:
+  - name: files/voice/eh609s18.win32.scd
+- name: voice/us/event/eh609s19.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s19.win32.scd
+  - name: voice/gr/event/eh609s19.win32.scd
+  - name: voice/it/event/eh609s19.win32.scd
+  - name: voice/sp/event/eh609s19.win32.scd
+  - name: voice/uk/event/eh609s19.win32.scd
+  - name: voice/jp/event/eh609s19.win32.scd
+  - name: voice/fm/event/eh609s19.win32.scd
+  source:
+  - name: files/voice/eh609s19.win32.scd
+- name: voice/us/event/eh609s20.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s20.win32.scd
+  - name: voice/gr/event/eh609s20.win32.scd
+  - name: voice/it/event/eh609s20.win32.scd
+  - name: voice/sp/event/eh609s20.win32.scd
+  - name: voice/uk/event/eh609s20.win32.scd
+  - name: voice/jp/event/eh609s20.win32.scd
+  - name: voice/fm/event/eh609s20.win32.scd
+  source:
+  - name: files/voice/eh609s20.win32.scd
+- name: voice/us/event/eh609s21.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s21.win32.scd
+  - name: voice/gr/event/eh609s21.win32.scd
+  - name: voice/it/event/eh609s21.win32.scd
+  - name: voice/sp/event/eh609s21.win32.scd
+  - name: voice/uk/event/eh609s21.win32.scd
+  - name: voice/jp/event/eh609s21.win32.scd
+  - name: voice/fm/event/eh609s21.win32.scd
+  source:
+  - name: files/voice/eh609s21.win32.scd
+- name: voice/us/event/eh609s22.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s22.win32.scd
+  - name: voice/gr/event/eh609s22.win32.scd
+  - name: voice/it/event/eh609s22.win32.scd
+  - name: voice/sp/event/eh609s22.win32.scd
+  - name: voice/uk/event/eh609s22.win32.scd
+  - name: voice/jp/event/eh609s22.win32.scd
+  - name: voice/fm/event/eh609s22.win32.scd
+  source:
+  - name: files/voice/eh609s22.win32.scd
+- name: voice/us/event/eh609s23.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s23.win32.scd
+  - name: voice/gr/event/eh609s23.win32.scd
+  - name: voice/it/event/eh609s23.win32.scd
+  - name: voice/sp/event/eh609s23.win32.scd
+  - name: voice/uk/event/eh609s23.win32.scd
+  - name: voice/jp/event/eh609s23.win32.scd
+  - name: voice/fm/event/eh609s23.win32.scd
+  source:
+  - name: files/voice/eh609s23.win32.scd
+- name: voice/us/event/eh609s24.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s24.win32.scd
+  - name: voice/gr/event/eh609s24.win32.scd
+  - name: voice/it/event/eh609s24.win32.scd
+  - name: voice/sp/event/eh609s24.win32.scd
+  - name: voice/uk/event/eh609s24.win32.scd
+  - name: voice/jp/event/eh609s24.win32.scd
+  - name: voice/fm/event/eh609s24.win32.scd
+  source:
+  - name: files/voice/eh609s24.win32.scd
+- name: voice/us/event/eh609s25.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s25.win32.scd
+  - name: voice/gr/event/eh609s25.win32.scd
+  - name: voice/it/event/eh609s25.win32.scd
+  - name: voice/sp/event/eh609s25.win32.scd
+  - name: voice/uk/event/eh609s25.win32.scd
+  - name: voice/jp/event/eh609s25.win32.scd
+  - name: voice/fm/event/eh609s25.win32.scd
+  source:
+  - name: files/voice/eh609s25.win32.scd
+- name: voice/us/event/eh609s26.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s26.win32.scd
+  - name: voice/gr/event/eh609s26.win32.scd
+  - name: voice/it/event/eh609s26.win32.scd
+  - name: voice/sp/event/eh609s26.win32.scd
+  - name: voice/uk/event/eh609s26.win32.scd
+  - name: voice/jp/event/eh609s26.win32.scd
+  - name: voice/fm/event/eh609s26.win32.scd
+  source:
+  - name: files/voice/eh609s26.win32.scd
+- name: voice/us/event/eh609v0.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609v0.win32.scd
+  - name: voice/gr/event/eh609v0.win32.scd
+  - name: voice/it/event/eh609v0.win32.scd
+  - name: voice/sp/event/eh609v0.win32.scd
+  - name: voice/uk/event/eh609v0.win32.scd
+  - name: voice/jp/event/eh609v0.win32.scd
+  - name: voice/fm/event/eh609v0.win32.scd
+  source:
+  - name: files/voice/eh609v0.win32.scd
+- name: voice/us/event/eh609v1.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609v1.win32.scd
+  - name: voice/gr/event/eh609v1.win32.scd
+  - name: voice/it/event/eh609v1.win32.scd
+  - name: voice/sp/event/eh609v1.win32.scd
+  - name: voice/uk/event/eh609v1.win32.scd
+  - name: voice/jp/event/eh609v1.win32.scd
+  - name: voice/fm/event/eh609v1.win32.scd
+  source:
+  - name: files/voice/eh609v1.win32.scd
+- name: voice/us/event/eh609v2.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609v2.win32.scd
+  - name: voice/gr/event/eh609v2.win32.scd
+  - name: voice/it/event/eh609v2.win32.scd
+  - name: voice/sp/event/eh609v2.win32.scd
+  - name: voice/uk/event/eh609v2.win32.scd
+  - name: voice/jp/event/eh609v2.win32.scd
+  - name: voice/fm/event/eh609v2.win32.scd
+  source:
+  - name: files/voice/eh609v2.win32.scd
+- name: voice/us/event/eh609v3.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609v3.win32.scd
+  - name: voice/gr/event/eh609v3.win32.scd
+  - name: voice/it/event/eh609v3.win32.scd
+  - name: voice/sp/event/eh609v3.win32.scd
+  - name: voice/uk/event/eh609v3.win32.scd
+  - name: voice/jp/event/eh609v3.win32.scd
+  - name: voice/fm/event/eh609v3.win32.scd
+  source:
+  - name: files/voice/eh609v3.win32.scd
+- name: voice/us/event/eh609v4.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609v4.win32.scd
+  - name: voice/gr/event/eh609v4.win32.scd
+  - name: voice/it/event/eh609v4.win32.scd
+  - name: voice/sp/event/eh609v4.win32.scd
+  - name: voice/uk/event/eh609v4.win32.scd
+  - name: voice/jp/event/eh609v4.win32.scd
+  - name: voice/fm/event/eh609v4.win32.scd
+  source:
+  - name: files/voice/eh609v4.win32.scd
+- name: voice/us/event/eh609v5.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609v5.win32.scd
+  - name: voice/gr/event/eh609v5.win32.scd
+  - name: voice/it/event/eh609v5.win32.scd
+  - name: voice/sp/event/eh609v5.win32.scd
+  - name: voice/uk/event/eh609v5.win32.scd
+  - name: voice/jp/event/eh609v5.win32.scd
+  - name: voice/fm/event/eh609v5.win32.scd
+  source:
+  - name: files/voice/eh609v5.win32.scd
+- name: voice/us/event/eh610s00.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s00.win32.scd
+  - name: voice/gr/event/eh610s00.win32.scd
+  - name: voice/it/event/eh610s00.win32.scd
+  - name: voice/sp/event/eh610s00.win32.scd
+  - name: voice/uk/event/eh610s00.win32.scd
+  - name: voice/jp/event/eh610s00.win32.scd
+  - name: voice/fm/event/eh610s00.win32.scd
+  source:
+  - name: files/voice/eh610s00.win32.scd
+- name: voice/us/event/eh610s01.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s01.win32.scd
+  - name: voice/gr/event/eh610s01.win32.scd
+  - name: voice/it/event/eh610s01.win32.scd
+  - name: voice/sp/event/eh610s01.win32.scd
+  - name: voice/uk/event/eh610s01.win32.scd
+  - name: voice/jp/event/eh610s01.win32.scd
+  - name: voice/fm/event/eh610s01.win32.scd
+  source:
+  - name: files/voice/eh610s01.win32.scd
+- name: voice/us/event/eh610s02.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s02.win32.scd
+  - name: voice/gr/event/eh610s02.win32.scd
+  - name: voice/it/event/eh610s02.win32.scd
+  - name: voice/sp/event/eh610s02.win32.scd
+  - name: voice/uk/event/eh610s02.win32.scd
+  - name: voice/jp/event/eh610s02.win32.scd
+  - name: voice/fm/event/eh610s02.win32.scd
+  source:
+  - name: files/voice/eh610s02.win32.scd
+- name: voice/us/event/eh610s03.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s03.win32.scd
+  - name: voice/gr/event/eh610s03.win32.scd
+  - name: voice/it/event/eh610s03.win32.scd
+  - name: voice/sp/event/eh610s03.win32.scd
+  - name: voice/uk/event/eh610s03.win32.scd
+  - name: voice/jp/event/eh610s03.win32.scd
+  - name: voice/fm/event/eh610s03.win32.scd
+  source:
+  - name: files/voice/eh610s03.win32.scd
+- name: voice/us/event/eh610s04.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s04.win32.scd
+  - name: voice/gr/event/eh610s04.win32.scd
+  - name: voice/it/event/eh610s04.win32.scd
+  - name: voice/sp/event/eh610s04.win32.scd
+  - name: voice/uk/event/eh610s04.win32.scd
+  - name: voice/jp/event/eh610s04.win32.scd
+  - name: voice/fm/event/eh610s04.win32.scd
+  source:
+  - name: files/voice/eh610s04.win32.scd
+- name: voice/us/event/eh610s05.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s05.win32.scd
+  - name: voice/gr/event/eh610s05.win32.scd
+  - name: voice/it/event/eh610s05.win32.scd
+  - name: voice/sp/event/eh610s05.win32.scd
+  - name: voice/uk/event/eh610s05.win32.scd
+  - name: voice/jp/event/eh610s05.win32.scd
+  - name: voice/fm/event/eh610s05.win32.scd
+  source:
+  - name: files/voice/eh610s05.win32.scd
+- name: voice/us/event/eh610s06.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s06.win32.scd
+  - name: voice/gr/event/eh610s06.win32.scd
+  - name: voice/it/event/eh610s06.win32.scd
+  - name: voice/sp/event/eh610s06.win32.scd
+  - name: voice/uk/event/eh610s06.win32.scd
+  - name: voice/jp/event/eh610s06.win32.scd
+  - name: voice/fm/event/eh610s06.win32.scd
+  source:
+  - name: files/voice/eh610s06.win32.scd
+- name: voice/us/event/eh610s07.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s07.win32.scd
+  - name: voice/gr/event/eh610s07.win32.scd
+  - name: voice/it/event/eh610s07.win32.scd
+  - name: voice/sp/event/eh610s07.win32.scd
+  - name: voice/uk/event/eh610s07.win32.scd
+  - name: voice/jp/event/eh610s07.win32.scd
+  - name: voice/fm/event/eh610s07.win32.scd
+  source:
+  - name: files/voice/eh610s07.win32.scd
+- name: voice/us/event/eh610s08.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s08.win32.scd
+  - name: voice/gr/event/eh610s08.win32.scd
+  - name: voice/it/event/eh610s08.win32.scd
+  - name: voice/sp/event/eh610s08.win32.scd
+  - name: voice/uk/event/eh610s08.win32.scd
+  - name: voice/jp/event/eh610s08.win32.scd
+  - name: voice/fm/event/eh610s08.win32.scd
+  source:
+  - name: files/voice/eh610s08.win32.scd
+- name: voice/us/event/eh610s09.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s09.win32.scd
+  - name: voice/gr/event/eh610s09.win32.scd
+  - name: voice/it/event/eh610s09.win32.scd
+  - name: voice/sp/event/eh610s09.win32.scd
+  - name: voice/uk/event/eh610s09.win32.scd
+  - name: voice/jp/event/eh610s09.win32.scd
+  - name: voice/fm/event/eh610s09.win32.scd
+  source:
+  - name: files/voice/eh610s09.win32.scd
+- name: voice/us/event/eh610s10.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s10.win32.scd
+  - name: voice/gr/event/eh610s10.win32.scd
+  - name: voice/it/event/eh610s10.win32.scd
+  - name: voice/sp/event/eh610s10.win32.scd
+  - name: voice/uk/event/eh610s10.win32.scd
+  - name: voice/jp/event/eh610s10.win32.scd
+  - name: voice/fm/event/eh610s10.win32.scd
+  source:
+  - name: files/voice/eh610s10.win32.scd
+- name: voice/us/event/eh610s11.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s11.win32.scd
+  - name: voice/gr/event/eh610s11.win32.scd
+  - name: voice/it/event/eh610s11.win32.scd
+  - name: voice/sp/event/eh610s11.win32.scd
+  - name: voice/uk/event/eh610s11.win32.scd
+  - name: voice/jp/event/eh610s11.win32.scd
+  - name: voice/fm/event/eh610s11.win32.scd
+  source:
+  - name: files/voice/eh610s11.win32.scd
+- name: voice/us/event/eh610v0.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610v0.win32.scd
+  - name: voice/gr/event/eh610v0.win32.scd
+  - name: voice/it/event/eh610v0.win32.scd
+  - name: voice/sp/event/eh610v0.win32.scd
+  - name: voice/uk/event/eh610v0.win32.scd
+  - name: voice/jp/event/eh610v0.win32.scd
+  - name: voice/fm/event/eh610v0.win32.scd
+  source:
+  - name: files/voice/eh610v0.win32.scd
+- name: voice/us/event/eh610v1.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610v1.win32.scd
+  - name: voice/gr/event/eh610v1.win32.scd
+  - name: voice/it/event/eh610v1.win32.scd
+  - name: voice/sp/event/eh610v1.win32.scd
+  - name: voice/uk/event/eh610v1.win32.scd
+  - name: voice/jp/event/eh610v1.win32.scd
+  - name: voice/fm/event/eh610v1.win32.scd
+  source:
+  - name: files/voice/eh610v1.win32.scd
+- name: voice/us/event/eh610v2.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610v2.win32.scd
+  - name: voice/gr/event/eh610v2.win32.scd
+  - name: voice/it/event/eh610v2.win32.scd
+  - name: voice/sp/event/eh610v2.win32.scd
+  - name: voice/uk/event/eh610v2.win32.scd
+  - name: voice/jp/event/eh610v2.win32.scd
+  - name: voice/fm/event/eh610v2.win32.scd
+  source:
+  - name: files/voice/eh610v2.win32.scd
+- name: voice/us/event/eh610v3.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610v3.win32.scd
+  - name: voice/gr/event/eh610v3.win32.scd
+  - name: voice/it/event/eh610v3.win32.scd
+  - name: voice/sp/event/eh610v3.win32.scd
+  - name: voice/uk/event/eh610v3.win32.scd
+  - name: voice/jp/event/eh610v3.win32.scd
+  - name: voice/fm/event/eh610v3.win32.scd
+  source:
+  - name: files/voice/eh610v3.win32.scd
