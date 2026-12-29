@@ -8,7 +8,8 @@ SYS={ # name: (group, index, result type or None)
 'pos':(1,147,'v'),'dir_':(1,201,'v'),'set_dir':(1,79,None),'wish_dir':(1,4,None),'move':(1,111,None),'tgt':(2,23,'i'),'tpos':(1,120,'v'),
 'texist':(1,140,'i'),'vadd':(0,4,'v'),'vsub':(0,5,'v'),'vlen':(0,6,'f'),'vnorm':(0,7,'f'),'roty':(0,13,'v'),'vmul':(0,36,'v'),'vaddf':(0,45,None),
 'randf':(0,17,'f'),'randr':(0,18,'f'),'act':(1,8,None),'push':(1,9,None),'karma':(2,76,None),'sheet':(1,84,'i'),'hp':(1,228,'i'),'hprate':(1,230,'f'),
-'bone':(1,83,'v'),'fx':(1,21,'i'),'fx_bind':(1,87,'i'),'fx_pos':(1,22,'i'),'fx_setpos':(0,38,None),'fx_setdir':(0,41,None),'fx_kill':(0,51,None),'fx_act':(0,50,'i'),'fx_setscale':(0,39,None),'attack_free':(2,13,None),'fx_loopend':(0,44,None),'obj_se':(1,318,None),'fx_stop':(0,85,None),'fx_fade':(0,52,None)}
+'bone':(1,83,'v'),'fx':(1,21,'i'),'fx_bind':(1,87,'i'),'fx_pos':(1,22,'i'),'fx_setpos':(0,38,None),'fx_setdir':(0,41,None),'fx_kill':(0,51,None),'fx_act':(0,50,'i'),'fx_setscale':(0,39,None),'attack_free':(2,13,None),'fx_loopend':(0,44,None),'obj_se':(1,318,None),'fx_stop':(0,85,None),'fx_fade':(0,52,None),
+'reflected':(2,39,'i'),'player':(1,3,'i'),'setpos':(1,148,None),'sethp':(1,233,None),'cmdtop':(1,237,None)}
 class Fn: pass
 class Compiler:
     def __init__(s,src,externs,strings,globs,consts):

@@ -1,11 +1,12 @@
 """KH1 effect block (DPX inside xa_ex_3010.mdls) -> KH2 PAX, plus one PNG per texture canvas in the order the PC version expects."""
-import struct,sys,math,os
+import struct,sys,math,os,json
 from PIL import Image
 sys.path.insert(0,'/tmp/w')
 from prog import load,u
 from dpx import Dpx
 from lsbar import bar
 SRC,BASE,OUT=sys.argv[1:4]; PNG,SAFE=sys.argv[5],int(sys.argv[6]); USE=[int(v) for v in sys.argv[4].split(',')]   # KH1 effect numbers to keep; the new number is the position in this list
+SCN=json.loads(os.environ.get('SCN','null'))   # scene mode: {effect: [x,y,z,rot degrees]} for the ones placed in the room; writes a raw .pax
 d=load(SRC); x=Dpx(d)
 al=lambda b,n=16: b+b'\0'*(-len(b)%n)
 heads={}; dp=[]; where={}
@@ -60,9 +61,16 @@ def vram(b,texs):
             v=(v&~0x3fff&~(0x3fff<<37))|(k[0]-0x800)|((k[1]+0xc0)<<37); struct.pack_into('<Q',b,a,v); n+=1
     for t in texs: struct.pack_into('<HH',b,t,u(b,t,'H')[0]-0x800,u(b,t+2,'H')[0]+0xc0)
     return n
+def along(r):   # the rotation followed by a quarter turn about Y (vectors are rows: X, then Y, then Z)
+    import numpy as np
+    rx=lambda a:np.array([[1,0,0],[0,math.cos(a),math.sin(a)],[0,-math.sin(a),math.cos(a)]]); ry=lambda a:np.array([[math.cos(a),0,-math.sin(a)],[0,1,0],[math.sin(a),0,math.cos(a)]]); rz=lambda a:np.array([[math.cos(a),math.sin(a),0],[-math.sin(a),math.cos(a),0],[0,0,1]])
+    full=lambda q:rx(q[0])@ry(q[1])@rz(q[2]); M=full(r)@ry(math.pi/2)
+    if abs(r[2])<1e-6: o=[r[0],r[1]+math.pi/2,0.]
+    else: y=math.asin(max(-1,min(1,-M[0,2]))); o=[math.atan2(M[1,2],M[2,2]),y,math.atan2(M[0,1],M[0,0])]
+    assert abs(full(o)-M).max()<1e-3,(r,o); return o
 mverts=[]
 eff={e[2]:(x.dpd.index(e[0]),e[1],e[4],e[5]) for e in x.eff}
-dbeam=eff[33][:2]
+dbeam=eff[33][:2] if SCN is None else (-1,-1)
 for di,(p,q) in enumerate(zip(x.dpd,ends)):
     ks=[eff[n][1] for n in USE if eff[n][0]==di]
     if not ks: continue
@@ -89,34 +97,38 @@ rows=sorted((where[eff[n][:2]],i,n) for i,n in enumerate(USE))
 for (a,k),i,n in rows: o+=struct.pack('<8I',off[a],k,i,0,eff[n][2],eff[n][3],0,0)
 o=al(o+struct.pack(f'<{1+len(dp)}I',len(dp),*off)); assert len(o)==hd; dpx=o+pre+b''.join(dp)
 # elements
-WORLD={40,41,39,15,16,20,21,26,27,28,33,34,35,42,46,47,52,53,70,71}
-KILL={18,43,44,50,51,68} # loops / long ones that must end with the motion
+WORLD={42,43,45,40,41,39,15,16,20,21,26,27,28,33,34,35,42,46,47,52,53,70,71}
+KILL={18,44,50} # loops / long ones that must end with the motion
 import json
 SE=json.load(open('/home/user/kh1boss/se/fxse.json'))   # sound of each effect: bank * 1000 + index
 els=[]
 for new,n in enumerate(USE):   # number == position, as in every KH2 file seen
     (T,R,S,fl,bone,wait,ln)=heads[eff[n][:2]]; hit=eff[n][2]|eff[n][3]<<32
     start=bone&0x10000; pos=fl[2]; bb=bone&0xffff
-    if n in WORLD or hit: f=0; B=0
+    if SCN is not None and str(n) in SCN: q=SCN[str(n)]; T=tuple(q[:3]); R=(0,q[3]*65536/360,0); f=0; B=0
+    elif SCN is None and (n in WORLD or hit): f=0; B=0
     else:
-        f=1|0x200|0x40|(2 if start else 0)|(4 if pos else 0)|(0x20 if n in KILL else 0)
+        f=1|0x200|0x40|(2 if start else 0)|(4 if pos else 0)|(0x20 if SCN is None and n in KILL else 0)
         if bb==0xffff or bb==0: B=16384
         elif bb==0x8001: B=16384; f|=0 if start else 4
         elif bb==0x8003: B=83; f|=4
+        elif SCN is not None and bb==0x30: B=178; T=(0,0,0)   # Sora's keyblade hand
         else: assert bb&0xf000==0x1000 and (bb&0xfff)<203,hex(bone); B=bb&0xfff
     r=[a/65536*2*math.pi for a in R]
     if f and bb==0x8001 and (T[0] or T[2]):   # offset from the object's own frame: KH1 bosses face the other way, so the shields came out behind it
         T=(-T[0],T[1],-T[2]); r[1]+=math.pi; print('turned to the front',n,T)
-    els.append(struct.pack('<HHBBhQIfi13f',new,new,0,8 if f&0x40 else 0,B,hit,f,wait,SE.get(str(n),-1),*T,*r,*S,0,0,0,0)); assert len(els[-1])==80
+    if B not in(0,16384,83,178) and bb&0xf000==0x1000:   # KH1 hangs effects from a hand with their Z axis along the arm; the bone of KH2 has its X axis there
+        T=(T[2],T[1],-T[0]); r=along(r)
+    els.append(struct.pack('<HHBBhQIfi13f',new,new,0,8 if f&0x40 else 0,B,hit,f,wait,SE.get(str(n),-1) if SCN is None else -1,*T,*r,*S,0,0,0,0)); assert len(els[-1])==80
     print(new,'KH1',n,'bone',B,'flags',hex(f),'hit',hex(hit),'wait',wait,'len',ln)
-E_=b''.join(els); dbg=16+len(E_); pax=struct.pack('<4sIII',b'PAX_',dbg,len(els),dbg+128)+E_+b'b_ex3010'.ljust(128,b'\0')+dpx
+E_=b''.join(els); dbg=16+len(E_); pax=struct.pack('<4sIII',b'PAX_',dbg,len(els),dbg+128)+E_+(b'b_ex3010' if SCN is None else os.path.basename(OUT)[:-4].encode()).ljust(128,b'\0')+dpx
 # PAX, a small sound bank that the PC version does not play (one silent sample) and the pointer to the real one (remastered file se/obj/se870)
 smp=b'\0\x04'+b'\0'*14+b'\0\x01'+b'\0'*14; wd=struct.pack('<2sH7I',b'WD',870,48+len(smp),1,1,2,0,0,0)+struct.pack('<4I',48,0,0,0)
 wd+=struct.pack('<4B2I2Hi4B8x',0,0,0,0,0,0,0xff,0x5fe6,0,0x7f,0x7f,0x7f,64)+smp; assert len(wd)==80+len(smp)
 seb=struct.pack('<8s4H',b'ORIGIN',870,297,870,0)+b'se/obj/se870'.ljust(32,b'\0')
 E3=[(18,b'b_ex',al(pax)),(32,b'wave',al(wd)),(31,b'se87',seb)]; o=16+16*len(E3); hd=struct.pack('<4s3I',b'BAR\1',len(E3),0,0); body=b''
 for t,nm,c in E3: hd+=struct.pack('<HH4sII',t,0,nm,o+len(body),len(c)); body+=c
-open(OUT,'wb').write(hd+body)
+open(OUT,'wb').write(hd+body if SCN is None else al(pax))
 # HD textures. The PC version draws effects only from remastered files, one per texture address, in Panacea's order. Canvas = area named by TEX0.
 os.makedirs(PNG,exist_ok=True)
 for f in os.listdir(PNG): os.remove(PNG+'/'+f)

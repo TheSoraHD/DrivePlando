@@ -82,8 +82,8 @@ class Th:
             elif k=='syscall': sysc(st,int(c[1]),int(c[2]))
             else: raise Exception(k)
 NOFX=float(sys.argv[5]) if len(sys.argv)>5 else 0.
-ths=[]; FXN={}; OWN=set(); LOOP={0,1,2,3,4,11,22}
-USEL=[0,1,2,3,4,7,8,9,10,11,12,13,14,15,17,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,36,37,38,39,40,41,45,46,49]; LIFE={i:120 for i,n in enumerate(USEL) if n not in(0,1,2,13,20,21,26,31,32,33,34,39,41)}
+ths=[]; FXN={}; OWN=set(); LOOP=set(); PL=dict(mo=0,hp=80,pos=None); SEALED=[0]
+USEL=[0,1,2,3,4,7,8,9,10,11,12,13,14,15,17,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,36,37,38,39,40,41,42,43,45,46,48,49,51,68,69,70,71]; LIFE={i:120 for i,n in enumerate(USEL) if n not in(0,1,2,13,20,21,26,31,32,33,34,39,41,42,43,51,68,70,71)}
 def isf(*a): assert all(isinstance(x,float) for x in a),a
 def pops(st,n): r=st[-n:] if n else []; del st[len(st)-n:]; return r
 def sysc(st,a,b):
@@ -93,7 +93,7 @@ def sysc(st,a,b):
     elif k==(2,23): pops(st,1); st.append(55)
     elif k==(1,120): assert pops(st,1)[0]==55; st.append(tv(P))
     elif k==(1,140): pops(st,1); st.append(1)
-    elif k==(1,147): pops(st,1); st.append(tv(S['pos']))
+    elif k==(1,147): a_=pops(st,1)[0]; st.append(tv(P if mem.get(a_+4)==99 else S['pos']))
     elif k==(1,201): pops(st,1); st.append(tv(S['dir']))
     elif k==(0,5): p,q=map(getv,pops(st,2)); st.append(tv([x-y for x,y in zip(p,q)]))
     elif k==(0,4): p,q=map(getv,pops(st,2)); st.append(tv([x+y for x,y in zip(p,q)]))
@@ -105,23 +105,31 @@ def sysc(st,a,b):
     elif k==(1,111):
         o_,v,f=pops(st,3); isf(f); v=getv(v); assert abs(math.hypot(*v[:3])-1)<.01,v; S['mv']=[x*f for x in v[:3]]
     elif k in((1,4),(1,79)): o_,v=pops(st,2); v=getv(v); S['dir']=v; assert abs(math.hypot(*v[:3])-1)<.01,v
-    elif k in((1,12),(1,11)): m,i,f=pops(st,3); assert m==MO; isf(f); S['mo'],S['mt']=i,0.; S.setdefault('seen',collections.Counter())[i]+=1
+    elif k in((1,12),(1,11)): 
+        m,i,f=pops(st,3); isf(f)
+        if m==99: PL['mo']=i
+        else: assert m==MO; S['mo'],S['mt']=i,0.; S.setdefault('seen',collections.Counter())[i]+=1
     elif k==(1,14): st[-1]=int(S['mt']>=LEN[S['mo']]-1)
+    elif k==(1,3): st.append(99)
+    elif k==(2,39): assert pops(st,1)[0] in alive['atk']; st.append(int(random.random()<.01))
+    elif k==(1,233): a_,v,i=pops(st,3); assert a_==89 and v>0; PL['hp']=v; stats['drain']+=1
+    elif k==(1,237): v=pops(st,5); assert sorted(v[:4])==[1,104,104,104]; SEALED[0]+=1
+    elif k==(1,15) and st[-1]==99: st[-1]=PL['mo']
     elif k==(1,15): assert st[-1]==MO; st[-1]=S['mo']
     elif k==(1,67): o_,i=pops(st,2); st.append(LEN[i]/2.0)
     elif k==(0,17): st.append(random.random()*pops(st,1)[0])
     elif k==(0,18): x,y=pops(st,2); isf(x,y); st.append(random.uniform(x,y))
     elif k in((1,8),(1,9)): o_,n=pops(st,2); S['act' if b==8 else 'push']=code[n][1]
     elif k==(1,10): pops(st,1); st.append(int(bool(S['act'] or S.get('cur'))))
-    elif k==(1,84): st[-1]=88
-    elif k==(1,228): pops(st,2); st.append(int(S['hp']))
+    elif k==(1,84): st[-1]=89 if mem.get(st[-1]+4)==99 else 88
+    elif k==(1,228): a_=pops(st,2)[0]; st.append(PL['hp'] if a_==89 else int(S['hp']))
     elif k==(1,230): pops(st,2); st.append(S['hp']/1000)
     elif k==(1,83): pops(st,3); st.append(tv([x+30 for x in S['pos']]))
     elif k in((1,21),(1,87),(1,22)):
         ar=pops(st,{21:4,87:4,22:5}[b]); stats['fx%d'%ar[1]]+=1
         if random.random()<NOFX: st.append(0); return      # no room for another effect
         h[0]+=1; st.append(h[0])
-        assert 0<=ar[1]<40,ar; alive['fx'][h[0]]=S['t']; FXN[h[0]]=ar[1]; own=ar[{21:2,87:2,22:3}[b]]==0; own and OWN.add(h[0])
+        assert 0<=ar[1]<48,ar; alive['fx'][h[0]]=S['t']; FXN[h[0]]=ar[1]; own=ar[{21:2,87:2,22:3}[b]]==0; own and OWN.add(h[0])
     elif k==(0,50):
         x=pops(st,1)[0]; assert x,'effect 0 passed to is_active: closes the game'; assert x in OWN,'freed effect passed to is_active: %d'%USEL[FXN[x]]
         if x in alive['fx'] and (S['t']-alive['fx'][x]>LIFE.get(FXN[x],99999) or random.random()<.002): alive['fx'].pop(x)   # effects end by themselves
@@ -146,29 +154,33 @@ def sysc(st,a,b):
     elif k in((1,70),(1,71)): o_,f=pops(st,2); S.setdefault('flags',set()); (S['flags'].add if b==70 else S['flags'].discard)(f)
     elif k==(1,121): pops(st,3)
     elif k==(2,76): isf(pops(st,2)[1])
-    elif k==(1,148): S['pos']=getv(pops(st,2)[1])[:3]
+    elif k==(1,148):
+        a_,v=pops(st,2)
+        if mem.get(a_+4)==99: PL['pos']=getv(v)[:3]; assert max(map(abs,PL['pos']))<5000
+        else: S['pos']=getv(v)[:3]
     elif k==(1,28): pops(st,1); S['left']=1
     elif k in((1,34),(1,301)): st.append(0)
     else: raise Exception(('syscall',k))
 mem[OBJ+4]=MO; mem[W]=0; mem[W+4]=MO; OBJ=W
-for w in('WPHASE','WCOUNT','WSTEP','WGRAB','WHIDE'): mem[W+WB[w]]=0
+for w in('WPHASE','WCOUNT','WSTEP','WGRAB','WHIDE','WRESTM','WRESTT','WMAGN'): mem[W+WB[w]]=0
 acts={}
 for m in re.finditer(r"pushFromPAi (\w+)[^\n]*\n pushImm (\d+)\n pushImm (\w+)\n(?: pushImm \w+\n){8} syscall 1, 6",T): acts[code[lab[m[1]]][1]]=(int(m[2]),m[3])
 main=Th('TR1',[]); cur=None; FR=int(sys.argv[3]) if len(sys.argv)>3 else 36000; dist=[]; run=lambda t:next(t.gen,'end')
 for t in range(FR):
     S['t']=t; S['mv']=None; S['mt']+=1
     if t%600==599 and S.get('cur') and random.random()<.3: S['act']='revenge'
+    PL['mo']=68 if t%1500<50 else PL['mo'] if PL['mo']==10 else 0
     ang=t/300; P[0]=500*math.sin(ang); P[2]=600*math.cos(ang*.7)
     if t%30==0: S['hp']=max(1,S['hp']-0.9*HP0)
     if S['act']: n=S['act']; S['act']=None; S['cur']=n; cur=Th(acts[n][1],[OBJ]); stats['act '+n]+=1
-    if cur and run(cur)=='end': cur=None; S['cur']=None; assert 3 not in S.get('flags',()),n
+    if cur and run(cur)=='end': cur=None; S['cur']=None; assert 3 not in S.get('flags',()) or S['act']=='gravity',n
     if S['act'] is None and cur is None and S['push']: S['act'],S['push']=S['push'],None
     run(main)
     for x in list(ths):
         if run(x)=='end': ths.remove(x)
     if S['mv']: S['pos']=[max(-1500,min(1500,a+b)) for a,b in zip(S['pos'],S['mv'])]
     dist.append(math.dist(S['pos'],P))
-print('phase',[mem[W+WB[w]] for w in('WPHASE','WCOUNT','WSTEP')],'hp',S['hp'],'max stack bytes',mx[0],'max attacks',max(mx[1:] or [0]),'threads left',len(ths),'spawn',stats['spawn'],'free',stats['free'],'left fx/atk',len(alive['fx']),len(alive['atk']))
+print('seal ticks',SEALED[0],'drained',stats['drain'],'gravity',stats['act gravity']); print('phase',[mem[W+WB[w]] for w in('WPHASE','WCOUNT','WSTEP')],'hp',S['hp'],'max stack bytes',mx[0],'max attacks',max(mx[1:] or [0]),'threads left',len(ths),'spawn',stats['spawn'],'free',stats['free'],'left fx/atk',len(alive['fx']),len(alive['atk']))
 now=S['t']; print('effects never ended',collections.Counter(USEL[FXN[x]] for x,t0 in alive['fx'].items() if now-t0>LIFE.get(FXN[x],99999) or LIFE.get(FXN[x]) is None))
 print('kept effects never given back',len(OWN),collections.Counter(USEL[FXN[x]] for x in OWN)); print({k:v for k,v in stats.items() if isinstance(k,str)}); print('motions',dict(sorted(S['seen'].items())),'mean dist',sum(dist)/len(dist))
 print([(t//60,n[11:]) for t,n in log if 'act_' in n and 'mode' not in n][:int(sys.argv[4]) if len(sys.argv)>4 else 45])

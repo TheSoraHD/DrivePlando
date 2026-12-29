@@ -9,8 +9,8 @@ par0=[p if p<1023 else -1 for p in M['par']]; RZ=np.diag([1.,-1,-1,1])
 A=open('/tmp/w/kh1c/xa_ex_3018.mset','rb').read(); AO=kh1_mset.motion_table_offsets(A)
 e=open('/tmp/w/kh1/pc13_o041.evm','rb').read(); o=struct.unpack_from('<6I',e,8); B=e[o[5]:]; BO=kh1_mset.motion_table_offsets(B)
 # name, data, offset, speed
-L=[('EEX90001E',A,AO[0],1.),('EEX90002E',A,AO[1],1.),('EEX90003E',A,AO[2],1.),('EEX90004E',A,AO[3],.7),('EEX90005E',A,AO[4],1.),('EEX90006E',A,AO[5],.5),
-   ('EEX90011E',B,BO[1],1.),('EEX90012E',B,BO[2],.7),('EEX90013E',B,BO[3],1.)]
+L=[('EEX90001E',A,AO[0],1.),('EEX90002E',A,AO[1],1.),('EEX90003E',A,AO[2],1.),('EEX90004E',A,AO[3],.7),('EEX90005E',A,AO[4],1.),('EEX90006E',A,AO[5],.5),('EEX90007E',A,AO[6],1.),
+   ('EEX90011E',B,BO[1],1.),('EEX90012E',B,BO[2],1.),('EEX90013E',B,BO[3],1.)]
 def one(k):
     n,d,of,sp=L[k]; mo=kh1_mset.read_motion(d,of); ts=list(range(0,mo['frames'],2))+[mo['frames']]; ts=sorted(set(ts)); W=[];R=[]
     for t in ts:

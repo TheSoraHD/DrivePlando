@@ -1,20 +1,10 @@
 - id: 20001
   en: "¿Quién eres?"
 - id: 20002
-  en: "Vaya... Parece que tú también\neres especial."
-- id: 20003
   en: "¿Ansem?"
-- id: 20004
-  en: "Ese nombre me resulta familiar."
-- id: 20005
-  en: "Me recuerdas a él."
-- id: 20006
+- id: 20003
   en: "¿Qué quieres decir?"
-- id: 20007
-  en: "Que no estás completo."
-- id: 20008
-  en: "Eres un ser incompleto."
-- id: 20009
-  en: "Permíteme..."
-- id: 20010
-  en: "...poner a prueba tu fuerza."
+- id: 20011
+  en: "¿De qué estás hablando?"
+- id: 20012
+  en: "¡Espera! ¿Qué eres?"

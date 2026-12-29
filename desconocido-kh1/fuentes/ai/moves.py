@@ -97,6 +97,7 @@ def GLIDE(o, through, delay:f):  # vanish, slide unseen, reappear (KH1 sub 23/24
     t = 90.0; stuck = 0.0
     last = pos(o)
     while t > 0.0 and stuck < 12.0:
+        if GRAV(o): return
         if not through: dst = tpos(tgt(o))
         p = pos(o); d = vsub(dst, p); d[4] = 0.0
         if vlen(d) < near: break
@@ -126,6 +127,7 @@ def WALK(o):                     # KH1 sub 22
     while t > 0.0 and FLATDIST(o) > 315.0:
         d = TODIR(o); wish_dir(o, d); move(o, d, 4.0)
         yield_()
+        if GRAV(o): return
         t -= ft()
     motion_change(o[4], 0, 8.0)
     WAIT(4.0)
@@ -136,6 +138,40 @@ def IDLE(o):                     # KH1 sub 21
     while t > 0.0:
         FACE(o); yield_()
         t -= ft()
+        if GRAV(o): return
+
+def GRAV(o) -> i:                # Magnet does here what Gravity does in KH1: it pulls the boss down (68 to 70 = Sora casting it)
+    m = motion_id(player())
+    if m < 68 or m > 70:
+        MAGN = 0
+        return 0
+    if MAGN: return 0
+    MAGN = 1
+    if FLATDIST(o) > 900.0: return 0
+    act(o, 'gravity')
+    return 1
+
+def GRAVITY(o):                  # KH1: effects 48 and 51, stunned; then the grab, or the lunge in the first phase
+    SHOWUP(o)
+    RESTT = 0
+    STEPN = 2
+    if PHASE > 0: STEPN = 50
+    motion_change(o[4], 200, 4.0)
+    if FX:
+        fx_bind(o, 48, 1, 0); EFHAN = fx_bind(o, 51, 1, 0)
+    FINISH(o, 200, 0)
+    EFHAN = STOP(EFHAN)
+
+def REST(o) -> i:                # the opening after an attack; here a hit interrupts the boss
+    t = itof(RESTT); RESTT = 0
+    if t <= 0.0: return 0
+    if RESTM != 0: HOLD(o, RESTM, 0.0, 0)
+    motion_change(o[4], 0, 8.0)
+    while t > 0.0:
+        yield_()
+        t -= ft()
+        if GRAV(o): return 1
+    return 0
 
 def MSE(o, n, delay:f):          # KH1 motion sound: number in the boss's own bank, tick of the motion
     b = SPAWN(144, MSE_T, o)
@@ -151,7 +187,7 @@ def MSE_T(b):
 
 # ---- hits. block: 0 obj, 64 effect, 68 attack, 72 param, 76 radius, 80 bone, 84 delay, 88 active, 92 motion, 96 dir, 112 pos, 128 speed, 132 effect id, 136 end effect
 def NEWB(o, fn, param, rad:f) -> i:
-    b = SPAWN(144, fn, o)
+    b = SPAWN(176, fn, o)
     b[72] = param; b[76] = rad; b[92] = motion_id(o[4])
     return b
 
@@ -159,11 +195,11 @@ def BLADE(o, bone_, param, rad:f, delay:f, active:f):
     b = NEWB(o, BLADE_T, param, rad)
     b[80] = bone_; b[84] = delay; b[88] = active
 
-def BLADES(o, param, rad:f, delay:f, active:f):   # right and left weapon
-    BLADE(o, 188, param, rad, delay, active)
-    BLADE(o, 126, param, rad, delay, active)
+def BLADES(o, param, rad:f, delay:f, active:f):   # right and left hand
+    BLADE(o, 97, param, rad, delay, active)
+    BLADE(o, 168, param, rad, delay, active)
 
-def BLADE_T(b):                  # a sphere that follows a bone while its motion lasts
+def BLADE_T(b):                  # a sphere on the middle of the blade while its motion lasts
     INITB(b)
     yield_()
     while b[84,f] > 0.0 and motion_id(b[4]) == b[92]:
@@ -172,14 +208,32 @@ def BLADE_T(b):                  # a sphere that follows a bone while its motion
         b[68] = attack_new(b[0,v], b[72], -1, 0)
         attack_radius(b[68], b[76,f], 0.0)
         while b[88,f] > 0.0 and motion_id(b[4]) == b[92]:
-            p = vec(0.0, 0.0, 0.0, 1.0)
-            if b[80] >= 0: p = bone(b[0,v], b[80], p)
-            else:
-                p = pos(b[0,v]); p[4] = p[4,f] - 90.0
+            if b[80] >= 0:
+                p = bone(b[0,v], b[80], vec(110.0, 0.0, 0.0, 1.0))
+                p = GUARDABLE(b, p)
+            else: p = AHEAD(b)
             attack_pos(b[68], p)
-            if attack_hit(b[68]): GRABBED = 1
+            if reflected(b[68]): break
             b[88] = b[88,f] - ft(); yield_()
     FREEB(b)
+
+def AHEAD(b) -> v:               # the stance shield: in front of the chest
+    d = dir_(b[0,v]); d[4] = 0.0
+    vnorm(d); d[12] = 1.0
+    p = vadd(pos(b[0,v]), vmul(d, 130.0))
+    p[4] = p[4,f] - 100.0; p[12] = 1.0
+    return p
+
+def GUARDABLE(b, p:v) -> v:      # a blade that touches the target hits from the side of the boss, so that the guard can meet it
+    q = tpos(tgt(b[0,v])); q[4] = q[4,f] - 80.0
+    d = vsub(p, q)
+    if vlen(d) < b[76,f] + 45.0:
+        d = vsub(pos(b[0,v]), q); d[4] = 0.0
+        if vlen(d) > 1.0:
+            vnorm(d)
+            p = vadd(q, vmul(d, 60.0))
+    p[12] = 1.0
+    return p
 
 def SHOT(o, param, rad:f, p:v, d:v, spd:f, delay:f, life:f, charge, fly, end):
     b = NEWB(o, SHOT_T, param, rad)
@@ -241,12 +295,13 @@ def LUNGE(o):                    # KH1 sub 13
     FINISH(o, 213, 1)
     motion_change(o[4], 214, 0.0)
     MSE(o, 49, 24.0); MSE(o, 46, 50.0)
-    BLADES(o, 654, 80.0, 24.0, 18.0)
+    BLADES(o, 1601, 80.0, 24.0, 18.0)
     t = 30.0
     while t > 0.0:
         FACE(o); yield_(); t -= ft()
     FINISH(o, 214, 0)
     BLADESOFF(o)
+    RESTM = 0; RESTT = 35
 
 def TICKFACE(o, t:f):
     while t > 0.0:
@@ -296,44 +351,54 @@ def DANCE(o):                    # KH1 sub 14
         if m == 218: BLADES(o, 1601, 80.0, 4.0, 38.0)
         if m == 219: BLADES(o, 1601, 80.0, 0.0, 22.0)
         if m == 220: BLADES(o, 1601, 80.0, 8.0, 60.0)
-        if m == 221: BLADES(o, 654, 110.0, 0.0, 18.0)
+        if m == 221: BLADES(o, 1601, 110.0, 0.0, 18.0)
         STEP(o, m, spd, far, near)
         m += 1
     BLADESOFF(o)
-    HOLD(o, 222, 0.0, 0)
+    RESTM = 222; RESTT = 30
 
-def BULLETS(o):                  # KH1 bd 01: 12 bullets on a circle; they drift for 15 ticks, charge and then leave one after the other
-    fx_bind(o, 19, 1, 0)
-    c = pos(o); c[4] = c[4,f] - 110.0
-    d = TODIR(o); s = roty(d, 1.5707963)
-    n = 0
-    while n < 12:
-        a = itof(n) * 0.5235988
-        r = vmul(s, cos(a)); r[4] = sin(a); r[12] = 1.0
-        p = vadd(c, vmul(r, 90.0)); p[12] = 1.0
-        b = NEWB(o, RINGB_T, 1601, 40.0)
-        b[112,v] = p; b[96,v] = r
-        b[84] = 30.0; b[88] = 60.0; b[128] = 54.0; b[132] = 20; b[136] = -1; b[140] = 21
-        b[72] = 1601 + n * 10000
+def BULLETS(o):                  # KH1 bd 01 (blue, 12) and bd 05 (red, 10): a fan that opens from the hand, charges and leaves one by one
+    n = 0; k = 12; w = 0.5235988
+    if PHASE == 2:
+        k = 10; w = 0.6283185
+        fx_bind(o, 69, 1, 0)
+    else: fx_bind(o, 19, 1, 0)
+    while n < k:
+        r = roty(TODIR(o), itof(n) * w)
+        r = vmul(r, 0.9659258); r[4] = -0.258819; r[12] = 1.0
+        d = 78.0 + itof(n) * 2.0
+        if PHASE == 2: d = 78.0 + itof(n) * 4.0
+        BULLET(o, 97, r, 30.0, d)
         n += 1
+
+def BULLET(o, hand, r:v, delay:f, charge:f):
+    b = NEWB(o, RINGB_T, 1601, 40.0)
+    b[80] = hand; b[96,v] = r; b[84] = delay; b[144] = charge
+    b[88] = 60.0; b[128] = 54.0; b[136] = -1
+    if PHASE == 2:
+        b[132] = 70
+        b[140] = 71
+    else:
+        b[132] = 20
+        b[140] = 21
 
 def RINGB_T(b):
     INITB(b)
-    n = b[72] / 10000; b[72] = 1601
     yield_()
     while b[84,f] > 0.0:
         b[84] = b[84,f] - ft(); yield_()
-    b[64] = fx_pos(b[0,v], 20, b[112,v], 1, 0)
+    b[112,v] = bone(b[0,v], b[80], vec(50.0, 0.0, 0.0, 1.0))
+    b[64] = fx_pos(b[0,v], b[132], b[112,v], 1, 0)
     t = 15.0
     while t > 0.0:
-        vaddf(b[112,v], b[96,v], 4.0 * ft())
-        if ACT(b[64]): fx_setpos(b[64], b[112,v])
+        vaddf(b[112,v], b[96,v], 20.0 * ft())
+        if ACT(b[64]):
+            fx_setpos(b[64], b[112,v]); fx_setdir(b[64], b[96,v])
         yield_(); t -= ft()
     b[64] = KILL(b[64])
-    b[84] = 78.0 + itof(n) * 2.0
-    b[64] = fx_pos(b[0,v], 21, b[112,v], 1, 0)
-    while b[84,f] > 0.0:
-        b[84] = b[84,f] - ft(); yield_()
+    b[64] = fx_pos(b[0,v], b[140], b[112,v], 1, 0)
+    while b[144,f] > 0.0:
+        b[144] = b[144,f] - ft(); yield_()
     b[64] = KILL(b[64])
     FLY(b)
 
@@ -342,15 +407,22 @@ def RING(o):                     # KH1 sub 8
     if PHASE == 2:
         n = ftoi(randr(3.0, 5.99))
         HOLD(o, 226, 8.0, 1)
-    if FX: BULLETS(o)
+        if FX:                   # red muzzle flash on the hand that fires
+            EFHAN = KILL(EFHAN)
+            EFHAN = fx_bind(o, 68, 1, 0)
+    elif FX: BULLETS(o)
     STRAFE(o, n)
+    RESTM = 0; RESTT = 20
 
 def STRAFE(o, n):
-    s = roty(TODIR(o), 1.5707963)
+    s = roty(TODIR(o), 1.5707963); c = 0.0
     while n >= 0:
         m = 227; spd = 16.0; w = -0.0244346
         if n == 0:
             m = 228; spd = 8.0; w = -0.0174533
+            if FX and PHASE == 2:
+                EFHAN = STOP(EFHAN)
+                BULLETS(o)
         motion_start(o[4], m, 0.0)
         if not FX: BLADE(o, -1, 1601, 170.0, 4.0, 28.0)
         t = motion_len(o, m) * 2.2 + 4.0
@@ -358,6 +430,10 @@ def STRAFE(o, n):
         while t > 0.0 and motion_id(o[4]) == m and not motion_end(o[4]):
             s = roty(s, w * ft())
             move(o, s, spd); FACE(o)
+            if m == 227:         # KH1 bd 05: a red bullet from the left hand every few ticks
+                c -= ft()
+                if FX and c <= 0.0:
+                    c = 10.0; r = roty(TODIR(o), randr(-0.0175, 0.0175)); BULLET(o, 168, r, 0.0, 78.0)
             yield_(); t -= ft()
         n -= 1
 
@@ -370,17 +446,26 @@ def APPROACH(o, m):              # KH1 sub 10
             d = TODIR(o); move(o, d, 10.0)
         yield_(); t -= ft()
 
-def BEAM(o, ang:f):              # KH1 bd 03: a steady beam from the chest that turns slowly to the target
+def BEAM(o, ang:f):              # KH1 bd 03: a steady beam from the chest that swings around the target
     b = NEWB(o, BEAM_T, 1601, 60.0)
     d = roty(TODIR(o), ang); d[4] = 0.2
     vnorm(d); d[12] = 1.0
-    b[96,v] = d; b[128] = randr(-60.0, 60.0); b[136] = randr(-60.0, 60.0); b[88] = 0.0; b[132] = 0
+    b[96,v] = d; b[144,v] = vec(0.0, 0.0, 0.0, 1.0)
+    b[80] = 0; b[84] = 0.0; b[88] = 0.0; b[132] = 0; b[140] = 0; b[160] = 150.0
 
-def BEAMDIR(b):                  # new direction in b[96]
+def BEAMDIR(b):                  # KH1: a new aim point every 50 to 70 ticks; the turn has inertia, up to 0.03 per tick
+    b[84] = b[84,f] - ft()
+    if b[84,f] <= 0.0:
+        b[84] = randr(50.0, 70.0)
+        b[128] = randr(-50.0, 50.0); b[136] = randr(-50.0, 50.0)
     a = tpos(tgt(b[0,v]))
     a[0] = a[0,f] + b[128,f]; a[4] = a[4,f] - 80.0; a[8] = a[8,f] + b[136,f]
     a = vsub(a, b[112,v]); vnorm(a)
-    d = vadd(b[96,v], vmul(vsub(a, b[96,v]), 0.02 * ft()))
+    w = vadd(b[144,v], vmul(vsub(a, b[96,v]), 0.0015 * ft())); w[12] = 0.0
+    k = vlen(w)
+    if k > 0.03: w = vmul(w, 0.03 / k)
+    b[144,v] = w
+    d = vadd(b[96,v], vmul(w, ft()))
     if d[4,f] > 0.5: d[4] = 0.5
     if d[4,f] < -0.5: d[4] = -0.5
     vnorm(d); d[12] = 1.0
@@ -419,6 +504,9 @@ def BEAM_T(b):
     while motion_id(b[4]) == 238:
         b[112,v] = bone(b[0,v], 83, vec(0.0, 0.0, 0.0, 1.0))
         BEAMDIR(b)
+        b[160] = b[160,f] - ft()
+        if b[160,f] <= 0.0:      # renew the beam before the game tires of it
+            b[160] = 150.0; b[64] = STOP(b[64])
         if not ACT(b[64]):
             b[64] = KILL(b[64])
             b[64] = fx_pos(b[0,v], 33, b[112,v], 1, 0)
@@ -430,6 +518,7 @@ def BEAM_T(b):
     FREEB(b)
 
 def LASER(o):                    # KH1 sub 9
+    flag(o, 3)                   # no damage until it is over, as in KH1
     motion_change(o[4], 237, 8.0)
     if FX:
         fx_bind(o, 30, 1, 0); EFCHA = fx_bind(o, 31, 1, 0)
@@ -446,9 +535,11 @@ def LASER(o):                    # KH1 sub 9
     SWORDS(o, 1)
     ENDCHARGE(o)
     HOLD(o, 239, 0.0, 1)
+    unflag(o, 3)
+    RESTM = 0; RESTT = 45
 
 def THROWN(o, hand, delay:f, spd:f, far:f, side:f):   # one orb from one hand
-    b = NEWB(o, THROWN_T, 654, 70.0)
+    b = NEWB(o, THROWN_T, 1601, 70.0)
     b[80] = hand; b[84] = delay; b[128] = spd; b[96] = far; b[100] = side
 
 def THROWN_T(b):                 # it flies to a point ahead, a bit to the side, and bursts
@@ -484,6 +575,7 @@ def THROW(o):                    # KH1 sub 11: both blades fly ahead and burst
         THROWN(o, 97, 14.0, spd, out_, 1.0); THROWN(o, 168, 28.0, spd, out_, -1.0)
     else: BLADES(o, 1601, 80.0, 10.0, 18.0)
     FINISH(o, 229, 0)
+    RESTM = 0; RESTT = 25
 
 def STANCE(o):                   # KH1 sub 12: hit it in the stance and it answers with the lunge
     motion_change(o[4], 210, 4.0)
@@ -492,12 +584,15 @@ def STANCE(o):                   # KH1 sub 12: hit it in the stance and it answe
         BLADESOFF(o)
         TICKFACE(o, 20.0)
         EFSHI = fx_bind(o, 13, 1, 0)
+    BLADE(o, -1, 1601, 95.0, 0.0, 40.0)
     FINISH(o, 210, 1)
     h = hp(sheet(o), 0)
     t = randr(45.0, 75.0)
     motion_change(o[4], 211, 4.0)
+    BLADE(o, -1, 1601, 95.0, 0.0, 80.0)
     while t > 0.0:
         FACE(o); yield_(); t -= ft()
+        if GRAV(o): return
         if hp(sheet(o), 0) < h:
             LUNGE(o)
             return
@@ -507,6 +602,7 @@ def STANCE(o):                   # KH1 sub 12: hit it in the stance and it answe
         BLADESOFF(o)
         fx_bind(o, 12, 1, 0); fx_bind(o, 14, 1, 0)
     FINISH(o, 212, 0)
+    RESTM = 0; RESTT = 20
 
 def TETHER(o):                   # KH1 bd 04: the beam that holds the target while the grab motion lasts
     b = NEWB(o, TETHER_T, 0, 0.0)
@@ -573,17 +669,63 @@ def GRAB(o):                     # KH1 sub 16/17
     if FX and not GRABBED: WAIT(14.0)
     if GRABBED:
         motion_change(o[4], 231, 0.0)
+        NEWB(o, HELD_T, 0, 0.0)
         if FX:
             TETHER(o)
             ORB(o, 0.0); ORB(o, 30.0); ORB(o, 60.0)
-        BLADES(o, 1601, 90.0, 120.0, 30.0)
-        BLADES(o, 654, 110.0, 154.0, 24.0)
-        FINISH(o, 231, 1)
+        BLADES(o, 1601, 90.0, 150.0, 20.0)
+        BLADES(o, 1601, 110.0, 172.0, 24.0)
+        t = 240.0
+        yield_()
+        while t > 0.0 and GRABBED and not motion_end(o[4]):
+            FACE(o); yield_(); t -= ft()
         if FX: EFHAN = STOP(EFHAN)
+        RESTM = 0; RESTT = 30
+        if not GRABBED:
+            RESTM = 232; RESTT = 45
     else:
         if FX: EFHAN = STOP(EFHAN)
         if PHASE == 1: COUNT += 2
-        HOLD(o, 232, 0.0, 0)
+        RESTM = 232; RESTT = 30
+
+def HELD_T(b):                   # KH1: Sora hangs from the beam, loses health and must find the only command that works
+    INITB(b)
+    yield_()
+    me = vec(0.0, 0.0, 0.0, 0.0); me[4] = player()
+    h = hp(sheet(b[0,v]), 0)
+    t = 0.0; loss = 8.0; mix = 0.0; n = 0
+    p = pos(me)
+    b[64] = fx_pos(b[0,v], 42, p, 1, 0)
+    b[132] = fx_pos(b[0,v], 43, p, 1, 0)
+    while motion_id(b[4]) == 231 and t < 146.0 and GRABBED:
+        d = TODIR(b)
+        q = vadd(pos(b[0,v]), vmul(d, 190.0))
+        p = pos(me)
+        p = vadd(p, vmul(vsub(q, p), 0.15)); p[12] = 1.0
+        setpos(me, p)
+        if motion_id(me[4]) < 6: motion_change(me[4], 10, 4.0)
+        if ACT(b[64]): fx_setpos(b[64], p)
+        if ACT(b[132]): fx_setpos(b[132], p)
+        mix -= ft()
+        if mix <= 0.0:
+            mix = 50.0; n = ftoi(randf(3.99))
+        SEAL(b, n)
+        loss -= ft()
+        if loss <= 0.0:
+            loss = 8.0; k = hp(sheet(me), 0)
+            if k > 1: sethp(sheet(me), k - 1, 0)
+        if hp(sheet(b[0,v]), 0) < h: GRABBED = 0
+        yield_()
+        t += ft()
+    b[64] = STOP(b[64]); b[132] = STOP(b[132])
+    if motion_id(me[4]) == 10: motion_change(me[4], 0, 8.0)
+    FREEB(b)
+
+def SEAL(b, n):                  # the same call as KH2's Roxas: 104 is the "?" command that does nothing, 1 is Attack
+    if n == 0: cmdtop(1, 104, 104, 104, b[0,v])
+    elif n == 1: cmdtop(104, 1, 104, 104, b[0,v])
+    elif n == 2: cmdtop(104, 104, 1, 104, b[0,v])
+    else: cmdtop(104, 104, 104, 1, b[0,v])
 
 # ---- decisions: one call picks one move; STEPN remembers the place in KH1's sequence
 def DECIDE(o):
@@ -717,8 +859,8 @@ def DECIDE(o):
 def SHOWUP(o):                   # a glide cut short must not leave the boss hidden
     if HIDDEN:
         HIDDEN = 0
-        unflag(o, 3)
         fadein(o[4], 8.0)
+    unflag(o, 3)
     SWORDS(o, 1)
     ENDCHARGE(o)
     BLADESOFF(o)
@@ -727,6 +869,7 @@ def BATTLE(o):
     SHOWUP(o)
     RETARGET(o, 2)
     karma(o, 60.0)
+    if REST(o): return
     DECIDE(o)
 
 def REVENGE(o):

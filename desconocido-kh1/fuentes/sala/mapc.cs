@@ -1,6 +1,6 @@
 using OpenKh.Command.MapGen.Models; using OpenKh.Command.MapGen.Utils; using OpenKh.Kh2; using System.Numerics; using System.Drawing;
 using System; using System.IO; using System.Linq; using System.Collections.Generic; using XC=Xe.Graphics.Color;
-class P{ static void Main(string[] a){ var R="/home/user/kh1boss/room/";
+class P{ static void Main(string[] a){ var R=a.Length>0?a[0]:"/home/user/kh1boss/room/";
  var imgs=new List<Imgd>(); using(var r=new BinaryReader(File.OpenRead(R+"tex.bin"))){ int n=r.ReadInt32(); for(int i=0;i<n;i++){int w=r.ReadInt32(),h=r.ReadInt32(); var px=r.ReadBytes(w*h); var pal=r.ReadBytes(1024); imgs.Add(Imgd.Create(new Size(w,h),OpenKh.Imaging.PixelFormat.Indexed8,px,pal,false));}}
  var F=new List<SingleFace>(); var mats=new List<MaterialDef>();
  SingleFace Mk(MaterialDef m,Vector3[] p,Vector2[] uv,XC[] c){ var g=Vector3.Zero; foreach(var v in p) g+=v/p.Length; return new SingleFace{matDef=m,referencePosition=g,positionList=p,uvList=uv,colorList=c,normalList=p.Select(_=>-Vector3.UnitY).ToArray()};}
