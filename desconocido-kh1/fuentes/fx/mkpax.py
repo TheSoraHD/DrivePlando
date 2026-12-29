@@ -35,12 +35,21 @@ def pdata(b,o,n,key):
             big=[1 for pid,ps,ec,pp,uv in P if pid in(133,137,138,139,218,219) and (mverts+[0]*0x10000)[u(c,B+pp+4)[0]]>1408]
             odd={q[0] for q in P}-KNOWN
             if odd or big: struct.pack_into('<I',c,B+h+16,0x7fffffff); off_.append((key,sorted(odd),len(big)))
-    if key[0]==dbeam[0] and key[1]==dbeam[1]:   # KH1 turns the beam (along -Y) by a quarter; KH2's set_dir points +Z
+    if key[0]==dbeam[0] and key[1]==dbeam[1]:   # the laser rain. KH1 draws it along -Y; KH2's set_dir points +Z. The models themselves are turned (turnmodels), so only the scales and the far glow change axis
+        k_=0
         for h in u(c,B+el+4,f'{u(c,B+el)[0]}I'):
-            for j in range(u(c,B+h+0x26,'h')[0]):
-                pid,ps,ec,pp,uv=u(c,B+h+0x28+16*j,'IHHII')
-                if pid==214: struct.pack_into('<i',c,B+pp+4,-0x4000)
-                if pid==40: X,Y,Z=u(c,B+pp+4,'3f'); struct.pack_into('<3f',c,B+pp+4,X,Z,-Y)
+            Q=[u(c,B+h+0x28+16*j,'IHHII') for j in range(u(c,B+h+0x26,'h')[0])]
+            if not any(q[0]==219 for q in Q):
+                for pid,ps,ec,pp,uv in Q:
+                    if pid==40: X,Y,Z=u(c,B+pp+4,'3f'); struct.pack_into('<3f',c,B+pp+4,X,Z,-Y)
+                continue
+            glow=k_==0; k_+=1; w=1. if glow else 1.7      # KH1's glow is a flat ribbon lying on its side, almost invisible from Sora's height: a full tube here. The two thin cores are wider
+            for pid,ps,ec,pp,uv in Q:
+                if pid in(212,215):
+                    for i in range(ec):
+                        X,Y,Z=u(c,B+pp+i*ps+4,'3f'); struct.pack_into('<3f',c,B+pp+i*ps+4,X*w,(X if glow else Z)*w,Y)
+                if pid==43: G=u(c,B+pp+4,'3H'); struct.pack_into('<3H',c,B+pp+4,*[min(0x7f00,int(v*(2.2 if glow else 1.3))) for v in G])
+        assert k_==3
     # 115 blends with what is already in the alpha of the screen: in KH2 the laser rain only showed over the sphere (test 18). 113 is the plain additive one
     for h in u(c,B+el+4,f'{u(c,B+el)[0]}I'):
         for j in range(u(c,B+h+0x26,'h')[0]):
@@ -84,7 +93,16 @@ for di,(p,q) in enumerate(zip(x.dpd,ends)):
     for k in range(5): n=u(b,r)[0]; L.append(u(b,r+4,f'{n}I')); r+=4+4*n
     etc=u(b,r,'4I'); first=min(o for l in L[1:] for o in l) if any(L[1:]) else len(b)
     assert max(L[0])<first; bounds=list(L[0])+[first]
-    n=vram(b,L[1]); body=bytes(b[first:])
+    n=vram(b,L[1])
+    if di==dbeam[0] and SCN is None:   # turnmodels: (x,y,z) -> (x,z,-y), vertices and normals
+        assert len(L[0])==1
+        for m_ in L[3]:
+            cnt=u(b,m_+34,'H')[0]; va,na=u(b,m_+24,'2I'); assert na-va==6*cnt
+            ys=[]
+            for t0 in(va,na):
+                for i in range(cnt): X,Y,Z=u(b,m_+16+t0+6*i,'3h'); struct.pack_into('<3h',b,m_+16+t0+6*i,X,Z,-Y); ys.append(-Y)
+            assert min(ys[:cnt])==0 and max(ys[:cnt])==166,(min(ys[:cnt]),max(ys[:cnt]))
+    body=bytes(b[first:])
     mverts[:]=[u(b,o+32,'H')[0] for o in L[3]]
     P=[pdata(b,bounds[k],bounds[k+1],(di,k)) for k in ks]
     hl=4+20+4*(len(P)+sum(map(len,L[1:])))+16; hl+=-hl%16; hl+=16; off=[];t=hl
@@ -118,12 +136,12 @@ for new,n in enumerate(USE):   # number == position, as in every KH2 file seen
         if bb==0xffff or bb==0: B=16384
         elif bb==0x8001: B=16384; f|=0 if start else 4
         elif bb==0x8003: B=83; f|=4
-        elif SCN is not None and bb==0x30: B=178; T=(0,0,0)   # Sora's keyblade hand
+        elif SCN is not None and bb==0x30: B=234; T=(0,0,0)   # Sora's keyblade hand
         else: assert bb&0xf000==0x1000 and (bb&0xfff)<203,hex(bone); B=bb&0xfff
     r=[a/65536*2*math.pi for a in R]
     if f and bb==0x8001 and (T[0] or T[2]):   # offset from the object's own frame: KH1 bosses face the other way, so the shields came out behind it
         T=(-T[0],T[1],-T[2]); r[1]+=math.pi; print('turned to the front',n,T)
-    if B not in(0,16384,83,178) and bb&0xf000==0x1000:   # KH1 hangs effects from a hand with their Z axis along the arm; the bone of KH2 has its X axis there
+    if B not in(0,16384,83,234) and bb&0xf000==0x1000:   # KH1 hangs effects from a hand with their Z axis along the arm; the bone of KH2 has its X axis there
         T=(T[2],T[1],-T[0]); r=along(r)
     els.append(struct.pack('<HHBBhQIfi13f',new,new,0,8 if f&0x40 else 0,B,hit,f,wait,SE.get(str(n),-1) if SCN is None else -1,*T,*r,*S,0,0,0,0)); assert len(els[-1])==80
     print(new,'KH1',n,'bone',B,'flags',hex(f),'hit',hex(hit),'wait',wait,'len',ln)

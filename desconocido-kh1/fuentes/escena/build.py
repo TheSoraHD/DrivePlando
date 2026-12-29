@@ -105,7 +105,7 @@ def events(name,s,story,first):
     E=[]; a=lambda t,**k:E.append([t,k]); END=s.t
     a('SetProject',MemSize=3246080,Version=2,ObjCameraType=0,Name=name); a('SetupEvent'); a('EventStart',FadeIn=20,Unused=0); a('SetEndFrame',EndFrame=END,Unused=18)
     S=[]; m=lambda o,i,n:S.append(['ReadMotion',dict(ObjectId=o,ActorId=i,DeleteFlag=0,Name=n)])   # flag set below: 1 = keep it after its first use
-    act=[(BOSS,0,'b_ex3010'),(571,1,'p_ex100'),(573,2,'w_ex010')]
+    act=[(BOSS,0,'b_ex3010'),(572,1,'h_ex500'),(573,2,'w_ex010')]
     for o,i,n in act: S.append(['ReadActor',dict(ObjectId=o,ActorId=i,Name=n)])
     S.append(['ReadEffect',dict(Id=0,Name=s.pax)])
     Q=[]; CQ=[]; q=lambda f,o,t,**k:Q.append((f,o,[t,k]))
@@ -113,7 +113,7 @@ def events(name,s,story,first):
     an=lambda f,i,n,l,ms,ls,le,bl:q(f,1,'SeqPlayAnimation',FrameStart=f,FrameEnd=f+l,MotionStartFrame=ms,LoopStart=ls,LoopEnd=le,ActorId=i,BlendFrame=bl,Path=n)
     mv=lambda f,l,i,x0,z0,x1,z1,r:q(f,3,'SeqPosMove',PutId=i,Frame=f,StartPositionX=x0,StartPositionY=0,StartPositionZ=z0-2,EndPositionX=x1,EndPositionY=0,EndPositionZ=z1-2,RotationX=0,RotationY=r,RotationZ=0,Length=l,Unk=0)
     for f,k,l,ms,ls,le,bl in s.B: an(f,0,'anm_ex/EEX9%04dE'%k,l,ms,ls,le,bl)
-    L=s.sora; TK={m['name']:m['frames']//2 for m in json.load(open(K+'scene/smot.json'))['motions']}
+    L=s.sora; TK={m['name']:m['frames']//2 for m in json.load(open(K+'scene/hmot.json'))['motions']}
     for j,(f,x,z,r,mo,loop,st,bl) in enumerate(L):
         e=L[j+1][0] if j+1<len(L) else END; assert loop or st+e-f<=TK[mo]+1,(name,f,mo,st,e-f,TK[mo]); assert not loop or loop[1]<=TK[mo]
         an(f,1,'anm_ex/'+mo,e-f,st,*(loop or(-1,-1)),bl)
@@ -123,7 +123,7 @@ def events(name,s,story,first):
     for f,n,x0,z0,x1,z1,r in s.bmove: mv(f,n,0,x0,z0,x1,z1,r)
     for i,P in((0,s.alpha),(1,s.salpha),(2,s.walpha)):
         for f,x,y,t in P: q(f,4,'SeqAlpha',StartFrame=f,EndFrame=f,StartAlpha=x,EndAlpha=y,Time=t,PutId=i)
-    q(0,4,'AttachEffect',FrameStart=0,FrameEnd=0,AttachEffectId=1,ActorId=2,BoneIndex=178,PaxEntryIndex=0,Type=1)   # keyblade in the hand
+    q(0,4,'AttachEffect',FrameStart=0,FrameEnd=0,AttachEffectId=1,ActorId=2,BoneIndex=234,PaxEntryIndex=0,Type=1)   # keyblade in the hand
     for i,(st,e,_) in enumerate(s.text): q(st,5,'SeqSubtitle',FrameStart=st,Index=i,MessageId=first[i],HideFlag=0); q(e,5,'SeqSubtitle',FrameStart=e,Index=i,MessageId=first[i],HideFlag=1)
     for f,n,ty in s.fade: q(f,4,'SeqFade',FrameIndex=f,Duration=n,Type=ty)
     live={}; nid=20; se=lambda f,i,e,ty,fd=0:q(f,6,'SeqEffect',FrameStart=f,FrameLoop=0,EffectId=i,PaxId=0,PaxEntryIndex=e,EndType=ty,FadeFrame=fd)

@@ -25,10 +25,10 @@ def boss(t):
     else: x,r=ps[1],ps[3]
     p=place(p,x,r); uv=M['uv']
     return [(nt+int(tx),0,[(p[v],uv[v],(150,150,150,128)) for v in tr]) for tr,tx in zip(M['tri'],M['tex'])]
-import smesh; SP=dict(np.load(B.K+'scene/sposes.npz'))
-for q,(w,h) in enumerate(((256,256),(256,256),(128,64))):
+import hmesh as smesh; SP=dict(np.load(B.K+'scene/hposes.npz'))
+for q,(w,h) in enumerate(((256,256),(256,128),(256,128),(256,256),(128,128))):
     pal=np.fromfile(f'/tmp/w/st{q}.pal',np.uint8).reshape(-1,4).copy(); pal[:,3]=np.clip(pal[:,3].astype(int)*2,0,255); texs.append(pal[np.fromfile(f'/tmp/w/st{q}.idx',np.uint8)].reshape(h,w,4))
-ns=len(texs)-3
+ns=len(texs)-5
 def sora(t):
     f0,x,z,r,mo,loop,st,_=at(S.sora,t); x,z,r=at([q for q in S.sora if q[1] is not None],t)[1:4]; al=at(S.salpha,t)
     if al and al[2]<30: return []

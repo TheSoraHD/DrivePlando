@@ -145,9 +145,10 @@ def IDLE(o):                     # KH1 sub 21
         if HITF:
             HURT(o); return
 
-def HURT(o) -> i:                # KH1's stagger: 72 small, 73 large, 74 and 75 from behind. HITF is set by trigger 6: 1 a hit, 2 a finisher
+def HURT(o) -> i:                # KH1's stagger: 72 small, 74 from behind; a finisher sends it back with a somersault (76, or 77 from behind). HITF is set by trigger 6: 1 a hit, 2 a finisher. Returns 1 if it has started another action, 2 after a somersault
     while HITF:
-        m = 71 + HITF
+        m = 72
+        if HITF == 2: m = 76
         HITF = 0
         HITN += 1
         if HITN > 10:            # enough: it breaks out of the combo
@@ -155,12 +156,18 @@ def HURT(o) -> i:                # KH1's stagger: 72 small, 73 large, 74 and 75 
             act(o, 'revenge')
             return 1
         d = TODIR(o); q = dir_(o)
-        if d[0,f] * q[0,f] + d[8,f] * q[8,f] < 0.0: m += 2
+        if d[0,f] * q[0,f] + d[8,f] * q[8,f] < 0.0:
+            if m == 76: m = 77
+            else: m = 74
         motion_start(o[4], m, 3.0)
         t = motion_len(o, m) * 2.2 + 8.0
         yield_()
-        while t > 0.0 and not HITF and not motion_end(o[4]):
+        while t > 0.0 and not motion_end(o[4]):
+            if m < 76 and HITF: break
             yield_(); t -= ft()
+        if m > 75:               # in the air nothing stops it, and on landing the combo is over
+            HITF = 0; HITN = 0
+            return 2
     return 0
 
 def GRAV(o) -> i:                # Magnet does here what Gravity does in KH1: it pulls the boss down (68 to 70 = Sora casting it)
@@ -186,9 +193,11 @@ def GRAVITY(o):                  # KH1: effects 48 and 51, stunned; then the gra
     yield_()
     while t > 0.0:               # open to a whole combo: every hit staggers it
         if HITF:
-            if HURT(o):
+            k = HURT(o)
+            if k == 1:
                 EFHAN = STOP(EFHAN)
                 return
+            if k == 2: break     # the finisher also ends the stun
             motion_change(o[4], 200, 4.0)
         elif motion_end(o[4]): break
         yield_(); t -= ft()
@@ -207,7 +216,7 @@ def REST(o) -> i:                # the opening after an attack; here a hit inter
     if not HITF: motion_change(o[4], 0, 8.0)
     while t > 0.0:
         if HITF:
-            if HURT(o): return 1
+            if HURT(o) == 1: return 1
             motion_change(o[4], 0, 8.0)
         yield_()
         t -= ft()

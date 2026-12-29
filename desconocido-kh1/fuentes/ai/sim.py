@@ -179,7 +179,7 @@ for t in range(FR):
     S['t']=t; S['mv']=None; S['mt']+=1
     if t%600==599 and S.get('cur') and random.random()<.3: S['act']='revenge'
     PL['mo']=68 if t%1500<50 else 0
-    if S['mo'] in(0,1,72,73,74,75,200,232) and 3 not in S.get('flags',()) and random.random()<.05: stats['hit']+=1; run(Th('TR6',[2 if random.random()<.3 else 1]))
+    if S["mo"] in(0,1,72,74,76,77,200,232) and 3 not in S.get('flags',()) and random.random()<.05: stats['hit']+=1; run(Th('TR6',[2 if random.random()<.3 else 1]))
     ang=t/300; P[0]=500*math.sin(ang); P[2]=600*math.cos(ang*.7)
     if t%30==0: S['hp']=max(1,S['hp']-0.9*HP0)
     if S['act']: n=S['act']; S['act']=None; S['cur']=n; cur=Th(acts[n][1],[OBJ]); stats['act '+n]+=1
