@@ -25,18 +25,17 @@ def boss(t):
     else: x,r=ps[1],ps[3]
     p=place(p,x,r); uv=M['uv']
     return [(nt+int(tx),0,[(p[v],uv[v],(150,150,150,128)) for v in tr]) for tr,tx in zip(M['tri'],M['tex'])]
+import smesh; SP=dict(np.load(B.K+'scene/sposes.npz'))
+for q,(w,h) in enumerate(((256,256),(256,256),(128,64))):
+    pal=np.fromfile(f'/tmp/w/st{q}.pal',np.uint8).reshape(-1,4).copy(); pal[:,3]=np.clip(pal[:,3].astype(int)*2,0,255); texs.append(pal[np.fromfile(f'/tmp/w/st{q}.idx',np.uint8)].reshape(h,w,4))
+ns=len(texs)-3
 def sora(t):
-    p=at([q for q in S.sora if q[1] is not None],t); mv=at(S.smove,t); 
-    if mv and mv[0]>=p[0]: g=min(t-mv[0],mv[1])/mv[1]; x=mv[2]+(mv[4]-mv[2])*g; z=mv[3]+(mv[5]-mv[3])*g; r=mv[6]
-    else: x,z,r=p[1:4]
-    o=[]
-    def box(w,d,y0,y1,cx=0):
-        P=np.array([(sx*w+cx,y,sz*d) for y in(y0,y1) for sx,sz in((-1,-1),(1,-1),(1,1),(-1,1))],float); P=place(P,x,r)+np.array([0,0,z])
-        for q in((0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7),(4,5,6,7),(3,2,1,0)):
-            s=60+20*(q[0]%4)
-            for z_ in((q[0],q[1],q[2]),(q[0],q[2],q[3])):
-                for zz in (z_,z_[::-1]): o.append((len(texs)-1,0,[(P[i],(0,0),(s+40,s+40,s+40,128)) for i in zz]))
-    box(9,9,0,75,-11); box(9,9,0,75,11); box(22,12,75,125); box(16,16,128,165); return o
+    f0,x,z,r,mo,loop,st,_=at(S.sora,t); x,z,r=at([q for q in S.sora if q[1] is not None],t)[1:4]; al=at(S.salpha,t)
+    if al and al[2]<30: return []
+    u=st+t-f0; W=SP['W_'+mo[:-1]+'C']
+    if loop and u>=loop[1]: u=loop[0]+(u-loop[0])%(loop[1]-loop[0])
+    P=place(smesh.skin(W[min(u,len(W)-1)]),x,r)+np.array([0,0,z]); uv=smesh.UV/4096
+    return [(ns+int(smesh.TX[i]),0,[(P[3*i+j],uv[3*i+j],(130,130,130,128)) for j in range(3)]) for i in range(smesh.n)]
 def one(t):
     st,e,k,sp,o0,cards=[q for q in S.shots if q[0]<=t][-1]; g=lambda p:(p[0],-p[1],B.Z0-p[2]); T=[]
     if cards:

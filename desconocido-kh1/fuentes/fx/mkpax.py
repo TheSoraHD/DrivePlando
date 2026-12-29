@@ -41,6 +41,12 @@ def pdata(b,o,n,key):
                 pid,ps,ec,pp,uv=u(c,B+h+0x28+16*j,'IHHII')
                 if pid==214: struct.pack_into('<i',c,B+pp+4,-0x4000)
                 if pid==40: X,Y,Z=u(c,B+pp+4,'3f'); struct.pack_into('<3f',c,B+pp+4,X,Z,-Y)
+    # 115 blends with what is already in the alpha of the screen: in KH2 the laser rain only showed over the sphere (test 18). 113 is the plain additive one
+    for h in u(c,B+el+4,f'{u(c,B+el)[0]}I'):
+        for j in range(u(c,B+h+0x26,'h')[0]):
+            pid,ps,ec,pp,uv=u(c,B+h+0x28+16*j,'IHHII')
+            if pid==115: assert (ps,ec)==(4,1); struct.pack_into('<I',c,B+h+0x28+16*j,113); blend.append(key)
+        if key[:2]==dbeam[:2] and u(c,B+h+24,'2I')==(0xfffff000,0xfffff000): struct.pack_into('<2I',c,B+h+24,0x1000,0x2000)
     if grow: struct.pack_into('<I',c,0xf0,(u(c,0xf0)[0]*5//4+1024)&~15)
     return al(bytes(c))
 # KH1 effects also draw from textures shared by the whole game; KH2 keeps its own copies elsewhere. The pairs come from effect
@@ -68,7 +74,7 @@ def along(r):   # the rotation followed by a quarter turn about Y (vectors are r
     if abs(r[2])<1e-6: o=[r[0],r[1]+math.pi/2,0.]
     else: y=math.asin(max(-1,min(1,-M[0,2]))); o=[math.atan2(M[1,2],M[2,2]),y,math.atan2(M[0,1],M[0,0])]
     assert abs(full(o)-M).max()<1e-3,(r,o); return o
-mverts=[]
+mverts=[]; blend=[]
 eff={e[2]:(x.dpd.index(e[0]),e[1],e[4],e[5]) for e in x.eff}
 dbeam=eff[33][:2] if SCN is None else (-1,-1)
 for di,(p,q) in enumerate(zip(x.dpd,ends)):
@@ -105,7 +111,7 @@ els=[]
 for new,n in enumerate(USE):   # number == position, as in every KH2 file seen
     (T,R,S,fl,bone,wait,ln)=heads[eff[n][:2]]; hit=eff[n][2]|eff[n][3]<<32
     start=bone&0x10000; pos=fl[2]; bb=bone&0xffff
-    if SCN is not None and str(n) in SCN: q=SCN[str(n)]; T=tuple(q[:3]); R=(0,q[3]*65536/360,0); f=0; B=0
+    if SCN is not None and str(n) in SCN: q=SCN[str(n)]; T=tuple(q[:3]); R=(q[4]*65536/360 if len(q)>4 else 0,q[3]*65536/360,0); f=0; B=0
     elif SCN is None and (n in WORLD or hit): f=0; B=0
     else:
         f=1|0x200|0x40|(2 if start else 0)|(4 if pos else 0)|(0x20 if SCN is None and n in KILL else 0)
@@ -152,4 +158,4 @@ for b in dp:
             c=Image.new('RGBA',S[0][2])
             for z in S: assert z[1][1]+z[0].width<=c.width and z[1][2]+z[0].height<=c.height; c.paste(z[0],z[1][1:])
             save(c)
-print('shared textures',dict(swapped)); print('disabled emitters',off_); print('pax',len(pax),'elements',len(els),'textures',n)
+print('blend 115 -> 113',blend); print('shared textures',dict(swapped)); print('disabled emitters',off_); print('pax',len(pax),'elements',len(els),'textures',n)

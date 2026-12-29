@@ -4,8 +4,8 @@ import struct,json,math,sys,subprocess
 sys.path.insert(0,'/home/user/kh1boss/scene'); import void as V
 K='/home/user/kh1boss/'; BGM=698; BOSS=2562; Z0=4425
 b=open('/tmp/w/kh1/pc13.ard','rb').read(); base=0x37800+0x600; T=struct.unpack_from('<45I',b,base+16)
-UP={7:18,8:20,11:22,13:16,14:12,17:10,21:14,23:16,25:18,26:16,31:22,35:12,43:20}   # KH2's Sora is taller
-AZ={5:-24,8:-118}   # KH1's motions put Sora a little aside in these two
+UP={5:36,7:18,8:34,11:22,13:16,14:12,17:10,21:14,23:16,25:18,26:16,31:22,35:12,43:20}   # KH2's Sora is taller
+AZ={}
 def cam(k):
     a=base+T[k]; n=struct.unpack_from('<I',b,a)[0]; o=[]
     for j in range(n):
@@ -22,7 +22,7 @@ WALK=5.2     # boss, from the feet of the walk motion
 # boss motions: number -> (anb, ticks)
 IDLE,STEP,TURN,GRIP,HAND,CAST,THROW=1,2,3,4,5,6,7
 class Scene:
-    def __init__(s): s.t=0; s.shots=[]; s.bm=[]; s.bmove=[]; s.bpos=[]; s.alpha=[]; s.walpha=[]; s.sora=[]; s.smove=[]; s.text=[]; s.fade=[]; s.fx=[]; s.bgm=None
+    def __init__(s): s.t=0; s.shots=[]; s.bm=[]; s.bmove=[]; s.bpos=[]; s.alpha=[]; s.walpha=[]; s.sora=[]; s.salpha=[]; s.text=[]; s.fade=[]; s.fx=[]; s.bgm=None
     def W(s,n): s.t+=n
     def cam(s,k,speed=1.,first=0): s.shots.append([s.t,None,k,speed,first,None])
     def cards(s,L): s.shots.append([s.t,None,-1,1.,0,L])          # L = [(ticks, card centre)]
@@ -31,64 +31,63 @@ class Scene:
     def bat(s,x,r): s.bpos.append((s.t,x,0,r))
     def bwalk(s,x,n,r=-90): s.bmove.append((s.t,n,x,0,x-WALK*n,0,r))
     def al(s,a,c,n): s.alpha.append((s.t,a,c,n))
-    def so(s,x,z=0,r=-90,m='EEX00001C',loop=None,start=0): s.sora.append((s.t,x,z,r,m,loop,start))
-    def swalk(s,n,x0,z0,x1,z1,r,m): s.smove.append((s.t,n,x0,z0,x1,z1,r)); s.sora.append((s.t,None,None,r,m,None,0))
+    def so(s,m,start=0,loop=None,blend=0,x=None,z=0,r=-90):   # Sora: KH1 motion EEX90<m>C from tick start; x = new place, None = stays
+        s.sora.append((s.t,x,z,r,'EEX90%dC'%m,loop,start,blend))
     def say(s,n,txt): s.text.append((s.t,s.t+n,txt))
     def f(s,ty,n): s.fade.append((s.t,n,ty))        # 0 from black, 1 to black, 2 to white, 5 from white
     def on(s,e,who=None): s.fx.append(['on',s.t,e,who])
     def off(s,e,loop=False): s.fx.append(['loop' if loop else 'off',s.t,e,None])
     def line(s,l,hold=104,fade=15):     # a line of the Unknown: the picture goes black, the text shakes on black, the next shot fades in
         s.W(6); s.f(1,fade); s.W(fade); s.W(1); L=[]; t=0
-        while t<hold: n=min(4,hold-t); L.append((n,V.card(l,(t//4)%V.NV))); t+=n
+        while t<hold: L.append((1,V.card(l,t%V.NV))); t+=1
         s.cards(L); s.f(0,3); s.W(hold-4); s.f(1,3); s.W(4)
     def back(s,n=15): s.f(0,n)
 def entrance():
     s=Scene(); W=s.W
-    s.so(2152,-387,-105); s.boss(IDLE,0,0,120); s.bat(1413,-90); s.al(0,0,1); s.walpha.append((0,0,0,1)); s.cam(0); W(40)
-    s.swalk(115,2152,-387,1722,-280,-104,'EEX00002C'); W(40+75)
-    s.cam(1,.7); s.swalk(40,1330,-13,1180,-13,-90,'EEX00002C'); s.on(0,0); W(40); s.so(1180,-13); W(35)
+    s.so(102,0,(0,60),0,2152,-387,-105); s.salpha.append((0,0,0,1)); s.boss(IDLE,0,0,120); s.bat(1413,-90); s.al(0,0,1); s.walpha.append((0,0,0,1)); s.cam(0); W(40)
+    s.so(101,0,None,0,2152,-387,-105); s.salpha.append((s.t+5,0,128,40)); W(40+75)
+    s.cam(1,.7); s.salpha.append((s.t,128,128,1)); s.so(101,50,None,0,1268,-13); s.on(0,0); W(69); s.so(102,0,(0,60),6,768,-13); W(6)
     s.bwalk(1413,80); s.boss(STEP,0,0,36); s.al(0,56,15); W(20); s.al(56,10,15); W(20); s.al(10,72,15); W(20); s.al(72,0,15); W(21); s.off(0)
-    s.cam(2); s.so(709); s.bat(1000,-90); W(100)
-    s.cam(3); s.bwalk(808,45); s.boss(STEP,0,0,36); s.al(0,128,1); W(5); s.al(128,64,15); s.on(0,0); W(28); s.f(2,10); W(11)
+    s.cam(2); s.so(103,0,None,0,709); s.bat(1000,-90); W(100)
+    s.cam(3); s.so(103,100); s.bwalk(808,45); s.boss(STEP,0,0,36); s.al(0,128,1); W(5); s.al(128,64,15); s.on(0,0); W(28); s.f(2,10); W(11)
     L=[(15,V.wcard(0))]+[(5,V.wcard(i)) for i in range(1,V.NW-1)]+[(12,V.wcard(V.NW-1))]
     s.cards(L); s.f(5,8); W(sum(x[0] for x in L)-11); s.f(2,10); W(11)
-    s.cam(4,.75); s.bwalk(638,52); s.boss(STEP,0,0,36); s.al(64,128,15); s.f(5,5); s.off(0,True); W(52)
+    s.cam(4,.75); s.so(104,60,(127,157)); s.bwalk(638,52); s.boss(STEP,0,0,36); s.al(64,128,15); s.f(5,5); s.off(0,True); W(52)
     s.cam(5); s.bat(-535,-90); s.boss(IDLE,0,0,120); W(40)
     s.cam(6); s.boss(TURN,0,after=IDLE); W(120)
-    s.cam(7,.8); W(13); s.say(48,'¿Quién eres?'); W(27+92)
+    s.cam(7,.8); s.so(105,0,(99,141)); W(13); s.say(48,'¿Quién eres?'); W(27+92)
     s.line(0); s.cam(8); s.back(); W(16); s.say(46,'¿Ansem?'); W(42+31)
     s.cam(9); s.boss(GRIP,0,57,111); W(45)
     s.line(1); s.cam(10,.7); s.back(); W(31); s.boss(HAND,0,25,47,8); W(20); s.on(1,0); W(71)          # the lightning in the hand
-    s.line(2); s.cam(11); s.so(536); s.back(); W(10); s.say(62,'¿Qué quieres decir?'); W(52+36); W(18)
-    s.cam(12,.5); s.bat(-535,90); s.boss(CAST,10,88,126); W(35)
-    s.cam(13,.4); s.off(1); s.walpha.append((s.t,0,128,6)); s.so(536,m='EEX00016A',loop=(12,52)); W(13); s.cam(14,.6); W(9); s.cam(15); W(17)
-    s.cam(16); s.on(2,0); s.on(8,0); W(110)
-    s.cam(17); s.off(2); s.off(8); s.on(3,1); W(125); s.off(3); s.on(4); W(5)
+    s.line(2); s.cam(11); s.so(106,0,(70,95),0,536); s.back(); W(10); s.say(62,'¿Qué quieres decir?'); W(52+36); s.so(107,0,None,10); W(18)
+    s.cam(12,.5); s.so(107); s.bat(-535,90); s.boss(CAST,10,88,126); W(35)
+    s.cam(13,.4); s.off(1); s.walpha.append((s.t,0,128,6)); s.so(107,10); W(13); s.cam(14,.6); s.so(107,16); W(9); s.cam(15); s.so(107,16,(51,75)); W(17)
+    s.cam(16); s.on(2); s.on(8,0); W(110)
+    s.cam(17); s.off(2); s.off(8); s.on(3,1); W(115); s.so(108,0,(33,57),10); W(10); s.off(3); s.on(4); W(5)
     s.cam(18); s.boss(THROW,0,after=IDLE); s.on(5); W(74)
-    s.cam(19); s.off(4); s.off(5); s.on(6); s.so(536); W(120)
+    s.cam(19); s.off(4); s.off(5); s.on(6); s.so(109); W(120)
     s.cam(20); s.off(6); s.on(9); W(70); s.bgm=s.t; W(20)
-    s.line(3); s.cam(21,.5); s.on(7); s.back(); W(90)
+    s.line(3); s.cam(21,.5); s.so(110,0,(0,140)); s.on(7); s.back(); W(90)
     s.line(4); s.cam(22); s.back(); W(80)
     s.line(5); s.cam(23,.75); s.back(); W(99); s.cam(24); W(61)
     s.line(6); s.cam(25); s.back(); W(100)
-    s.cam(26); s.off(7); s.off(9); s.so(536,m='EEX00016A',loop=(12,52)); W(80)
+    s.cam(26); s.off(7); s.off(9); s.so(111,0,(53,93)); W(80)
     s.cam(27); W(40); s.f(1,20); W(22); return s
 def defeat():
     s=Scene(); W=s.W; M1,M2,M3=11,12,13
-    s.so(536,m='EEX00016A',loop=(12,52)); s.bat(-535,90); s.boss(M1,0,after=IDLE); s.al(128,128,1); s.on(0,0); s.cam(28,.5); W(69)
+    s.so(121,0,(0,36),0,536); s.bat(-535,90); s.boss(M1,0,after=IDLE); s.al(128,128,1); s.on(0,0); s.cam(28,.5); W(69)
     s.cam(29); s.boss(M1,5,after=IDLE); W(120)
     s.cam(30); s.boss(M2,0,after=IDLE); s.on(1,0); W(25); s.off(0,True); W(8+33)
-    s.line(7,fade=6); s.cam(31); s.so(536); s.back(); W(68)
-    s.cam(32); s.so(536,m='EEX00016A',loop=(12,52)); s.boss(IDLE,0,0,120); W(82)
-    s.line(8); s.cam(33); s.back(); W(10); s.say(56,'¿De qué estás hablando?'); W(10); s.cam(34); W(8)
-    s.swalk(66,536,0,-470,0,-90,'EEX00003C'); W(58)
-    s.cam(35); W(5); s.cam(36,.5); s.swalk(46,-470,0,-650,0,-90,'EEX00003C'); W(3); s.al(128,32,8); s.on(2,0); W(43)     # Sora goes through him
-    s.cam(37); s.so(-650,m='EEX00016A',loop=(12,52)); s.off(2,True); s.al(32,128,12); W(45)
-    s.cam(38); s.so(-700); W(30); s.cam(39); s.bat(-535,127); W(80)
+    s.line(7,fade=6); s.cam(31); s.so(122); s.back(); W(68)
+    s.cam(32); s.so(121,0,(0,36)); s.boss(IDLE,0,0,120); W(82)
+    s.line(8); s.cam(33); s.back(); s.so(102,0,(0,60)); W(10); s.say(56,'¿De qué estás hablando?'); W(7); s.so(123); W(3); s.cam(34); W(8+58)
+    s.cam(35); s.so(124,0,None,0,-490); W(5); s.cam(36,.5); s.so(124,14); W(3); s.al(128,32,8); s.on(2,0); W(43)     # Sora goes through him
+    s.cam(37); s.so(125,30,None,0,-650); s.off(2,True); s.al(32,128,12); W(24); s.so(126); W(21)
+    s.cam(38); s.so(126,20,(91,151),0,-700); W(30); s.cam(39); s.bat(-535,127); W(80)
     s.line(9); s.cam(40); s.bat(-535,90); s.boss(M3,0,after=IDLE); s.back(); W(88)
-    s.line(10); s.cam(41,.8); s.so(-700,0,90); s.back(); W(20); s.say(70,'¡Espera! ¿Quién eres?...'); W(68)
-    s.al(128,64,20); s.on(2,0); W(20); s.cam(42); s.off(2); W(50)
-    s.line(11); s.cam(43,.8); s.al(64,96,1); s.so(-710,0,90); s.back(); W(50)
+    s.line(10); s.cam(41,.8); s.so(127,0,(82,134)); s.back(); W(20); s.say(70,'¡Espera! ¿Quién eres?...'); W(68)
+    s.al(128,64,20); s.on(2,0); W(5); s.so(128,0,(48,106),10); W(15); s.cam(42); s.off(2); W(50)
+    s.line(11); s.cam(43,.8); s.al(64,96,1); s.so(129,0,(124,175),0,-710,0,90); s.back(); W(50)
     s.cam(44,.6); s.bat(-485,90); s.al(96,0,75); s.on(2,0); W(165)
     s.line(12,122); s.f(1,3); s.cam(42); W(14); return s
 LEN={1:120,2:36,3:50,4:111,5:47,6:126,7:60,11:168,12:120,13:185}
@@ -114,21 +113,18 @@ def events(name,s,story,first):
     an=lambda f,i,n,l,ms,ls,le,bl:q(f,1,'SeqPlayAnimation',FrameStart=f,FrameEnd=f+l,MotionStartFrame=ms,LoopStart=ls,LoopEnd=le,ActorId=i,BlendFrame=bl,Path=n)
     mv=lambda f,l,i,x0,z0,x1,z1,r:q(f,3,'SeqPosMove',PutId=i,Frame=f,StartPositionX=x0,StartPositionY=0,StartPositionZ=z0-2,EndPositionX=x1,EndPositionY=0,EndPositionZ=z1-2,RotationX=0,RotationY=r,RotationZ=0,Length=l,Unk=0)
     for f,k,l,ms,ls,le,bl in s.B: an(f,0,'anm_ex/EEX9%04dE'%k,l,ms,ls,le,bl)
-    L=s.sora
-    if L[0][4] not in('EEX00001C','EEX00016A'): an(0,2,'anm_ex_r/EEX00001C',next(x[0] for x in L if x[4] in('EEX00001C','EEX00016A')),0,-1,-1,0)   # the keyblade exists only from its first motion on
-    for j,(f,x,z,r,mo,loop,st) in enumerate(L):
-        e=L[j+1][0] if j+1<len(L) else END; n=e-f; SL={'EEX00001C':90,'EEX00002C':30,'EEX00003C':20}.get(mo)
-        if loop: an(f,1,'anm_ex/'+mo,n,loop[0],*loop,0)
-        else: an(f,1,'anm_ex/'+mo,n,st,0,-1,0) if SL is None else an(f,1,'anm_ex/'+mo,min(n,SL) if n<=SL else n,0,-1,-1,0)
-        if mo in('EEX00001C','EEX00016A'): an(f,2,'anm_ex_r/'+mo,n,*((loop[0],*loop) if loop else (0,-1,-1)),0)
+    L=s.sora; TK={m['name']:m['frames']//2 for m in json.load(open(K+'scene/smot.json'))['motions']}
+    for j,(f,x,z,r,mo,loop,st,bl) in enumerate(L):
+        e=L[j+1][0] if j+1<len(L) else END; assert loop or st+e-f<=TK[mo]+1,(name,f,mo,st,e-f,TK[mo]); assert not loop or loop[1]<=TK[mo]
+        an(f,1,'anm_ex/'+mo,e-f,st,*(loop or(-1,-1)),bl)
         if x is not None: pos(f,1,x,z,r)
-    for f,n,x0,z0,x1,z1,r in s.smove: mv(f,n,1,x0,z0,x1,z1,r)
+    an(0,2,'anm_ex_r/EEX00001C',END,0,0,90,0)
     for f,x,z,r in s.bpos: pos(f,0,x,z,r)
     for f,n,x0,z0,x1,z1,r in s.bmove: mv(f,n,0,x0,z0,x1,z1,r)
-    for i,P in((0,s.alpha),(2,s.walpha)):
+    for i,P in((0,s.alpha),(1,s.salpha),(2,s.walpha)):
         for f,x,y,t in P: q(f,4,'SeqAlpha',StartFrame=f,EndFrame=f,StartAlpha=x,EndAlpha=y,Time=t,PutId=i)
     q(0,4,'AttachEffect',FrameStart=0,FrameEnd=0,AttachEffectId=1,ActorId=2,BoneIndex=178,PaxEntryIndex=0,Type=1)   # keyblade in the hand
-    for i,(st,e,_) in enumerate(s.text): q(st,5,'SeqSubtitle',FrameStart=st,Index=i,MessageId=first+i,HideFlag=0); q(e,5,'SeqSubtitle',FrameStart=e,Index=i,MessageId=first+i,HideFlag=1)
+    for i,(st,e,_) in enumerate(s.text): q(st,5,'SeqSubtitle',FrameStart=st,Index=i,MessageId=first[i],HideFlag=0); q(e,5,'SeqSubtitle',FrameStart=e,Index=i,MessageId=first[i],HideFlag=1)
     for f,n,ty in s.fade: q(f,4,'SeqFade',FrameIndex=f,Duration=n,Type=ty)
     live={}; nid=20; se=lambda f,i,e,ty,fd=0:q(f,6,'SeqEffect',FrameStart=f,FrameLoop=0,EffectId=i,PaxId=0,PaxEntryIndex=e,EndType=ty,FadeFrame=fd)
     for ty,f,e,who in s.fx:
@@ -165,14 +161,17 @@ def events(name,s,story,first):
             fov=lambda p:41.
         else:
             ks=[(x[0]-o,*x[1:]) for x in cam(k)]; fr=sorted({0,d}|{round(x[0]/sp) for x in ks if 0<x[0]/sp<d}); P=[(key(f),samp(ks,f*sp)) for f in fr]; fov=lambda p:FOV(p[2])
-        ch=lambda fn:[dict(Interpolation=1,KeyFrame=f,Value=fn(p),TangentEaseIn=0,TangentEaseOut=0) for f,p in P]
+        ch=lambda fn:[dict(Interpolation=1,KeyFrame=f,Value=fn(p),TangentEaseIn=0,TangentEaseOut=0) for f,p in (P if len({fn(p) for _,p in P})>1 else [P[0],P[-1]])]
         a('SetCameraData',CameraId=c,PositionX=ch(lambda p:p[0][0]),PositionY=ch(lambda p:-p[0][1]),PositionZ=ch(lambda p:Z0-p[0][2]),LookAtX=ch(lambda p:p[1][0]),LookAtY=ch(lambda p:-p[1][1]),LookAtZ=ch(lambda p:Z0-p[1][2]),Roll=ch(lambda p:0.),FieldOfView=ch(fov))
         CQ.append(['SeqCamera',dict(PutId=c,FrameStart=st,FrameEnd=e,CameraId=0)])
     return E+CQ+[x[2] for x in sorted(Q,key=lambda x:(x[0],x[1]))]
 S1=close(entrance()); S2=close(defeat()); S1.pax='eh_event_609'; S2.pax='eh_event_610'
+# texts of Luxord's scenes 118 and 119, which the Unknown's replace: numbers of our own cannot be used, the game looks in sys.bar first (test 18)
+ID1=[16452,16453,16454]; ID2=[16455,16451]
 if __name__=='__main__':
-    for n,s,st,fi in(('609',S1,False,20001),('119',S1,True,20001),('610',S2,False,20011)):
+    assert len(S1.text)==len(ID1) and len(S2.text)==len(ID2),(len(S1.text),len(S2.text))
+    for n,s,st,fi in(('609',S1,False,ID1),('119',S1,True,ID1),('610',S2,False,ID2)):
         ev=events('eh_event_'+n,s,st,fi); json.dump(ev,open(K+f'scene/{n}.json','w')); r=subprocess.run(['dotnet',K+'evd/bin/Debug/net8.0/evd.dll','ev',K+f'scene/{n}.json',K+f'scene/{n}.ev'],capture_output=True,text=True); print(n,'ticks',s.t,'s',round(s.t/30,1),'shots',len(s.shots),'events',len(ev),r.stdout[-200:],r.stderr[-500:])
     with open(K+'scene/eh.yml','w') as f:
-        for fi,s in((20001,S1),(20011,S2)):
-            for i,x in enumerate(s.text): f.write('- id: %d\n  en: "%s"\n'%(fi+i,x[2]))
+        for fi,s in((ID1,S1),(ID2,S2)):
+            for i,x in enumerate(s.text): f.write('- id: %d\n  en: "%s"\n'%(fi[i],x[2]))

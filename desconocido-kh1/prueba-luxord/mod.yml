@@ -189,6 +189,246 @@ assets:
   - name: anm/jp/ex/b_ex3010/EEX90013E.anb
   source:
   - name: files/anm/EEX90013E.anb
+- name: anm/us/ex/p_ex100/EEX90101C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/p_ex100/EEX90101C.anb
+  - name: anm/fr/ex/p_ex100/EEX90101C.anb
+  - name: anm/gr/ex/p_ex100/EEX90101C.anb
+  - name: anm/it/ex/p_ex100/EEX90101C.anb
+  - name: anm/sp/ex/p_ex100/EEX90101C.anb
+  - name: anm/uk/ex/p_ex100/EEX90101C.anb
+  - name: anm/jp/ex/p_ex100/EEX90101C.anb
+  source:
+  - name: files/anm_sora/EEX90101C.anb
+- name: anm/us/ex/p_ex100/EEX90102C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/p_ex100/EEX90102C.anb
+  - name: anm/fr/ex/p_ex100/EEX90102C.anb
+  - name: anm/gr/ex/p_ex100/EEX90102C.anb
+  - name: anm/it/ex/p_ex100/EEX90102C.anb
+  - name: anm/sp/ex/p_ex100/EEX90102C.anb
+  - name: anm/uk/ex/p_ex100/EEX90102C.anb
+  - name: anm/jp/ex/p_ex100/EEX90102C.anb
+  source:
+  - name: files/anm_sora/EEX90102C.anb
+- name: anm/us/ex/p_ex100/EEX90103C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/p_ex100/EEX90103C.anb
+  - name: anm/fr/ex/p_ex100/EEX90103C.anb
+  - name: anm/gr/ex/p_ex100/EEX90103C.anb
+  - name: anm/it/ex/p_ex100/EEX90103C.anb
+  - name: anm/sp/ex/p_ex100/EEX90103C.anb
+  - name: anm/uk/ex/p_ex100/EEX90103C.anb
+  - name: anm/jp/ex/p_ex100/EEX90103C.anb
+  source:
+  - name: files/anm_sora/EEX90103C.anb
+- name: anm/us/ex/p_ex100/EEX90104C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/p_ex100/EEX90104C.anb
+  - name: anm/fr/ex/p_ex100/EEX90104C.anb
+  - name: anm/gr/ex/p_ex100/EEX90104C.anb
+  - name: anm/it/ex/p_ex100/EEX90104C.anb
+  - name: anm/sp/ex/p_ex100/EEX90104C.anb
+  - name: anm/uk/ex/p_ex100/EEX90104C.anb
+  - name: anm/jp/ex/p_ex100/EEX90104C.anb
+  source:
+  - name: files/anm_sora/EEX90104C.anb
+- name: anm/us/ex/p_ex100/EEX90105C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/p_ex100/EEX90105C.anb
+  - name: anm/fr/ex/p_ex100/EEX90105C.anb
+  - name: anm/gr/ex/p_ex100/EEX90105C.anb
+  - name: anm/it/ex/p_ex100/EEX90105C.anb
+  - name: anm/sp/ex/p_ex100/EEX90105C.anb
+  - name: anm/uk/ex/p_ex100/EEX90105C.anb
+  - name: anm/jp/ex/p_ex100/EEX90105C.anb
+  source:
+  - name: files/anm_sora/EEX90105C.anb
+- name: anm/us/ex/p_ex100/EEX90106C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/p_ex100/EEX90106C.anb
+  - name: anm/fr/ex/p_ex100/EEX90106C.anb
+  - name: anm/gr/ex/p_ex100/EEX90106C.anb
+  - name: anm/it/ex/p_ex100/EEX90106C.anb
+  - name: anm/sp/ex/p_ex100/EEX90106C.anb
+  - name: anm/uk/ex/p_ex100/EEX90106C.anb
+  - name: anm/jp/ex/p_ex100/EEX90106C.anb
+  source:
+  - name: files/anm_sora/EEX90106C.anb
+- name: anm/us/ex/p_ex100/EEX90107C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/p_ex100/EEX90107C.anb
+  - name: anm/fr/ex/p_ex100/EEX90107C.anb
+  - name: anm/gr/ex/p_ex100/EEX90107C.anb
+  - name: anm/it/ex/p_ex100/EEX90107C.anb
+  - name: anm/sp/ex/p_ex100/EEX90107C.anb
+  - name: anm/uk/ex/p_ex100/EEX90107C.anb
+  - name: anm/jp/ex/p_ex100/EEX90107C.anb
+  source:
+  - name: files/anm_sora/EEX90107C.anb
+- name: anm/us/ex/p_ex100/EEX90108C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/p_ex100/EEX90108C.anb
+  - name: anm/fr/ex/p_ex100/EEX90108C.anb
+  - name: anm/gr/ex/p_ex100/EEX90108C.anb
+  - name: anm/it/ex/p_ex100/EEX90108C.anb
+  - name: anm/sp/ex/p_ex100/EEX90108C.anb
+  - name: anm/uk/ex/p_ex100/EEX90108C.anb
+  - name: anm/jp/ex/p_ex100/EEX90108C.anb
+  source:
+  - name: files/anm_sora/EEX90108C.anb
+- name: anm/us/ex/p_ex100/EEX90109C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/p_ex100/EEX90109C.anb
+  - name: anm/fr/ex/p_ex100/EEX90109C.anb
+  - name: anm/gr/ex/p_ex100/EEX90109C.anb
+  - name: anm/it/ex/p_ex100/EEX90109C.anb
+  - name: anm/sp/ex/p_ex100/EEX90109C.anb
+  - name: anm/uk/ex/p_ex100/EEX90109C.anb
+  - name: anm/jp/ex/p_ex100/EEX90109C.anb
+  source:
+  - name: files/anm_sora/EEX90109C.anb
+- name: anm/us/ex/p_ex100/EEX90110C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/p_ex100/EEX90110C.anb
+  - name: anm/fr/ex/p_ex100/EEX90110C.anb
+  - name: anm/gr/ex/p_ex100/EEX90110C.anb
+  - name: anm/it/ex/p_ex100/EEX90110C.anb
+  - name: anm/sp/ex/p_ex100/EEX90110C.anb
+  - name: anm/uk/ex/p_ex100/EEX90110C.anb
+  - name: anm/jp/ex/p_ex100/EEX90110C.anb
+  source:
+  - name: files/anm_sora/EEX90110C.anb
+- name: anm/us/ex/p_ex100/EEX90111C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/p_ex100/EEX90111C.anb
+  - name: anm/fr/ex/p_ex100/EEX90111C.anb
+  - name: anm/gr/ex/p_ex100/EEX90111C.anb
+  - name: anm/it/ex/p_ex100/EEX90111C.anb
+  - name: anm/sp/ex/p_ex100/EEX90111C.anb
+  - name: anm/uk/ex/p_ex100/EEX90111C.anb
+  - name: anm/jp/ex/p_ex100/EEX90111C.anb
+  source:
+  - name: files/anm_sora/EEX90111C.anb
+- name: anm/us/ex/p_ex100/EEX90121C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/p_ex100/EEX90121C.anb
+  - name: anm/fr/ex/p_ex100/EEX90121C.anb
+  - name: anm/gr/ex/p_ex100/EEX90121C.anb
+  - name: anm/it/ex/p_ex100/EEX90121C.anb
+  - name: anm/sp/ex/p_ex100/EEX90121C.anb
+  - name: anm/uk/ex/p_ex100/EEX90121C.anb
+  - name: anm/jp/ex/p_ex100/EEX90121C.anb
+  source:
+  - name: files/anm_sora/EEX90121C.anb
+- name: anm/us/ex/p_ex100/EEX90122C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/p_ex100/EEX90122C.anb
+  - name: anm/fr/ex/p_ex100/EEX90122C.anb
+  - name: anm/gr/ex/p_ex100/EEX90122C.anb
+  - name: anm/it/ex/p_ex100/EEX90122C.anb
+  - name: anm/sp/ex/p_ex100/EEX90122C.anb
+  - name: anm/uk/ex/p_ex100/EEX90122C.anb
+  - name: anm/jp/ex/p_ex100/EEX90122C.anb
+  source:
+  - name: files/anm_sora/EEX90122C.anb
+- name: anm/us/ex/p_ex100/EEX90123C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/p_ex100/EEX90123C.anb
+  - name: anm/fr/ex/p_ex100/EEX90123C.anb
+  - name: anm/gr/ex/p_ex100/EEX90123C.anb
+  - name: anm/it/ex/p_ex100/EEX90123C.anb
+  - name: anm/sp/ex/p_ex100/EEX90123C.anb
+  - name: anm/uk/ex/p_ex100/EEX90123C.anb
+  - name: anm/jp/ex/p_ex100/EEX90123C.anb
+  source:
+  - name: files/anm_sora/EEX90123C.anb
+- name: anm/us/ex/p_ex100/EEX90124C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/p_ex100/EEX90124C.anb
+  - name: anm/fr/ex/p_ex100/EEX90124C.anb
+  - name: anm/gr/ex/p_ex100/EEX90124C.anb
+  - name: anm/it/ex/p_ex100/EEX90124C.anb
+  - name: anm/sp/ex/p_ex100/EEX90124C.anb
+  - name: anm/uk/ex/p_ex100/EEX90124C.anb
+  - name: anm/jp/ex/p_ex100/EEX90124C.anb
+  source:
+  - name: files/anm_sora/EEX90124C.anb
+- name: anm/us/ex/p_ex100/EEX90125C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/p_ex100/EEX90125C.anb
+  - name: anm/fr/ex/p_ex100/EEX90125C.anb
+  - name: anm/gr/ex/p_ex100/EEX90125C.anb
+  - name: anm/it/ex/p_ex100/EEX90125C.anb
+  - name: anm/sp/ex/p_ex100/EEX90125C.anb
+  - name: anm/uk/ex/p_ex100/EEX90125C.anb
+  - name: anm/jp/ex/p_ex100/EEX90125C.anb
+  source:
+  - name: files/anm_sora/EEX90125C.anb
+- name: anm/us/ex/p_ex100/EEX90126C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/p_ex100/EEX90126C.anb
+  - name: anm/fr/ex/p_ex100/EEX90126C.anb
+  - name: anm/gr/ex/p_ex100/EEX90126C.anb
+  - name: anm/it/ex/p_ex100/EEX90126C.anb
+  - name: anm/sp/ex/p_ex100/EEX90126C.anb
+  - name: anm/uk/ex/p_ex100/EEX90126C.anb
+  - name: anm/jp/ex/p_ex100/EEX90126C.anb
+  source:
+  - name: files/anm_sora/EEX90126C.anb
+- name: anm/us/ex/p_ex100/EEX90127C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/p_ex100/EEX90127C.anb
+  - name: anm/fr/ex/p_ex100/EEX90127C.anb
+  - name: anm/gr/ex/p_ex100/EEX90127C.anb
+  - name: anm/it/ex/p_ex100/EEX90127C.anb
+  - name: anm/sp/ex/p_ex100/EEX90127C.anb
+  - name: anm/uk/ex/p_ex100/EEX90127C.anb
+  - name: anm/jp/ex/p_ex100/EEX90127C.anb
+  source:
+  - name: files/anm_sora/EEX90127C.anb
+- name: anm/us/ex/p_ex100/EEX90128C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/p_ex100/EEX90128C.anb
+  - name: anm/fr/ex/p_ex100/EEX90128C.anb
+  - name: anm/gr/ex/p_ex100/EEX90128C.anb
+  - name: anm/it/ex/p_ex100/EEX90128C.anb
+  - name: anm/sp/ex/p_ex100/EEX90128C.anb
+  - name: anm/uk/ex/p_ex100/EEX90128C.anb
+  - name: anm/jp/ex/p_ex100/EEX90128C.anb
+  source:
+  - name: files/anm_sora/EEX90128C.anb
+- name: anm/us/ex/p_ex100/EEX90129C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/p_ex100/EEX90129C.anb
+  - name: anm/fr/ex/p_ex100/EEX90129C.anb
+  - name: anm/gr/ex/p_ex100/EEX90129C.anb
+  - name: anm/it/ex/p_ex100/EEX90129C.anb
+  - name: anm/sp/ex/p_ex100/EEX90129C.anb
+  - name: anm/uk/ex/p_ex100/EEX90129C.anb
+  - name: anm/jp/ex/p_ex100/EEX90129C.anb
+  source:
+  - name: files/anm_sora/EEX90129C.anb
 - name: bgm/music698.win32.scd
   method: copy
   source:
@@ -523,3 +763,15 @@ assets:
   - name: remastered/map/eh14.map/-20.png
   source:
   - name: files/remastered/map/-20.png
+- name: remastered/map/jp/eh14.map/-21.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-21.png
+  - name: remastered/map/fr/eh14.map/-21.png
+  - name: remastered/map/gr/eh14.map/-21.png
+  - name: remastered/map/it/eh14.map/-21.png
+  - name: remastered/map/sp/eh14.map/-21.png
+  - name: remastered/map/uk/eh14.map/-21.png
+  - name: remastered/map/eh14.map/-21.png
+  source:
+  - name: files/remastered/map/-21.png

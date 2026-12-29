@@ -56,7 +56,7 @@ var col=new ModelCollision(new MemoryStream(new byte[64])){Enable=1};
 ObjectCollision C(ObjectCollision.TypeEnum t,ObjectCollision.ShapeEnum sh,int bone,short ph,short r,short h)=>new(){Group=0,Parts=0,Argument=0,Type=t,Shape=sh,Bone=(short)bone,PositionHeight=ph,Radius=r,Height=h};
 var EL=ObjectCollision.ShapeEnum.ELLIPSOID; var HIT=ObjectCollision.TypeEnum.HIT;
 col.EntryList.AddRange(new[]{C(ObjectCollision.TypeEnum.BG,EL,16384,90,40,50),C(ObjectCollision.TypeEnum.OBJ,EL,16384,90,40,55)});
-if(bones.Count>137) col.EntryList.AddRange(new[]{C(HIT,EL,83,0,40,40),C(HIT,EL,4,0,38,40),C(HIT,EL,44,0,32,45),C(HIT,EL,54,0,32,45),C(HIT,EL,137,0,22,22),C(ObjectCollision.TypeEnum.TARGET,ObjectCollision.ShapeEnum.SPHERE,83,0,10,10)});
+if(bones.Count>137) col.EntryList.AddRange(new[]{C(HIT,EL,83,0,40,40),C(HIT,EL,4,0,38,40),C(HIT,EL,44,0,32,45),C(HIT,EL,54,0,32,45),C(HIT,EL,137,0,22,22),C(ObjectCollision.TypeEnum.TARGET,ObjectCollision.ShapeEnum.SPHERE,16384,80,50,50)});
 else col.EntryList.AddRange(new[]{C(HIT,EL,16384,95,45,95),C(ObjectCollision.TypeEnum.TARGET,ObjectCollision.ShapeEnum.SPHERE,16384,110,10,10)});
 var cs=col.toStream();
 Bar.Entry E(Bar.EntryType t,string n,Stream s,int ix=0){s.Position=0;return new(){Type=t,Name=n,Index=ix,Stream=s};}
@@ -79,6 +79,19 @@ foreach(var m in J.GetProperty("motions").EnumerateArray()){ var ip=Motion.Inter
   var raw=ip.toStream(); int anim=m.GetProperty("anim").GetInt32(); string nm=$"X{anim:00}";
   int dup=0; foreach(var id in m.GetProperty("ids").EnumerateArray()){ if(dup++>0){slots[id.GetInt32()]=E(Bar.EntryType.Anb,nm,new MemoryStream(),1);continue;} var anb=new MemoryStream(); Bar.Write(anb,new[]{E(Bar.EntryType.Motion,nm,raw),E(Bar.EntryType.MotionTriggers,nm,new MemoryStream(new byte[]{0,0,4,0}))}); slots[id.GetInt32()]=E(Bar.EntryType.Anb,nm,anb); }
   Console.WriteLine($"{nm} keys {ip.FCurveKeys.Count} values {ip.KeyValues.Count} bytes {raw.Length}"); }
+// ---- Sora's floating motion for the grab: Lingering Will's own container (motion 252) with KH1's motion in its first full sub-entry
+{ var lw=Bar.Read(new MemoryStream(File.ReadAllBytes(a[2]))); var src=lw[252]; var raw0=new byte[src.Stream.Length]; src.Stream.Position=0; src.Stream.ReadExactly(raw0); var inner=Bar.Read(new MemoryStream(raw0));
+  Console.WriteLine($"252 {src.Type} {src.Name} set {inner.Motionset} entries {inner.Count}");
+  var body=Bar.Read(inner[2].Stream); var fl=Bar.Read(new MemoryStream(File.ReadAllBytes(a[3])));
+  void H(string n,Stream st){st.Position=0; var b=new byte[st.Length]; st.ReadExactly(b); var h=new Motion.InterpolatedMotion(new MemoryStream(b)).InterpolatedMotionHeader; Console.WriteLine($"{n} bones {h.BoneCount}/{h.TotalBoneCount} fc {h.FrameCount} {h.FrameData.FrameStart}/{h.FrameData.FrameEnd}/{h.FrameData.FramesPerSecond}/{h.FrameData.FrameReturn}"); st.Position=0;}
+  foreach(var e in body) Console.WriteLine($"  had {e.Type} {e.Name} {e.Index} {e.Stream.Length}"); foreach(var e in fl) Console.WriteLine($"  new {e.Type} {e.Name} {e.Index} {e.Stream.Length}");
+  H("theirs",body[0].Stream); H("ours",fl[0].Stream); body[0].Stream=fl[0].Stream;
+  if(body[1].Stream.Length<0x80){ var tb=new byte[body[1].Stream.Length]; body[1].Stream.Position=0; body[1].Stream.ReadExactly(tb); Console.WriteLine("triggers "+Convert.ToHexString(tb)); body[1].Stream.Position=0; }
+  var bo=new MemoryStream(); Bar.Write(bo,body); bo.Position=0; 
+  // the empty copies in the container are links to other entries: keep its table as it is, put the new data at the end and point the old users there
+  int I(int q)=>BitConverter.ToInt32(raw0,q); int nE=I(4),oldO=I(16+2*16+8),oldS=I(16+2*16+12),end=(raw0.Length+15)&~15,uses=0; var bb=bo.ToArray(); var ot=new byte[(end+bb.Length+15)&~15]; raw0.CopyTo(ot,0); bb.CopyTo(ot,end);
+  for(int q=0;q<nE;q++) if(I(16+q*16+8)==oldO&&I(16+q*16+12)==oldS){ BitConverter.GetBytes(end).CopyTo(ot,16+q*16+8); BitConverter.GetBytes(bb.Length).CopyTo(ot,16+q*16+12); uses++; }
+  Console.WriteLine($"entry 2 at {oldO:x} size {oldS} used by {uses}"); var io=new MemoryStream(ot); if(slots[252]!=null) throw new Exception("slot 252 in use"); slots[252]=E(src.Type,src.Name,io); }
 int dum=0; for(int i=0;i<slots.Length;i++) slots[i]??=E(Bar.EntryType.Anb,"DUMM",new MemoryStream(),dum++==0?0:1);
 var mset=new MemoryStream(); Bar.Write(mset,slots); File.WriteAllBytes($"{outd}/B_EX3010.mset",mset.ToArray());
 Console.WriteLine($"mdlx {mdlx.Length} mset {mset.Length} groups {groups.Length}");

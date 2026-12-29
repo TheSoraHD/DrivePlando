@@ -66,7 +66,7 @@
   HpDrain: 0
 - SubId: 0
   Id: 2102
-  Type: 0
+  Type: 1
   CriticalAdjust: 0
   Power: 40
   Team: 0
@@ -77,8 +77,8 @@
   KnockbackStrength2: 0
   Unknown: 0
   Flags: BGHit
-  RefactSelf: 0
-  RefactOther: 1
+  RefactSelf: 2
+  RefactOther: 2
   ReflectedMotion: 0
   ReflectHitBack: 0
   ReflectAction: 0
@@ -99,7 +99,7 @@
   HpDrain: 0
 - SubId: 0
   Id: 2103
-  Type: 0
+  Type: 1
   CriticalAdjust: 0
   Power: 25
   Team: 0
@@ -111,7 +111,7 @@
   Unknown: 0
   Flags: BGHit
   RefactSelf: 2
-  RefactOther: 1
+  RefactOther: 2
   ReflectedMotion: 0
   ReflectHitBack: 0
   ReflectAction: 0

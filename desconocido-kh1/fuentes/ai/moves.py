@@ -122,23 +122,46 @@ def WARPT(o): GLIDE(o, 1, 35.0)
 
 def WALK(o):                     # KH1 sub 22
     if FLATDIST(o) <= 385.0: return
+    HITF = 0
     motion_change(o[4], 1, 8.0)
     t = 120.0
     while t > 0.0 and FLATDIST(o) > 315.0:
         d = TODIR(o); wish_dir(o, d); move(o, d, 4.0)
         yield_()
         if GRAV(o): return
+        if HITF:
+            HURT(o); return
         t -= ft()
     motion_change(o[4], 0, 8.0)
     WAIT(4.0)
 
 def IDLE(o):                     # KH1 sub 21
     motion_change(o[4], 0, 8.0)
-    t = randr(20.0, 40.0)
+    t = randr(20.0, 40.0); HITF = 0
     while t > 0.0:
         FACE(o); yield_()
         t -= ft()
         if GRAV(o): return
+        if HITF:
+            HURT(o); return
+
+def HURT(o) -> i:                # KH1's stagger: 72 small, 73 large, 74 and 75 from behind. HITF is set by trigger 6: 1 a hit, 2 a finisher
+    while HITF:
+        m = 71 + HITF
+        HITF = 0
+        HITN += 1
+        if HITN > 10:            # enough: it breaks out of the combo
+            HITN = 0
+            act(o, 'revenge')
+            return 1
+        d = TODIR(o); q = dir_(o)
+        if d[0,f] * q[0,f] + d[8,f] * q[8,f] < 0.0: m += 2
+        motion_start(o[4], m, 3.0)
+        t = motion_len(o, m) * 2.2 + 8.0
+        yield_()
+        while t > 0.0 and not HITF and not motion_end(o[4]):
+            yield_(); t -= ft()
+    return 0
 
 def GRAV(o) -> i:                # Magnet does here what Gravity does in KH1: it pulls the boss down (68 to 70 = Sora casting it)
     m = motion_id(player())
@@ -159,15 +182,33 @@ def GRAVITY(o):                  # KH1: effects 48 and 51, stunned; then the gra
     motion_change(o[4], 200, 4.0)
     if FX:
         fx_bind(o, 48, 1, 0); EFHAN = fx_bind(o, 51, 1, 0)
-    FINISH(o, 200, 0)
+    t = 170.0; HITF = 0
+    yield_()
+    while t > 0.0:               # open to a whole combo: every hit staggers it
+        if HITF:
+            if HURT(o):
+                EFHAN = STOP(EFHAN)
+                return
+            motion_change(o[4], 200, 4.0)
+        elif motion_end(o[4]): break
+        yield_(); t -= ft()
     EFHAN = STOP(EFHAN)
 
 def REST(o) -> i:                # the opening after an attack; here a hit interrupts the boss
     t = itof(RESTT); RESTT = 0
     if t <= 0.0: return 0
-    if RESTM != 0: HOLD(o, RESTM, 0.0, 0)
-    motion_change(o[4], 0, 8.0)
+    HITF = 0
+    if RESTM != 0:
+        motion_change(o[4], RESTM, 0.0)
+        k = motion_len(o, RESTM) * 2.2 + 8.0
+        yield_()
+        while k > 0.0 and not HITF and not motion_end(o[4]):
+            yield_(); k -= ft()
+    if not HITF: motion_change(o[4], 0, 8.0)
     while t > 0.0:
+        if HITF:
+            if HURT(o): return 1
+            motion_change(o[4], 0, 8.0)
         yield_()
         t -= ft()
         if GRAV(o): return 1
@@ -363,9 +404,10 @@ def BULLETS(o):                  # KH1 bd 01 (blue, 12) and bd 05 (red, 10): a f
         k = 10; w = 0.6283185
         fx_bind(o, 69, 1, 0)
     else: fx_bind(o, 19, 1, 0)
-    while n < k:
-        r = roty(TODIR(o), itof(n) * w)
-        r = vmul(r, 0.9659258); r[4] = -0.258819; r[12] = 1.0
+    e = TODIR(o); s = roty(e, 1.5707963); s = vmul(s, 0.258819); e = vmul(e, 0.9659258)
+    while n < k:                 # 15 degrees around the line to the target: they open into an upright circle
+        a = itof(n) * w
+        r = vadd(e, vmul(s, cos(a))); r[4] = sin(a) * -0.258819; r[12] = 1.0
         d = 78.0 + itof(n) * 2.0
         if PHASE == 2: d = 78.0 + itof(n) * 4.0
         BULLET(o, 97, r, 30.0, d)
@@ -501,7 +543,10 @@ def BEAM_T(b):
     INITB(b)
     yield_()
     while motion_id(b[4]) == 237: yield_()
-    while motion_id(b[4]) == 238:
+    late = 8.0                   # the motion starts again every second: a gap of a few ticks is not the end
+    while late > 0.0:
+        late -= ft()
+        if motion_id(b[4]) == 238: late = 8.0
         b[112,v] = bone(b[0,v], 83, vec(0.0, 0.0, 0.0, 1.0))
         BEAMDIR(b)
         b[160] = b[160,f] - ft()
@@ -672,7 +717,13 @@ def GRAB(o):                     # KH1 sub 16/17
         WRONG = 0
         NEWB(o, HELD_T, 0, 0.0)
         me = vec(0.0, 0.0, 0.0, 0.0); me[4] = player()
-        hook(me, HOOKED, o)
+        capture(o, me, 252, 0.0)
+        idle(me)
+        reset_pos(me, pos(me))
+        motion_push(me[4], 0, 0.0)
+        if not SEALED:
+            SEALED = 1
+            NEWB(o, SEAL_T, 0, 0.0)
         if FX:
             TETHER(o)
             ORB(o, 0.0); ORB(o, 30.0); ORB(o, 60.0)
@@ -691,54 +742,60 @@ def GRAB(o):                     # KH1 sub 16/17
         if PHASE == 1: COUNT += 2
         RESTM = 232; RESTT = 30
 
-def HELD_T(b):                   # KH1: Sora hangs from the beam and loses health; HOOKED holds Sora, this draws the bubble and drains
+def HELD_T(b):                   # KH1: Sora floats, held by the beam (his own KH1 motion, played from our set as Lingering Will does)
     INITB(b)
     yield_()
     me = vec(0.0, 0.0, 0.0, 0.0); me[4] = player()
     h = hp(sheet(b[0,v]), 0)
-    t = 0.0; loss = 8.0
+    t = 0.0
     p = pos(me)
     b[64] = fx_pos(b[0,v], 42, p, 1, 0)
     b[132] = fx_pos(b[0,v], 43, p, 1, 0)
-    while motion_id(b[4]) == 231 and t < 146.0 and GRABBED:
-        p = pos(me)
-        if ACT(b[64]): fx_setpos(b[64], p)
-        if ACT(b[132]): fx_setpos(b[132], p)
-        loss -= ft()
-        if loss <= 0.0:
-            loss = 8.0
-            if hp(sheet(me), 0) > 1: addhp(me, -1, 0, 0)
-        if WRONG:                # "Fall" was chosen: a strike that cannot miss
-            WRONG = 0
-            k = attack_new(b[0,v], 2106, -1, 0)
-            attack_pos(k, p)
-            strike(k, me, 0, 0)
-            attack_free(k)
-        if hp(sheet(b[0,v]), 0) < h: GRABBED = 0
-        yield_()
-        t += ft()
-    b[64] = STOP(b[64]); b[132] = STOP(b[132])
-    FREEB(b)
-
-def HOOKED(me, o):               # runs on Sora in place of the player's control (trap_obj_hook) until it returns, as KH2's Roxas and Zexion do
-    idle(me)
-    motion_change(me[4], 10, 4.0)
-    t = 0.0; mix = 24.0; long = 24.0; n = -1
-    while t < 146.0 and GRABBED and motion_id(o[4]) == 231:
-        q = vadd(pos(o), vmul(TODIR(o), 190.0))
+    while motion_id(b[4]) == 231 and t < 144.0 and GRABBED:
+        q = vadd(pos(b[0,v]), vmul(TODIR(b), 190.0))
         p = pos(me)
         p = vadd(p, vmul(vsub(q, p), 0.15)); p[12] = 1.0
         setpos(me, p)
-        if motion_id(me[4]) != 10 or motion_end(me[4]): motion_change(me[4], 10, 4.0)
-        mix -= ft()
-        if mix <= 0.0:           # the menu slows down, as Lingering Will's
-            long += 6.0; mix = long
-            n = n + 1 + ftoi(randf(2.99))
-            if n > 3: n -= 4
-        SEAL(o, n)
+        p[4] = p[4,f] - 100.0 * sin(t * 0.0218)    # the bubble goes up with him
+        if ACT(b[64]): fx_setpos(b[64], p)
+        if ACT(b[132]): fx_setpos(b[132], p)
+        if hp(sheet(b[0,v]), 0) < h: GRABBED = 0
         yield_()
         t += ft()
-    idle(me)
+    if t < 144.0:                # let go before the motion ends by itself
+        motion_start(me[4], 0, 4.0)
+        idle(me)
+    b[64] = STOP(b[64]); b[132] = STOP(b[132])
+    FREEB(b)
+
+def SEAL_T(b):                   # the command roulette and the loss of health; they go on after the hold until Escape is chosen, as Lingering Will's
+    INITB(b)
+    yield_()
+    me = vec(0.0, 0.0, 0.0, 0.0); me[4] = player()
+    t = 0.0; mix = 40.0; long = 24.0; n = -1; loss = 8.0
+    while t < 1200.0 and SEALED and 0 < hp(sheet(b[0,v]), 0):
+        mix -= ft()
+        if mix <= 0.0:           # the menu slows down
+            if long < 90.0: long += 6.0
+            mix = long
+            n = n + 1 + ftoi(randf(2.99))
+            if n > 3: n -= 4
+        SEAL(b, n)
+        loss -= ft()
+        if loss <= 0.0:
+            loss = 20.0
+            if GRABBED: loss = 8.0
+            if 1 < hp(sheet(me), 0): addhp(me, -1, 0, 0)
+        if WRONG:                # "Fall" was chosen: a strike that cannot miss
+            WRONG = 0
+            k = attack_new(b[0,v], 2106, -1, 0)
+            attack_pos(k, pos(me))
+            strike(k, me, 0, 0)
+            attack_free(k)
+        yield_()
+        t += ft()
+    SEALED = 0
+    FREEB(b)
 
 def SEAL(o, n):                  # Lingering Will (B_EX420): 103 "-" while it starts, then three 722 "Fall" and one 723 "Escape"
     if n < 0: cmdtop(103, 103, 103, 103, o)
@@ -749,7 +806,7 @@ def SEAL(o, n):                  # Lingering Will (B_EX420): 103 "-" while it st
 
 # ---- decisions: one call picks one move; STEPN remembers the place in KH1's sequence
 def DECIDE(o):
-    r = randf(1.0); d = FLATDIST(o); s = STEPN; h = hprate(sheet(o), 0)
+    r = randf(1.0); d = FLATDIST(o); s = STEPN; h = hprate(sheet(o), 0); HITN = 0
     if s == 0:
         if PHASE == 0 and h < 0.7:
             PHASE = 1; COUNT = 0; STEPN = 50

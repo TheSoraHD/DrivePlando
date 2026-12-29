@@ -5,11 +5,11 @@ N='SubId Id Type CriticalAdjust Power Team Element EnemyReaction EffectOnHit Kno
 F='<HHBBHBBBBhhhBBBBhiiHBbBBHBBBBBBBB'; cnt=struct.unpack_from('<I',b,o+4)[0]; R=[dict(zip(N,struct.unpack_from(F,b,o+8+48*i))) for i in range(cnt)]
 row=lambda i:dict(next(r for r in R if r['Id']==i and r['SubId']==0))
 FL=['BGHit','LimitPAX','Land','CapturePAX','ThankYou','KillBoss']
-# id: base, changes. RefactOther 1 = Sora's guard stops it; RefactSelf 0 = the attack itself bounces, 2 = the boss does not stagger
+# id: base, changes. RefactOther 1 = Sora's guard stops it; 2 with type 1 = it goes through the guard; RefactSelf 0 = the attack itself bounces, 2 = the boss does not stagger
 A={2100:(1204,dict(Power=50,RefactSelf=2)),            # blades
    2101:(1836,dict(Power=65)),                         # last blow
-   2102:(1204,dict(Power=40)),                         # bullets and thrown orbs
-   2103:(1204,dict(Power=25,RefactSelf=2,Interval=16)),# laser rain
+   2102:(1204,dict(Power=40,Type=1,RefactSelf=2,RefactOther=2)),                         # bullets and thrown orbs
+   2103:(1204,dict(Power=25,Type=1,RefactSelf=2,RefactOther=2,Interval=16)),# laser rain
    2104:(1204,dict(Power=5)),                          # grab
    2105:(1836,dict(Power=25)),                         # shield
    2106:(2029,dict(Power=25,EnemyReaction=0,KnockbackStrength1=0,ComboGroup=0))}   # wrong command in the grab; 2029 is Lingering Will's (Power 400)

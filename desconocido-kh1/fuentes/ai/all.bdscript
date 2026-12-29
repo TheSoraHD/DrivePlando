@@ -1,10 +1,12 @@
 ---
-WorkSize: 4288
+WorkSize: 4300
 StackSize: 512
 TempSize: 512
 Triggers:
 - Key: 11
   Addr: TR11
+- Key: 6
+  Addr: TR6
 - Key: 1
   Addr: TR1
 - Key: 0
@@ -816,6 +818,8 @@ TR11:
  jz TR11F
  pushImm 0
  popToWp WGRAB
+ pushImm 0
+ popToWp WSEAL
  ret
 TR11F:
  pushFromFSp 4
@@ -826,6 +830,17 @@ TR11F:
  pushImm 1
  popToWp WWRONG
 TR11E:
+ ret
+TR6:
+ popToSp 0
+ pushImm 1
+ popToWp WHITF
+ pushFromFSp 0
+ syscall 2, 92
+ jz TR6E
+ pushImm 2
+ popToWp WHITF
+TR6E:
  ret
 TR1:
  pushFromPWp W0
@@ -920,6 +935,12 @@ TR0:
  popToWp WRESTT
  pushImm 0
  popToWp WMAGN
+ pushImm 0
+ popToWp WSEAL
+ pushImm 0
+ popToWp WHITF
+ pushImm 0
+ popToWp WHITN
  pushImm 0
  popToWp WEFA
  pushImm 0
@@ -2681,6 +2702,8 @@ WALK:
  jz Z47
  ret
 Z47:
+ pushImm 0
+ popToWp WHITF
  pushFromFSp 0
  fetchValue 4
  pushImm 1
@@ -2718,6 +2741,13 @@ Z49:
  jz Z51
  ret
 Z51:
+ pushFromFWp WHITF
+ jz Z53
+ pushFromFSp 0
+ gosub 16, HURT
+ drop
+ ret
+Z53:
  pushFromFSp 4
  syscall 0, 3
  subf
@@ -2745,12 +2775,14 @@ IDLE:
  pushImmf 40
  syscall 0, 18
  popToSp 4
-Z53:
+ pushImm 0
+ popToWp WHITF
+Z55:
  pushFromFSp 4
  pushImmf 0
  subf
  supzf
- jz Z54
+ jz Z56
  pushFromFSp 0
  gosub 4, FACE
  halt
@@ -2760,11 +2792,115 @@ Z53:
  popToSp 4
  pushFromFSp 0
  gosub 4, GRAV
- jz Z55
+ jz Z57
  ret
-Z55:
- jmp Z53
-Z54:
+Z57:
+ pushFromFWp WHITF
+ jz Z59
+ pushFromFSp 0
+ gosub 4, HURT
+ drop
+ ret
+Z59:
+ jmp Z55
+Z56:
+ ret
+HURT:
+ popToSp 0
+Z61:
+ pushFromFWp WHITF
+ jz Z62
+ pushImm 71
+ pushFromFWp WHITF
+ add
+ popToSp 4
+ pushImm 0
+ popToWp WHITF
+ pushFromFWp WHITN
+ pushImm 1
+ add
+ popToWp WHITN
+ pushImm 10
+ pushFromFWp WHITN
+ sub
+ msb
+ jz Z63
+ pushImm 0
+ popToWp WHITN
+ pushFromFSp 0
+ pushFromPAi L4729
+ syscall 1, 8
+ pushImm 1
+ ret
+Z63:
+ pushFromFSp 0
+ gosub 20, TODIR
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ memcpyToSp 16, 16
+ pushFromFSp 0
+ syscall 1, 201
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 32
+ pushFromPSp 16
+ fetchValue 0
+ pushFromPSp 32
+ fetchValue 0
+ mulf
+ pushFromPSp 16
+ fetchValue 8
+ pushFromPSp 32
+ fetchValue 8
+ mulf
+ addf
+ pushImmf 0
+ subf
+ infzf
+ jz Z65
+ pushFromFSp 4
+ pushImm 2
+ add
+ popToSp 4
+Z65:
+ pushFromFSp 0
+ fetchValue 4
+ pushFromFSp 4
+ pushImmf 3
+ syscall 1, 11
+ pushFromFSp 0
+ pushFromFSp 4
+ syscall 1, 67
+ pushImmf 2.2
+ mulf
+ pushImmf 8
+ addf
+ popToSp 48
+ halt
+Z67:
+ pushFromFSp 48
+ pushImmf 0
+ subf
+ supzf
+ jz Z68
+ pushFromFWp WHITF
+ eqz
+ jz Z68
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 14
+ eqz
+ jz Z68
+ halt
+ pushFromFSp 48
+ syscall 0, 3
+ subf
+ popToSp 48
+ jmp Z67
+Z68:
+ jmp Z61
+Z62:
+ pushImm 0
  ret
 GRAV:
  popToSp 0
@@ -2775,25 +2911,25 @@ GRAV:
  pushImm 68
  sub
  msb
- jz Z60
- jmp Z59
-Z60:
+ jz Z72
+ jmp Z71
+Z72:
  pushImm 70
  pushFromFSp 4
  sub
  msb
- jz Z57
-Z59:
+ jz Z69
+Z71:
  pushImm 0
  popToWp WMAGN
  pushImm 0
  ret
-Z57:
+Z69:
  pushFromFWp WMAGN
- jz Z61
+ jz Z73
  pushImm 0
  ret
-Z61:
+Z73:
  pushImm 1
  popToWp WMAGN
  pushFromFSp 0
@@ -2801,10 +2937,10 @@ Z61:
  pushImmf 900
  subf
  supzf
- jz Z63
+ jz Z75
  pushImm 0
  ret
-Z63:
+Z75:
  pushFromFSp 0
  pushFromPAi TX_gravity
  syscall 1, 8
@@ -2824,17 +2960,17 @@ GRAVITY:
  pushFromFWp WPHASE
  sub
  msb
- jz Z65
+ jz Z77
  pushImm 50
  popToWp WSTEP
-Z65:
+Z77:
  pushFromFSp 0
  fetchValue 4
  pushImm 200
  pushImmf 4
  syscall 1, 12
  pushImm 1
- jz Z67
+ jz Z79
  pushFromFSp 0
  pushImm 41
  pushImm 1
@@ -2847,11 +2983,49 @@ Z65:
  pushImm 0
  syscall 1, 87
  popToWp WEFK
-Z67:
- pushFromFSp 0
- pushImm 200
+Z79:
+ pushImmf 170
+ popToSp 4
  pushImm 0
- gosub 4, FINISH
+ popToWp WHITF
+ halt
+Z81:
+ pushFromFSp 4
+ pushImmf 0
+ subf
+ supzf
+ jz Z82
+ pushFromFWp WHITF
+ jz Z83
+ pushFromFSp 0
+ gosub 4, HURT
+ jz Z85
+ pushFromFWp WEFK
+ gosub 4, STOP
+ popToWp WEFK
+ ret
+Z85:
+ pushFromFSp 0
+ fetchValue 4
+ pushImm 200
+ pushImmf 4
+ syscall 1, 12
+ jmp Z84
+Z83:
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 14
+ jz Z87
+ jmp Z82
+Z87:
+Z84:
+ halt
+ pushFromFSp 4
+ syscall 0, 3
+ subf
+ popToSp 4
+ jmp Z81
+Z82:
  pushFromFWp WEFK
  gosub 4, STOP
  popToWp WEFK
@@ -2867,45 +3041,95 @@ REST:
  pushImmf 0
  subf
  infoezf
- jz Z69
+ jz Z89
  pushImm 0
  ret
-Z69:
+Z89:
+ pushImm 0
+ popToWp WHITF
  pushFromFWp WRESTM
  pushImm 0
  sub
  neqz
- jz Z71
+ jz Z91
  pushFromFSp 0
+ fetchValue 4
  pushFromFWp WRESTM
  pushImmf 0
- pushImm 0
- gosub 4, HOLD
-Z71:
+ syscall 1, 12
+ pushFromFSp 0
+ pushFromFWp WRESTM
+ syscall 1, 67
+ pushImmf 2.2
+ mulf
+ pushImmf 8
+ addf
+ popToSp 8
+ halt
+Z93:
+ pushFromFSp 8
+ pushImmf 0
+ subf
+ supzf
+ jz Z94
+ pushFromFWp WHITF
+ eqz
+ jz Z94
+ pushFromFSp 0
+ fetchValue 4
+ syscall 1, 14
+ eqz
+ jz Z94
+ halt
+ pushFromFSp 8
+ syscall 0, 3
+ subf
+ popToSp 8
+ jmp Z93
+Z94:
+Z91:
+ pushFromFWp WHITF
+ eqz
+ jz Z95
  pushFromFSp 0
  fetchValue 4
  pushImm 0
  pushImmf 8
  syscall 1, 12
-Z73:
+Z95:
+Z97:
  pushFromFSp 4
  pushImmf 0
  subf
  supzf
- jz Z74
+ jz Z98
+ pushFromFWp WHITF
+ jz Z99
+ pushFromFSp 0
+ gosub 8, HURT
+ jz Z101
+ pushImm 1
+ ret
+Z101:
+ pushFromFSp 0
+ fetchValue 4
+ pushImm 0
+ pushImmf 8
+ syscall 1, 12
+Z99:
  halt
  pushFromFSp 4
  syscall 0, 3
  subf
  popToSp 4
  pushFromFSp 0
- gosub 4, GRAV
- jz Z75
+ gosub 8, GRAV
+ jz Z103
  pushImm 1
  ret
-Z75:
- jmp Z73
-Z74:
+Z103:
+ jmp Z97
+Z98:
  pushImm 0
  ret
 MSE:
@@ -2940,13 +3164,13 @@ MSE_T:
  pushFromFSp 0
  gosub 4, L524
  halt
-Z77:
+Z105:
  pushFromFSp 0
  fetchValue 84
  pushImmf 0
  subf
  supzf
- jz Z78
+ jz Z106
  pushFromFSp 0
  fetchValue 4
  syscall 1, 15
@@ -2954,7 +3178,7 @@ Z77:
  fetchValue 92
  sub
  eqz
- jz Z78
+ jz Z106
  pushFromFSp 0
  pushImm 84
  add
@@ -2964,8 +3188,8 @@ Z77:
  subf
  memcpy 0
  halt
- jmp Z77
-Z78:
+ jmp Z105
+Z106:
  pushFromFSp 0
  fetchValue 4
  syscall 1, 15
@@ -2973,14 +3197,14 @@ Z78:
  fetchValue 92
  sub
  eqz
- jz Z79
+ jz Z107
  pushFromFSp 0
  pushImm 870000
  pushFromFSp 0
  fetchValue 72
  add
  syscall 1, 318
-Z79:
+Z107:
  pushFromFSp 0
  gosub 4, L1153
  ret
@@ -3068,13 +3292,13 @@ BLADE_T:
  pushFromFSp 0
  gosub 20, L524
  halt
-Z81:
+Z109:
  pushFromFSp 0
  fetchValue 84
  pushImmf 0
  subf
  supzf
- jz Z82
+ jz Z110
  pushFromFSp 0
  fetchValue 4
  syscall 1, 15
@@ -3082,7 +3306,7 @@ Z81:
  fetchValue 92
  sub
  eqz
- jz Z82
+ jz Z110
  pushFromFSp 0
  pushImm 84
  add
@@ -3092,8 +3316,8 @@ Z81:
  subf
  memcpy 0
  halt
- jmp Z81
-Z82:
+ jmp Z109
+Z110:
  pushFromFSp 0
  fetchValue 4
  syscall 1, 15
@@ -3101,7 +3325,7 @@ Z82:
  fetchValue 92
  sub
  eqz
- jz Z83
+ jz Z111
  pushFromFSp 0
  pushImm 68
  add
@@ -3118,13 +3342,13 @@ Z82:
  fetchValue 76
  pushImmf 0
  syscall 2, 11
-Z85:
+Z113:
  pushFromFSp 0
  fetchValue 88
  pushImmf 0
  subf
  supzf
- jz Z86
+ jz Z114
  pushFromFSp 0
  fetchValue 4
  syscall 1, 15
@@ -3132,13 +3356,13 @@ Z85:
  fetchValue 92
  sub
  eqz
- jz Z86
+ jz Z114
  pushFromFSp 0
  fetchValue 80
  pushImm 0
  sub
  msbi
- jz Z87
+ jz Z115
  pushFromFSp 0
  pushFromFSp 0
  fetchValue 80
@@ -3161,14 +3385,14 @@ Z85:
  memcpyToSp 16, 32
  pushFromPSp 32
  memcpyToSp 16, 16
- jmp Z88
-Z87:
+ jmp Z116
+Z115:
  pushFromFSp 0
  gosub 20, AHEAD
  memcpyToSp 16, 32
  pushFromPSp 32
  memcpyToSp 16, 16
-Z88:
+Z116:
  pushFromFSp 0
  fetchValue 68
  pushFromPSp 16
@@ -3176,9 +3400,9 @@ Z88:
  pushFromFSp 0
  fetchValue 68
  syscall 2, 39
- jz Z89
- jmp Z86
-Z89:
+ jz Z117
+ jmp Z114
+Z117:
  pushFromFSp 0
  pushImm 88
  add
@@ -3188,9 +3412,9 @@ Z89:
  subf
  memcpy 0
  halt
- jmp Z85
-Z86:
-Z83:
+ jmp Z113
+Z114:
+Z111:
  pushFromFSp 0
  gosub 20, L1153
  ret
@@ -3273,7 +3497,7 @@ GUARDABLE:
  addf
  subf
  infzf
- jz Z91
+ jz Z119
  pushFromFSp 0
  syscall 1, 147
  memcpyToSp 16, 64
@@ -3293,7 +3517,7 @@ GUARDABLE:
  pushImmf 1
  subf
  supzf
- jz Z93
+ jz Z121
  pushFromPSp 48
  syscall 0, 7
  drop
@@ -3307,8 +3531,8 @@ GUARDABLE:
  memcpyToSp 16, 80
  pushFromPSp 80
  memcpyToSp 16, 16
-Z93:
-Z91:
+Z121:
+Z119:
  pushFromPSp 16
  pushImm 12
  add
@@ -3385,7 +3609,7 @@ SHOT_T:
  pushImm 0
  sub
  msbi
- jz Z95
+ jz Z123
  pushFromFSp 0
  pushImm 64
  add
@@ -3399,14 +3623,14 @@ SHOT_T:
  pushImm 0
  syscall 1, 22
  memcpy 0
-Z95:
-Z97:
+Z123:
+Z125:
  pushFromFSp 0
  fetchValue 84
  pushImmf 0
  subf
  supzf
- jz Z98
+ jz Z126
  pushFromFSp 0
  pushImm 84
  add
@@ -3416,8 +3640,8 @@ Z97:
  subf
  memcpy 0
  halt
- jmp Z97
-Z98:
+ jmp Z125
+Z126:
  pushFromFSp 0
  pushImm 64
  add
@@ -3435,7 +3659,7 @@ FLY:
  pushImm 0
  sub
  msbi
- jz Z99
+ jz Z127
  pushFromFSp 0
  pushImm 64
  add
@@ -3449,13 +3673,13 @@ FLY:
  pushImm 0
  syscall 1, 22
  memcpy 0
-Z99:
+Z127:
  pushFromFSp 0
  fetchValue 140
  pushImm 0
  sub
  msbi
- jz Z101
+ jz Z129
  pushFromFSp 0
  syscall 2, 23
  syscall 1, 120
@@ -3491,7 +3715,7 @@ Z99:
  add
  pushFromPSp 16
  memcpy 16
-Z101:
+Z129:
  pushFromFSp 0
  pushImm 68
  add
@@ -3508,13 +3732,13 @@ Z101:
  fetchValue 76
  pushImmf 0
  syscall 2, 11
-Z103:
+Z131:
  pushFromFSp 0
  fetchValue 88
  pushImmf 0
  subf
  supzf
- jz Z104
+ jz Z132
  pushFromFSp 0
  pushImm 112
  add
@@ -3529,7 +3753,7 @@ Z103:
  pushFromFSp 0
  fetchValue 64
  gosub 20, ACT
- jz Z105
+ jz Z133
  pushFromFSp 0
  fetchValue 64
  pushFromFSp 0
@@ -3542,7 +3766,7 @@ Z103:
  pushImm 96
  add
  syscall 0, 41
-Z105:
+Z133:
  pushFromFSp 0
  fetchValue 68
  pushFromFSp 0
@@ -3552,18 +3776,18 @@ Z105:
  pushFromFSp 0
  fetchValue 68
  syscall 2, 14
- jz Z107
+ jz Z135
  pushFromFSp 0
  fetchValue 128
  pushImmf 59
  subf
  supzf
- jz Z109
+ jz Z137
  pushImm 1
  popToWp WGRAB
-Z109:
- jmp Z104
-Z107:
+Z137:
+ jmp Z132
+Z135:
  pushFromFSp 0
  pushImm 88
  add
@@ -3573,14 +3797,14 @@ Z107:
  subf
  memcpy 0
  halt
- jmp Z103
-Z104:
+ jmp Z131
+Z132:
  pushFromFSp 0
  fetchValue 136
  pushImm 0
  sub
  msbi
- jz Z111
+ jz Z139
  pushFromFSp 0
  pushImm 64
  add
@@ -3643,20 +3867,20 @@ Z104:
  syscall 2, 11
  pushImmf 24
  popToSp 52
-Z113:
+Z141:
  pushFromFSp 52
  pushImmf 0
  subf
  supzf
- jz Z114
+ jz Z142
  halt
  pushFromFSp 52
  syscall 0, 3
  subf
  popToSp 52
- jmp Z113
-Z114:
-Z111:
+ jmp Z141
+Z142:
+Z139:
  pushFromFSp 0
  pushImm 64
  add
@@ -3691,7 +3915,7 @@ LUNGE:
  pushImmf 26
  gosub 4, BLADES
  pushImm 1
- jz Z115
+ jz Z143
  pushFromFSp 0
  gosub 4, BLADESOFF
  pushFromFSp 0
@@ -3708,7 +3932,7 @@ LUNGE:
  gosub 4, TICKFACE
  pushImm 0
  popToWp WEFH
-Z115:
+Z143:
  pushFromFSp 0
  pushImm 213
  pushImm 1
@@ -3734,12 +3958,12 @@ Z115:
  gosub 4, BLADES
  pushImmf 30
  popToSp 4
-Z117:
+Z145:
  pushFromFSp 4
  pushImmf 0
  subf
  supzf
- jz Z118
+ jz Z146
  pushFromFSp 0
  gosub 4, FACE
  halt
@@ -3747,8 +3971,8 @@ Z117:
  syscall 0, 3
  subf
  popToSp 4
- jmp Z117
-Z118:
+ jmp Z145
+Z146:
  pushFromFSp 0
  pushImm 214
  pushImm 0
@@ -3763,12 +3987,12 @@ Z118:
 TICKFACE:
  popToSp 4
  popToSp 0
-Z119:
+Z147:
  pushFromFSp 4
  pushImmf 0
  subf
  supzf
- jz Z120
+ jz Z148
  pushFromFSp 0
  gosub 4, FACE
  halt
@@ -3776,8 +4000,8 @@ Z119:
  syscall 0, 3
  subf
  popToSp 4
- jmp Z119
-Z120:
+ jmp Z147
+Z148:
  ret
 FINISH:
  popToSp 8
@@ -3792,36 +4016,36 @@ FINISH:
  addf
  popToSp 12
  halt
-Z121:
+Z149:
  pushFromFSp 12
  pushImmf 0
  subf
  supzf
- jz Z122
+ jz Z150
  pushFromFSp 0
  fetchValue 4
  syscall 1, 15
  pushFromFSp 4
  sub
  eqz
- jz Z122
+ jz Z150
  pushFromFSp 0
  fetchValue 4
  syscall 1, 14
  eqz
- jz Z122
+ jz Z150
  pushFromFSp 8
- jz Z123
+ jz Z151
  pushFromFSp 0
  gosub 8, FACE
-Z123:
+Z151:
  halt
  pushFromFSp 12
  syscall 0, 3
  subf
  popToSp 12
- jmp Z121
-Z122:
+ jmp Z149
+Z150:
  ret
 STEP:
  popToSp 16
@@ -3861,24 +4085,24 @@ STEP:
  addf
  popToSp 48
  halt
-Z125:
+Z153:
  pushFromFSp 48
  pushImmf 0
  subf
  supzf
- jz Z126
+ jz Z154
  pushFromFSp 0
  fetchValue 4
  syscall 1, 15
  pushFromFSp 4
  sub
  eqz
- jz Z126
+ jz Z154
  pushFromFSp 0
  fetchValue 4
  syscall 1, 14
  eqz
- jz Z126
+ jz Z154
  pushFromFSp 0
  syscall 2, 23
  syscall 1, 120
@@ -3912,7 +4136,7 @@ Z125:
  pushImmf 30
  subf
  supzf
- jz Z127
+ jz Z155
  pushFromPSp 64
  syscall 0, 7
  drop
@@ -3925,14 +4149,14 @@ Z125:
  pushFromPSp 64
  pushFromFSp 8
  syscall 1, 111
-Z127:
+Z155:
  halt
  pushFromFSp 48
  syscall 0, 3
  subf
  popToSp 48
- jmp Z125
-Z126:
+ jmp Z153
+Z154:
  ret
 DANCE:
  popToSp 0
@@ -3944,7 +4168,7 @@ DANCE:
  pushImmf 8
  syscall 1, 12
  pushImm 1
- jz Z129
+ jz Z157
  pushFromFSp 0
  gosub 8, BLADESOFF
  pushFromFSp 0
@@ -3974,28 +4198,28 @@ DANCE:
  pushImm 0
  syscall 1, 87
  popToWp WEFG
-Z129:
+Z157:
  pushFromFSp 0
  pushImm 215
  pushImm 1
  gosub 8, FINISH
  pushImm 1
- jz Z131
+ jz Z159
  pushImm 0
  popToWp WEFH
  pushImm 0
  popToWp WEFI
-Z131:
+Z159:
  pushImmf 10
  popToSp 4
  pushImm 216
  popToSp 8
-Z133:
+Z161:
  pushFromFSp 8
  pushImm 221
  sub
  info
- jz Z134
+ jz Z162
  pushImmf 150
  popToSp 12
  pushImmf 200
@@ -4005,7 +4229,7 @@ Z133:
  pushImmf 400
  subf
  supzf
- jz Z135
+ jz Z163
  pushFromFSp 4
  pushImmf 1.3
  mulf
@@ -4014,7 +4238,7 @@ Z133:
  popToSp 12
  pushImmf 100
  popToSp 16
-Z135:
+Z163:
  pushFromFSp 0
  fetchValue 4
  pushFromFSp 8
@@ -4024,85 +4248,85 @@ Z135:
  pushFromFSp 8
  sub
  msb
- jz Z137
+ jz Z165
  pushFromFSp 0
  pushImm 869835
  pushFromFSp 8
  add
  syscall 1, 318
-Z137:
+Z165:
  pushFromFSp 8
  pushImm 216
  sub
  eqz
- jz Z139
+ jz Z167
  pushFromFSp 0
  pushImm 2100
  pushImmf 80
  pushImmf 24
  pushImmf 36
  gosub 8, BLADES
-Z139:
+Z167:
  pushFromFSp 8
  pushImm 217
  sub
  eqz
- jz Z141
+ jz Z169
  pushFromFSp 0
  pushImm 2100
  pushImmf 80
  pushImmf 2
  pushImmf 40
  gosub 8, BLADES
-Z141:
+Z169:
  pushFromFSp 8
  pushImm 218
  sub
  eqz
- jz Z143
+ jz Z171
  pushFromFSp 0
  pushImm 2100
  pushImmf 80
  pushImmf 4
  pushImmf 38
  gosub 8, BLADES
-Z143:
+Z171:
  pushFromFSp 8
  pushImm 219
  sub
  eqz
- jz Z145
+ jz Z173
  pushFromFSp 0
  pushImm 2100
  pushImmf 80
  pushImmf 0
  pushImmf 22
  gosub 8, BLADES
-Z145:
+Z173:
  pushFromFSp 8
  pushImm 220
  sub
  eqz
- jz Z147
+ jz Z175
  pushFromFSp 0
  pushImm 2100
  pushImmf 80
  pushImmf 8
  pushImmf 60
  gosub 8, BLADES
-Z147:
+Z175:
  pushFromFSp 8
  pushImm 221
  sub
  eqz
- jz Z149
+ jz Z177
  pushFromFSp 0
  pushImm 2101
  pushImmf 110
  pushImmf 0
  pushImmf 18
  gosub 8, BLADES
-Z149:
+Z177:
  pushFromFSp 0
  pushFromFSp 8
  pushFromFSp 4
@@ -4113,8 +4337,8 @@ Z149:
  pushImm 1
  add
  popToSp 8
- jmp Z133
-Z134:
+ jmp Z161
+Z162:
  pushFromFSp 0
  gosub 8, BLADESOFF
  pushImm 222
@@ -4134,7 +4358,7 @@ BULLETS:
  pushImm 2
  sub
  eqz
- jz Z151
+ jz Z179
  pushImm 10
  popToSp 8
  pushImmf 0.6283185
@@ -4145,45 +4369,69 @@ BULLETS:
  pushImm 0
  syscall 1, 87
  drop
- jmp Z152
-Z151:
+ jmp Z180
+Z179:
  pushFromFSp 0
  pushImm 15
  pushImm 1
  pushImm 0
  syscall 1, 87
  drop
-Z152:
-Z153:
+Z180:
+ pushFromFSp 0
+ gosub 32, TODIR
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ memcpyToSp 16, 16
+ pushFromPSp 16
+ pushImmf 1.570796
+ syscall 0, 13
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 32
+ pushFromPSp 32
+ pushImmf 0.258819
+ syscall 0, 36
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 32
+ pushFromPSp 16
+ pushImmf 0.9659258
+ syscall 0, 36
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ memcpyToSp 16, 16
+Z181:
  pushFromFSp 4
  pushFromFSp 8
  sub
  msb
- jz Z154
- pushFromFSp 0
- gosub 20, TODIR
- memcpyToSp 16, 32
- pushFromPSp 32
+ jz Z182
  pushFromFSp 4
  citf
  pushFromFSp 12
  mulf
- syscall 0, 13
- memcpyToSp 16, 48
- pushFromPSp 48
- memcpyToSp 16, 16
+ popToSp 48
  pushFromPSp 16
- pushImmf 0.9659258
- syscall 0, 36
- memcpyToSp 16, 32
  pushFromPSp 32
- memcpyToSp 16, 16
- pushFromPSp 16
+ pushFromFSp 48
+ cos
+ syscall 0, 36
+ memcpyToSp 16, 80
+ pushFromPSp 80
+ syscall 0, 4
+ memcpyToSp 16, 96
+ pushFromPSp 96
+ memcpyToSp 16, 64
+ pushFromPSp 64
  pushImm 4
  add
+ pushFromFSp 48
+ sin
  pushImmf -0.258819
+ mulf
  memcpy 0
- pushFromPSp 16
+ pushFromPSp 64
  pushImm 12
  add
  pushImmf 1
@@ -4194,32 +4442,32 @@ Z153:
  pushImmf 2
  mulf
  addf
- popToSp 32
+ popToSp 80
  pushFromFWp WPHASE
  pushImm 2
  sub
  eqz
- jz Z155
+ jz Z183
  pushImmf 78
  pushFromFSp 4
  citf
  pushImmf 4
  mulf
  addf
- popToSp 32
-Z155:
+ popToSp 80
+Z183:
  pushFromFSp 0
  pushImm 97
- pushFromPSp 16
+ pushFromPSp 64
  pushImmf 30
- pushFromFSp 32
- gosub 20, BULLET
+ pushFromFSp 80
+ gosub 32, BULLET
  pushFromFSp 4
  pushImm 1
  add
  popToSp 4
- jmp Z153
-Z154:
+ jmp Z181
+Z182:
  ret
 BULLET:
  popToSp 36
@@ -4272,7 +4520,7 @@ BULLET:
  pushImm 2
  sub
  eqz
- jz Z157
+ jz Z185
  pushFromFSp 40
  pushImm 132
  add
@@ -4283,8 +4531,8 @@ BULLET:
  add
  pushImm 47
  memcpy 0
- jmp Z158
-Z157:
+ jmp Z186
+Z185:
  pushFromFSp 40
  pushImm 132
  add
@@ -4295,20 +4543,20 @@ Z157:
  add
  pushImm 17
  memcpy 0
-Z158:
+Z186:
  ret
 RINGB_T:
  popToSp 0
  pushFromFSp 0
  gosub 16, L524
  halt
-Z159:
+Z187:
  pushFromFSp 0
  fetchValue 84
  pushImmf 0
  subf
  supzf
- jz Z160
+ jz Z188
  pushFromFSp 0
  pushImm 84
  add
@@ -4318,8 +4566,8 @@ Z159:
  subf
  memcpy 0
  halt
- jmp Z159
-Z160:
+ jmp Z187
+Z188:
  pushFromFSp 0
  pushImm 112
  add
@@ -4354,12 +4602,12 @@ Z160:
  memcpy 0
  pushImmf 15
  popToSp 4
-Z161:
+Z189:
  pushFromFSp 4
  pushImmf 0
  subf
  supzf
- jz Z162
+ jz Z190
  pushFromFSp 0
  pushImm 112
  add
@@ -4373,7 +4621,7 @@ Z161:
  pushFromFSp 0
  fetchValue 64
  gosub 16, ACT
- jz Z163
+ jz Z191
  pushFromFSp 0
  fetchValue 64
  pushFromFSp 0
@@ -4386,14 +4634,14 @@ Z161:
  pushImm 96
  add
  syscall 0, 41
-Z163:
+Z191:
  halt
  pushFromFSp 4
  syscall 0, 3
  subf
  popToSp 4
- jmp Z161
-Z162:
+ jmp Z189
+Z190:
  pushFromFSp 0
  pushImm 64
  add
@@ -4414,13 +4662,13 @@ Z162:
  pushImm 0
  syscall 1, 22
  memcpy 0
-Z165:
+Z193:
  pushFromFSp 0
  fetchValue 144
  pushImmf 0
  subf
  supzf
- jz Z166
+ jz Z194
  pushFromFSp 0
  pushImm 144
  add
@@ -4430,8 +4678,8 @@ Z165:
  subf
  memcpy 0
  halt
- jmp Z165
-Z166:
+ jmp Z193
+Z194:
  pushFromFSp 0
  pushImm 64
  add
@@ -4452,7 +4700,7 @@ RING:
  pushImm 2
  sub
  eqz
- jz Z167
+ jz Z195
  pushImmf 3
  pushImmf 5.99
  syscall 0, 18
@@ -4464,7 +4712,7 @@ RING:
  pushImm 1
  gosub 4, HOLD
  pushImm 1
- jz Z169
+ jz Z197
  pushFromFWp WEFK
  gosub 4, KILL
  popToWp WEFK
@@ -4474,15 +4722,15 @@ RING:
  pushImm 0
  syscall 1, 87
  popToWp WEFK
-Z169:
- jmp Z168
-Z167:
+Z197:
+ jmp Z196
+Z195:
  pushImm 1
- jz Z171
+ jz Z199
  pushFromFSp 0
  gosub 4, BULLETS
-Z171:
-Z168:
+Z199:
+Z196:
  pushFromFSp 0
  pushFromFSp 4
  gosub 4, STRAFE
@@ -4505,12 +4753,12 @@ STRAFE:
  memcpyToSp 16, 16
  pushImmf 0
  popToSp 32
-Z173:
+Z201:
  pushFromFSp 4
  pushImm 0
  sub
  msbi
- jz Z174
+ jz Z202
  pushImm 227
  popToSp 36
  pushImmf 16
@@ -4521,7 +4769,7 @@ Z173:
  pushImm 0
  sub
  eqz
- jz Z175
+ jz Z203
  pushImm 228
  popToSp 36
  pushImmf 8
@@ -4529,19 +4777,19 @@ Z173:
  pushImmf -0.0174533
  popToSp 44
  pushImm 1
- jz Z177
+ jz Z205
  pushFromFWp WPHASE
  pushImm 2
  sub
  eqz
- jz Z177
+ jz Z205
  pushFromFWp WEFK
  gosub 32, STOP
  popToWp WEFK
  pushFromFSp 0
  gosub 32, BULLETS
-Z177:
-Z175:
+Z205:
+Z203:
  pushFromFSp 0
  fetchValue 4
  pushFromFSp 36
@@ -4549,7 +4797,7 @@ Z175:
  syscall 1, 11
  pushImm 1
  eqz
- jz Z179
+ jz Z207
  pushFromFSp 0
  pushImm -1
  pushImm 2100
@@ -4557,7 +4805,7 @@ Z175:
  pushImmf 4
  pushImmf 28
  gosub 32, BLADE
-Z179:
+Z207:
  pushFromFSp 0
  pushFromFSp 36
  syscall 1, 67
@@ -4567,24 +4815,24 @@ Z179:
  addf
  popToSp 48
  halt
-Z181:
+Z209:
  pushFromFSp 48
  pushImmf 0
  subf
  supzf
- jz Z182
+ jz Z210
  pushFromFSp 0
  fetchValue 4
  syscall 1, 15
  pushFromFSp 36
  sub
  eqz
- jz Z182
+ jz Z210
  pushFromFSp 0
  fetchValue 4
  syscall 1, 14
  eqz
- jz Z182
+ jz Z210
  pushFromPSp 16
  pushFromFSp 44
  syscall 0, 3
@@ -4603,18 +4851,18 @@ Z181:
  pushImm 227
  sub
  eqz
- jz Z183
+ jz Z211
  pushFromFSp 32
  syscall 0, 3
  subf
  popToSp 32
  pushImm 1
- jz Z185
+ jz Z213
  pushFromFSp 32
  pushImmf 0
  subf
  infoezf
- jz Z185
+ jz Z213
  pushImmf 10
  popToSp 32
  pushFromFSp 0
@@ -4634,21 +4882,21 @@ Z181:
  pushImmf 0
  pushImmf 78
  gosub 32, BULLET
-Z185:
-Z183:
+Z213:
+Z211:
  halt
  pushFromFSp 48
  syscall 0, 3
  subf
  popToSp 48
- jmp Z181
-Z182:
+ jmp Z209
+Z210:
  pushFromFSp 4
  pushImm 1
  sub
  popToSp 4
- jmp Z173
-Z174:
+ jmp Z201
+Z202:
  ret
 APPROACH:
  popToSp 4
@@ -4662,24 +4910,24 @@ APPROACH:
  addf
  popToSp 8
  halt
-Z187:
+Z215:
  pushFromFSp 8
  pushImmf 0
  subf
  supzf
- jz Z188
+ jz Z216
  pushFromFSp 0
  fetchValue 4
  syscall 1, 15
  pushFromFSp 4
  sub
  eqz
- jz Z188
+ jz Z216
  pushFromFSp 0
  fetchValue 4
  syscall 1, 14
  eqz
- jz Z188
+ jz Z216
  pushFromFSp 0
  gosub 16, FACE
  pushFromFSp 0
@@ -4687,7 +4935,7 @@ Z187:
  pushImmf 400
  subf
  supzf
- jz Z189
+ jz Z217
  pushFromFSp 0
  gosub 16, TODIR
  memcpyToSp 16, 32
@@ -4697,14 +4945,14 @@ Z187:
  pushFromPSp 16
  pushImmf 10
  syscall 1, 111
-Z189:
+Z217:
  halt
  pushFromFSp 8
  syscall 0, 3
  subf
  popToSp 8
- jmp Z187
-Z188:
+ jmp Z215
+Z216:
  ret
 BEAM:
  popToSp 4
@@ -4801,7 +5049,7 @@ BEAMDIR:
  pushImmf 0
  subf
  infoezf
- jz Z191
+ jz Z219
  pushFromFSp 0
  pushImm 84
  add
@@ -4823,7 +5071,7 @@ BEAMDIR:
  pushImmf 50
  syscall 0, 18
  memcpy 0
-Z191:
+Z219:
  pushFromFSp 0
  syscall 2, 23
  syscall 1, 120
@@ -4897,7 +5145,7 @@ Z191:
  pushImmf 0.03
  subf
  supzf
- jz Z193
+ jz Z221
  pushFromPSp 32
  pushImmf 0.03
  pushFromFSp 48
@@ -4906,7 +5154,7 @@ Z191:
  memcpyToSp 16, 64
  pushFromPSp 64
  memcpyToSp 16, 32
-Z193:
+Z221:
  pushFromFSp 0
  pushImm 144
  add
@@ -4929,25 +5177,25 @@ Z193:
  pushImmf 0.5
  subf
  supzf
- jz Z195
+ jz Z223
  pushFromPSp 64
  pushImm 4
  add
  pushImmf 0.5
  memcpy 0
-Z195:
+Z223:
  pushFromPSp 64
  fetchValue 4
  pushImmf -0.5
  subf
  infzf
- jz Z197
+ jz Z225
  pushFromPSp 64
  pushImm 4
  add
  pushImmf -0.5
  memcpy 0
-Z197:
+Z225:
  pushFromPSp 64
  syscall 0, 7
  drop
@@ -4976,7 +5224,7 @@ BEAMHIT:
  pushImmf 0.05
  subf
  supzf
- jz Z199
+ jz Z227
  pushFromPSp 16
  fetchValue 4
  pushFromFSp 0
@@ -4990,16 +5238,16 @@ BEAMHIT:
  pushFromFSp 32
  subf
  infzf
- jz Z201
+ jz Z229
  pushFromFSp 36
  popToSp 32
-Z201:
-Z199:
+Z229:
+Z227:
  pushFromFSp 32
  pushImmf 1000
  subf
  infzf
- jz Z203
+ jz Z231
  pushFromFSp 0
  pushImm 112
  add
@@ -5022,13 +5270,13 @@ Z199:
  pushFromFSp 0
  fetchValue 132
  gosub 24, ACT
- jz Z205
+ jz Z233
  pushFromFSp 0
  fetchValue 132
  pushFromPSp 16
  syscall 0, 38
- jmp Z206
-Z205:
+ jmp Z234
+Z233:
  pushFromFSp 0
  pushImm 132
  add
@@ -5046,9 +5294,9 @@ Z205:
  pushImm 0
  syscall 1, 22
  memcpy 0
-Z206:
- jmp Z204
-Z203:
+Z234:
+ jmp Z232
+Z231:
  pushFromFSp 0
  pushImm 132
  add
@@ -5056,7 +5304,7 @@ Z203:
  fetchValue 132
  gosub 24, STOP
  memcpy 0
-Z204:
+Z232:
  pushFromFSp 0
  syscall 2, 23
  syscall 1, 120
@@ -5101,18 +5349,18 @@ Z204:
  pushFromFSp 32
  subf
  supzf
- jz Z207
+ jz Z235
  pushFromFSp 32
  popToSp 36
-Z207:
+Z235:
  pushFromFSp 36
  pushImmf 0
  subf
  infzf
- jz Z209
+ jz Z237
  pushImmf 0
  popToSp 36
-Z209:
+Z237:
  pushFromFSp 0
  pushImm 112
  add
@@ -5145,17 +5393,17 @@ Z209:
  pushImmf 0
  subf
  infoezf
- jz Z211
+ jz Z239
  pushFromFSp 0
  fetchValue 68
  pushImm 0
  sub
  neqz
- jz Z213
+ jz Z241
  pushFromFSp 0
  fetchValue 68
  syscall 2, 13
-Z213:
+Z241:
  pushFromFSp 0
  pushImm 68
  add
@@ -5177,7 +5425,7 @@ Z213:
  add
  pushImmf 30
  memcpy 0
-Z211:
+Z239:
  pushFromFSp 0
  fetchValue 68
  pushFromPSp 16
@@ -5188,25 +5436,39 @@ BEAM_T:
  pushFromFSp 0
  gosub 16, L524
  halt
-Z215:
+Z243:
  pushFromFSp 0
  fetchValue 4
  syscall 1, 15
  pushImm 237
  sub
  eqz
- jz Z216
+ jz Z244
  halt
- jmp Z215
-Z216:
-Z217:
+ jmp Z243
+Z244:
+ pushImmf 8
+ popToSp 4
+Z245:
+ pushFromFSp 4
+ pushImmf 0
+ subf
+ supzf
+ jz Z246
+ pushFromFSp 4
+ syscall 0, 3
+ subf
+ popToSp 4
  pushFromFSp 0
  fetchValue 4
  syscall 1, 15
  pushImm 238
  sub
  eqz
- jz Z218
+ jz Z247
+ pushImmf 8
+ popToSp 4
+Z247:
  pushFromFSp 0
  pushImm 112
  add
@@ -5240,7 +5502,7 @@ Z217:
  pushImmf 0
  subf
  infoezf
- jz Z219
+ jz Z249
  pushFromFSp 0
  pushImm 160
  add
@@ -5253,12 +5515,12 @@ Z217:
  fetchValue 64
  gosub 16, STOP
  memcpy 0
-Z219:
+Z249:
  pushFromFSp 0
  fetchValue 64
  gosub 16, ACT
  eqz
- jz Z221
+ jz Z251
  pushFromFSp 0
  pushImm 64
  add
@@ -5278,13 +5540,13 @@ Z219:
  pushImm 0
  syscall 1, 22
  memcpy 0
-Z221:
+Z251:
  pushFromFSp 0
  fetchValue 64
  pushImm 0
  sub
  neqz
- jz Z223
+ jz Z253
  pushFromFSp 0
  fetchValue 64
  pushFromFSp 0
@@ -5297,12 +5559,12 @@ Z221:
  pushImm 96
  add
  syscall 0, 41
-Z223:
+Z253:
  pushFromFSp 0
  gosub 16, BEAMHIT
  halt
- jmp Z217
-Z218:
+ jmp Z245
+Z246:
  pushFromFSp 0
  pushImm 132
  add
@@ -5333,7 +5595,7 @@ LASER:
  pushImmf 8
  syscall 1, 12
  pushImm 1
- jz Z225
+ jz Z255
  pushFromFSp 0
  pushImm 26
  pushImm 1
@@ -5361,12 +5623,12 @@ LASER:
  pushFromFSp 0
  pushImmf -1.0472
  gosub 4, BEAM
-Z225:
+Z255:
  pushFromFSp 0
  pushImm 237
  gosub 4, APPROACH
  pushImm 1
- jz Z227
+ jz Z257
  pushFromFSp 0
  pushImm 0
  gosub 4, SWORDS
@@ -5376,15 +5638,15 @@ Z225:
  pushImm 0
  syscall 1, 87
  popToWp WEFE
-Z227:
+Z257:
  pushImm 10
  popToSp 4
-Z229:
+Z259:
  pushImm 0
  pushFromFSp 4
  sub
  msb
- jz Z230
+ jz Z260
  pushFromFSp 0
  fetchValue 4
  pushImm 238
@@ -5392,7 +5654,7 @@ Z229:
  syscall 1, 11
  pushImm 1
  eqz
- jz Z231
+ jz Z261
  pushFromFSp 0
  pushImm -1
  pushImm 2102
@@ -5400,7 +5662,7 @@ Z229:
  pushImmf 14
  pushImmf 24
  gosub 4, BLADE
-Z231:
+Z261:
  pushFromFSp 0
  pushImm 238
  gosub 4, APPROACH
@@ -5408,8 +5670,8 @@ Z231:
  pushImm 1
  sub
  popToSp 4
- jmp Z229
-Z230:
+ jmp Z259
+Z260:
  pushFromFSp 0
  pushImm 1
  gosub 4, SWORDS
@@ -5472,13 +5734,13 @@ THROWN_T:
  pushFromFSp 0
  gosub 4, L524
  halt
-Z233:
+Z263:
  pushFromFSp 0
  fetchValue 84
  pushImmf 0
  subf
  supzf
- jz Z234
+ jz Z264
  pushFromFSp 0
  pushImm 84
  add
@@ -5495,13 +5757,13 @@ Z233:
  fetchValue 92
  sub
  neqz
- jz Z235
+ jz Z265
  pushFromFSp 0
  gosub 4, L1153
  ret
-Z235:
- jmp Z233
-Z234:
+Z265:
+ jmp Z263
+Z264:
  pushFromFSp 0
  gosub 4, AIMTHROW
  pushFromFSp 0
@@ -5641,32 +5903,32 @@ THROW:
  pushImmf 500
  subf
  supoezf
- jz Z237
+ jz Z267
  pushFromFSp 4
  pushImmf 900
  subf
  infzf
- jz Z237
+ jz Z267
  pushImmf 600
  popToSp 8
  pushImmf 15
  popToSp 12
-Z237:
+Z267:
  pushFromFSp 4
  pushImmf 900
  subf
  supoezf
- jz Z239
+ jz Z269
  pushFromFSp 4
  pushImmf 1200
  subf
  infzf
- jz Z239
+ jz Z269
  pushImmf 900
  popToSp 8
  pushImmf 10
  popToSp 12
-Z239:
+Z269:
  pushFromFSp 0
  gosub 16, TODIR
  memcpyToSp 16, 32
@@ -5681,7 +5943,7 @@ Z239:
  pushImmf 4
  syscall 1, 12
  pushImm 1
- jz Z241
+ jz Z271
  pushFromFSp 0
  pushImm 20
  pushImm 1
@@ -5708,15 +5970,15 @@ Z239:
  pushFromFSp 8
  pushImmf -1
  gosub 16, THROWN
- jmp Z242
-Z241:
+ jmp Z272
+Z271:
  pushFromFSp 0
  pushImm 2100
  pushImmf 80
  pushImmf 10
  pushImmf 18
  gosub 16, BLADES
-Z242:
+Z272:
  pushFromFSp 0
  pushImm 229
  pushImm 0
@@ -5744,7 +6006,7 @@ STANCE:
  pushImmf 18
  gosub 8, MSE
  pushImm 1
- jz Z243
+ jz Z273
  pushFromFSp 0
  gosub 8, BLADESOFF
  pushFromFSp 0
@@ -5756,7 +6018,7 @@ STANCE:
  pushImm 0
  syscall 1, 87
  popToWp WEFJ
-Z243:
+Z273:
  pushFromFSp 0
  pushImm -1
  pushImm 2105
@@ -5789,12 +6051,12 @@ Z243:
  pushImmf 0
  pushImmf 80
  gosub 8, BLADE
-Z245:
+Z275:
  pushFromFSp 8
  pushImmf 0
  subf
  supzf
- jz Z246
+ jz Z276
  pushFromFSp 0
  gosub 8, FACE
  halt
@@ -5804,9 +6066,9 @@ Z245:
  popToSp 8
  pushFromFSp 0
  gosub 8, GRAV
- jz Z247
+ jz Z277
  ret
-Z247:
+Z277:
  pushFromFSp 0
  syscall 1, 84
  pushImm 0
@@ -5814,13 +6076,13 @@ Z247:
  pushFromFSp 4
  sub
  msb
- jz Z249
+ jz Z279
  pushFromFSp 0
  gosub 8, LUNGE
  ret
-Z249:
- jmp Z245
-Z246:
+Z279:
+ jmp Z275
+Z276:
  pushFromFSp 0
  fetchValue 4
  pushImm 212
@@ -5831,7 +6093,7 @@ Z246:
  pushImmf 14
  gosub 8, MSE
  pushImm 1
- jz Z251
+ jz Z281
  pushFromFSp 0
  gosub 8, BLADESOFF
  pushFromFSp 0
@@ -5846,7 +6108,7 @@ Z246:
  pushImm 0
  syscall 1, 87
  drop
-Z251:
+Z281:
  pushFromFSp 0
  pushImm 212
  pushImm 0
@@ -5906,7 +6168,7 @@ TETHER_T:
  pushImm 0
  syscall 1, 22
  memcpy 0
-Z253:
+Z283:
  pushFromFSp 0
  fetchValue 4
  syscall 1, 15
@@ -5914,11 +6176,11 @@ Z253:
  fetchValue 92
  sub
  eqz
- jz Z254
+ jz Z284
  pushFromFSp 0
  fetchValue 64
  gosub 28, ACT
- jz Z254
+ jz Z284
  pushFromFSp 0
  pushImm 168
  pushImmf 0
@@ -5988,8 +6250,8 @@ Z253:
  pushFromPSp 48
  syscall 0, 41
  halt
- jmp Z253
-Z254:
+ jmp Z283
+Z284:
  pushFromFSp 0
  pushImm 64
  add
@@ -6048,13 +6310,13 @@ ORB_T:
  pushFromFSp 0
  gosub 32, L524
  halt
-Z255:
+Z285:
  pushFromFSp 0
  fetchValue 84
  pushImmf 0
  subf
  supzf
- jz Z256
+ jz Z286
  pushFromFSp 0
  fetchValue 4
  syscall 1, 15
@@ -6062,7 +6324,7 @@ Z255:
  fetchValue 92
  sub
  eqz
- jz Z256
+ jz Z286
  pushFromFSp 0
  pushImm 84
  add
@@ -6072,9 +6334,9 @@ Z255:
  subf
  memcpy 0
  halt
- jmp Z255
-Z256:
-Z257:
+ jmp Z285
+Z286:
+Z287:
  pushFromFSp 0
  fetchValue 4
  syscall 1, 15
@@ -6082,12 +6344,12 @@ Z257:
  fetchValue 92
  sub
  eqz
- jz Z258
+ jz Z288
  pushFromFSp 0
  fetchValue 64
  gosub 32, ACT
  eqz
- jz Z259
+ jz Z289
  pushFromFSp 0
  pushImm 88
  add
@@ -6114,7 +6376,7 @@ Z257:
  pushImm 0
  syscall 1, 22
  memcpy 0
-Z259:
+Z289:
  pushFromFSp 0
  pushImm 168
  pushImmf 0
@@ -6190,12 +6452,12 @@ Z259:
  pushImm 0
  sub
  neqz
- jz Z261
+ jz Z291
  pushFromFSp 0
  fetchValue 64
  pushFromPSp 32
  syscall 0, 38
-Z261:
+Z291:
  pushFromFSp 0
  pushImm 88
  add
@@ -6211,16 +6473,16 @@ Z261:
  pushImmf 1
  subf
  supoezf
- jz Z263
+ jz Z293
  pushFromFSp 0
  pushImm 88
  add
  pushImmf 0
  memcpy 0
-Z263:
+Z293:
  halt
- jmp Z257
-Z258:
+ jmp Z287
+Z288:
  pushFromFSp 0
  pushImm 64
  add
@@ -6240,12 +6502,12 @@ GRAB:
  pushImmf 1200
  subf
  supzf
- jz Z265
+ jz Z295
  pushFromFSp 0
  pushImm 0
  pushImmf 35
  gosub 24, GLIDE
-Z265:
+Z295:
  pushImm 0
  popToWp WGRAB
  pushFromFSp 0
@@ -6254,7 +6516,7 @@ Z265:
  pushImmf 8
  syscall 1, 12
  pushImm 1
- jz Z267
+ jz Z297
  pushFromFSp 0
  syscall 1, 147
  memcpyToSp 16, 32
@@ -6303,14 +6565,14 @@ Z265:
  pushImm 0
  syscall 1, 87
  popToWp WEFK
- jmp Z268
-Z267:
+ jmp Z298
+Z297:
  pushFromFSp 0
  gosub 24, FLATDIST
  pushImmf 300
  subf
  infzf
- jz Z269
+ jz Z299
  pushFromFSp 0
  pushImm -1
  pushImm 2104
@@ -6318,22 +6580,22 @@ Z267:
  pushImmf 8
  pushImmf 12
  gosub 24, BLADE
-Z269:
-Z268:
+Z299:
+Z298:
  pushFromFSp 0
  pushImm 230
  pushImm 1
  gosub 24, FINISH
  pushImm 1
- jz Z271
+ jz Z301
  pushFromFWp WGRAB
  eqz
- jz Z271
+ jz Z301
  pushImmf 14
  gosub 24, WAIT
-Z271:
+Z301:
  pushFromFWp WGRAB
- jz Z273
+ jz Z303
  pushFromFSp 0
  fetchValue 4
  pushImm 231
@@ -6362,12 +6624,39 @@ Z271:
  add
  syscall 1, 3
  memcpy 0
- pushFromPSp 48
- pushImm HOOKED
  pushFromFSp 0
- syscall 1, 112
+ pushFromPSp 48
+ pushImm 252
+ pushImmf 0
+ syscall 1, 29
+ drop
+ pushFromPSp 48
+ syscall 1, 74
+ pushFromPSp 48
+ pushFromPSp 48
+ syscall 1, 147
+ memcpyToSp 16, 64
+ pushFromPSp 64
+ syscall 1, 153
+ pushFromPSp 48
+ fetchValue 4
+ pushImm 0
+ pushImmf 0
+ syscall 1, 13
+ pushFromFWp WSEAL
+ eqz
+ jz Z305
  pushImm 1
- jz Z275
+ popToWp WSEAL
+ pushFromFSp 0
+ pushImm SEAL_T
+ pushImm 0
+ pushImmf 0
+ gosub 24, NEWB
+ drop
+Z305:
+ pushImm 1
+ jz Z307
  pushFromFSp 0
  gosub 24, TETHER
  pushFromFSp 0
@@ -6379,7 +6668,7 @@ Z271:
  pushFromFSp 0
  pushImmf 60
  gosub 24, ORB
-Z275:
+Z307:
  pushFromFSp 0
  pushImm 2100
  pushImmf 90
@@ -6395,19 +6684,19 @@ Z275:
  pushImmf 240
  popToSp 64
  halt
-Z277:
+Z309:
  pushFromFSp 64
  pushImmf 0
  subf
  supzf
- jz Z278
+ jz Z310
  pushFromFWp WGRAB
- jz Z278
+ jz Z310
  pushFromFSp 0
  fetchValue 4
  syscall 1, 14
  eqz
- jz Z278
+ jz Z310
  pushFromFSp 0
  gosub 24, FACE
  halt
@@ -6415,54 +6704,54 @@ Z277:
  syscall 0, 3
  subf
  popToSp 64
- jmp Z277
-Z278:
+ jmp Z309
+Z310:
  pushImm 1
- jz Z279
+ jz Z311
  pushFromFWp WEFK
  gosub 24, STOP
  popToWp WEFK
-Z279:
+Z311:
  pushImm 0
  popToWp WRESTM
  pushImm 30
  popToWp WRESTT
  pushFromFWp WGRAB
  eqz
- jz Z281
+ jz Z313
  pushImm 232
  popToWp WRESTM
  pushImm 45
  popToWp WRESTT
-Z281:
- jmp Z274
-Z273:
+Z313:
+ jmp Z304
+Z303:
  pushImm 1
- jz Z283
+ jz Z315
  pushFromFWp WEFK
  gosub 24, STOP
  popToWp WEFK
-Z283:
+Z315:
  pushFromFWp WPHASE
  pushImm 1
  sub
  eqz
- jz Z285
+ jz Z317
  pushFromFWp WCOUNT
  pushImm 2
  add
  popToWp WCOUNT
-Z285:
+Z317:
  pushImm 232
  popToWp WRESTM
  pushImm 30
  popToWp WRESTT
-Z274:
+Z304:
  ret
 HELD_T:
  popToSp 0
  pushFromFSp 0
- gosub 24, L524
+ gosub 40, L524
  halt
  pushImmf 0
  popToSp 32
@@ -6486,8 +6775,6 @@ HELD_T:
  popToSp 32
  pushImmf 0
  popToSp 36
- pushImmf 8
- popToSp 40
  pushFromPSp 16
  syscall 1, 147
  memcpyToSp 16, 64
@@ -6513,92 +6800,95 @@ HELD_T:
  pushImm 0
  syscall 1, 22
  memcpy 0
-Z287:
+Z319:
  pushFromFSp 0
  fetchValue 4
  syscall 1, 15
  pushImm 231
  sub
  eqz
- jz Z288
+ jz Z320
  pushFromFSp 36
- pushImmf 146
+ pushImmf 144
  subf
  infzf
- jz Z288
+ jz Z320
  pushFromFWp WGRAB
- jz Z288
+ jz Z320
+ pushFromFSp 0
+ syscall 1, 147
+ memcpyToSp 16, 80
+ pushFromPSp 80
+ pushFromFSp 0
+ gosub 40, TODIR
+ memcpyToSp 16, 96
+ pushFromPSp 96
+ pushImmf 190
+ syscall 0, 36
+ memcpyToSp 16, 112
+ pushFromPSp 112
+ syscall 0, 4
+ memcpyToSp 16, 128
+ pushFromPSp 128
+ memcpyToSp 16, 64
  pushFromPSp 16
  syscall 1, 147
- memcpyToSp 16, 64
- pushFromPSp 64
+ memcpyToSp 16, 80
+ pushFromPSp 80
  memcpyToSp 16, 48
+ pushFromPSp 48
+ pushFromPSp 64
+ pushFromPSp 48
+ syscall 0, 5
+ memcpyToSp 16, 80
+ pushFromPSp 80
+ pushImmf 0.15
+ syscall 0, 36
+ memcpyToSp 16, 96
+ pushFromPSp 96
+ syscall 0, 4
+ memcpyToSp 16, 112
+ pushFromPSp 112
+ memcpyToSp 16, 48
+ pushFromPSp 48
+ pushImm 12
+ add
+ pushImmf 1
+ memcpy 0
+ pushFromPSp 16
+ pushFromPSp 48
+ syscall 1, 148
+ pushFromPSp 48
+ pushImm 4
+ add
+ pushFromPSp 48
+ fetchValue 4
+ pushImmf 100
+ pushFromFSp 36
+ pushImmf 0.0218
+ mulf
+ sin
+ mulf
+ subf
+ memcpy 0
  pushFromFSp 0
  fetchValue 64
- gosub 24, ACT
- jz Z289
+ gosub 40, ACT
+ jz Z321
  pushFromFSp 0
  fetchValue 64
  pushFromPSp 48
  syscall 0, 38
-Z289:
+Z321:
  pushFromFSp 0
  fetchValue 132
- gosub 24, ACT
- jz Z291
+ gosub 40, ACT
+ jz Z323
  pushFromFSp 0
  fetchValue 132
  pushFromPSp 48
  syscall 0, 38
-Z291:
- pushFromFSp 40
- syscall 0, 3
- subf
- popToSp 40
- pushFromFSp 40
- pushImmf 0
- subf
- infoezf
- jz Z293
- pushImmf 8
- popToSp 40
- pushImm 1
- pushFromPSp 16
- syscall 1, 84
- pushImm 0
- syscall 1, 228
- sub
- msb
- jz Z295
- pushFromPSp 16
- pushImm -1
- pushImm 0
- pushImm 0
- syscall 1, 155
- drop
-Z295:
-Z293:
- pushFromFWp WWRONG
- jz Z297
- pushImm 0
- popToWp WWRONG
- pushFromFSp 0
- pushImm 2106
- pushImm -1
- pushImm 0
- syscall 2, 10
- popToSp 64
- pushFromFSp 64
- pushFromPSp 48
- syscall 2, 12
- pushFromFSp 64
- pushFromPSp 16
- pushImm 0
- pushImm 0
- syscall 2, 17
- pushFromFSp 64
- syscall 2, 13
-Z297:
+Z323:
  pushFromFSp 0
  syscall 1, 84
  pushImm 0
@@ -6606,176 +6896,203 @@ Z297:
  pushFromFSp 32
  sub
  msb
- jz Z299
+ jz Z325
  pushImm 0
  popToWp WGRAB
-Z299:
+Z325:
  halt
  pushFromFSp 36
  syscall 0, 3
  addf
  popToSp 36
- jmp Z287
-Z288:
+ jmp Z319
+Z320:
+ pushFromFSp 36
+ pushImmf 144
+ subf
+ infzf
+ jz Z327
+ pushFromPSp 16
+ fetchValue 4
+ pushImm 0
+ pushImmf 4
+ syscall 1, 11
+ pushFromPSp 16
+ syscall 1, 74
+Z327:
  pushFromFSp 0
  pushImm 64
  add
  pushFromFSp 0
  fetchValue 64
- gosub 24, STOP
+ gosub 40, STOP
  memcpy 0
  pushFromFSp 0
  pushImm 132
  add
  pushFromFSp 0
  fetchValue 132
- gosub 24, STOP
+ gosub 40, STOP
  memcpy 0
  pushFromFSp 0
- gosub 24, L1153
+ gosub 40, L1153
  ret
-HOOKED:
- popToSp 4
+SEAL_T:
  popToSp 0
  pushFromFSp 0
- syscall 1, 74
- pushFromFSp 0
- fetchValue 4
- pushImm 10
- pushImmf 4
- syscall 1, 12
+ gosub 24, L524
+ halt
  pushImmf 0
- popToSp 8
+ popToSp 32
+ pushImmf 0
+ popToSp 36
+ pushImmf 0
+ popToSp 40
+ pushImmf 0
+ popToSp 44
+ pushFromPSp 32
+ memcpyToSp 16, 16
+ pushFromPSp 16
+ pushImm 4
+ add
+ syscall 1, 3
+ memcpy 0
+ pushImmf 0
+ popToSp 32
+ pushImmf 40
+ popToSp 36
  pushImmf 24
- popToSp 12
- pushImmf 24
- popToSp 16
+ popToSp 40
  pushImm -1
- popToSp 20
-Z301:
- pushFromFSp 8
- pushImmf 146
+ popToSp 44
+ pushImmf 8
+ popToSp 48
+Z329:
+ pushFromFSp 32
+ pushImmf 1200
  subf
  infzf
- jz Z302
- pushFromFWp WGRAB
- jz Z302
- pushFromFSp 4
- fetchValue 4
- syscall 1, 15
- pushImm 231
+ jz Z330
+ pushFromFWp WSEAL
+ jz Z330
+ pushImm 0
+ pushFromFSp 0
+ syscall 1, 84
+ pushImm 0
+ syscall 1, 228
  sub
- eqz
- jz Z302
- pushFromFSp 4
- syscall 1, 147
- memcpyToSp 16, 48
- pushFromPSp 48
- pushFromFSp 4
- gosub 32, TODIR
- memcpyToSp 16, 64
- pushFromPSp 64
- pushImmf 190
- syscall 0, 36
- memcpyToSp 16, 80
- pushFromPSp 80
- syscall 0, 4
- memcpyToSp 16, 96
- pushFromPSp 96
- memcpyToSp 16, 32
- pushFromFSp 0
- syscall 1, 147
- memcpyToSp 16, 64
- pushFromPSp 64
- memcpyToSp 16, 48
- pushFromPSp 48
- pushFromPSp 32
- pushFromPSp 48
- syscall 0, 5
- memcpyToSp 16, 64
- pushFromPSp 64
- pushImmf 0.15
- syscall 0, 36
- memcpyToSp 16, 80
- pushFromPSp 80
- syscall 0, 4
- memcpyToSp 16, 96
- pushFromPSp 96
- memcpyToSp 16, 48
- pushFromPSp 48
- pushImm 12
- add
- pushImmf 1
- memcpy 0
- pushFromFSp 0
- pushFromPSp 48
- syscall 1, 148
- pushFromFSp 0
- fetchValue 4
- syscall 1, 15
- pushImm 10
- sub
- neqz
- jz Z306
- jmp Z305
-Z306:
- pushFromFSp 0
- fetchValue 4
- syscall 1, 14
- jz Z303
-Z305:
- pushFromFSp 0
- fetchValue 4
- pushImm 10
- pushImmf 4
- syscall 1, 12
-Z303:
- pushFromFSp 12
+ msb
+ jz Z330
+ pushFromFSp 36
  syscall 0, 3
  subf
- popToSp 12
- pushFromFSp 12
+ popToSp 36
+ pushFromFSp 36
  pushImmf 0
  subf
  infoezf
- jz Z307
- pushFromFSp 16
+ jz Z331
+ pushFromFSp 40
+ pushImmf 90
+ subf
+ infzf
+ jz Z333
+ pushFromFSp 40
  pushImmf 6
  addf
- popToSp 16
- pushFromFSp 16
- popToSp 12
- pushFromFSp 20
+ popToSp 40
+Z333:
+ pushFromFSp 40
+ popToSp 36
+ pushFromFSp 44
  pushImm 1
  add
  pushImmf 2.99
  syscall 0, 17
  cfti
  add
- popToSp 20
+ popToSp 44
  pushImm 3
- pushFromFSp 20
+ pushFromFSp 44
  sub
  msb
- jz Z309
- pushFromFSp 20
+ jz Z335
+ pushFromFSp 44
  pushImm 4
  sub
- popToSp 20
-Z309:
-Z307:
- pushFromFSp 4
- pushFromFSp 20
- gosub 32, SEAL
+ popToSp 44
+Z335:
+Z331:
+ pushFromFSp 0
+ pushFromFSp 44
+ gosub 24, SEAL
+ pushFromFSp 48
+ syscall 0, 3
+ subf
+ popToSp 48
+ pushFromFSp 48
+ pushImmf 0
+ subf
+ infoezf
+ jz Z337
+ pushImmf 20
+ popToSp 48
+ pushFromFWp WGRAB
+ jz Z339
+ pushImmf 8
+ popToSp 48
+Z339:
+ pushImm 1
+ pushFromPSp 16
+ syscall 1, 84
+ pushImm 0
+ syscall 1, 228
+ sub
+ msb
+ jz Z341
+ pushFromPSp 16
+ pushImm -1
+ pushImm 0
+ pushImm 0
+ syscall 1, 155
+ drop
+Z341:
+Z337:
+ pushFromFWp WWRONG
+ jz Z343
+ pushImm 0
+ popToWp WWRONG
+ pushFromFSp 0
+ pushImm 2106
+ pushImm -1
+ pushImm 0
+ syscall 2, 10
+ popToSp 52
+ pushFromFSp 52
+ pushFromPSp 16
+ syscall 1, 147
+ memcpyToSp 16, 64
+ pushFromPSp 64
+ syscall 2, 12
+ pushFromFSp 52
+ pushFromPSp 16
+ pushImm 0
+ pushImm 0
+ syscall 2, 17
+ pushFromFSp 52
+ syscall 2, 13
+Z343:
  halt
- pushFromFSp 8
+ pushFromFSp 32
  syscall 0, 3
  addf
- popToSp 8
- jmp Z301
-Z302:
+ popToSp 32
+ jmp Z329
+Z330:
+ pushImm 0
+ popToWp WSEAL
  pushFromFSp 0
- syscall 1, 74
+ gosub 24, L1153
  ret
 SEAL:
  popToSp 4
@@ -6784,64 +7101,64 @@ SEAL:
  pushImm 0
  sub
  msb
- jz Z311
+ jz Z345
  pushImm 103
  pushImm 103
  pushImm 103
  pushImm 103
  pushFromFSp 0
  syscall 1, 237
- jmp Z312
-Z311:
+ jmp Z346
+Z345:
  pushFromFSp 4
  pushImm 0
  sub
  eqz
- jz Z313
+ jz Z347
  pushImm 723
  pushImm 722
  pushImm 722
  pushImm 722
  pushFromFSp 0
  syscall 1, 237
- jmp Z314
-Z313:
+ jmp Z348
+Z347:
  pushFromFSp 4
  pushImm 1
  sub
  eqz
- jz Z315
+ jz Z349
  pushImm 722
  pushImm 723
  pushImm 722
  pushImm 722
  pushFromFSp 0
  syscall 1, 237
- jmp Z316
-Z315:
+ jmp Z350
+Z349:
  pushFromFSp 4
  pushImm 2
  sub
  eqz
- jz Z317
+ jz Z351
  pushImm 722
  pushImm 722
  pushImm 723
  pushImm 722
  pushFromFSp 0
  syscall 1, 237
- jmp Z318
-Z317:
+ jmp Z352
+Z351:
  pushImm 722
  pushImm 722
  pushImm 722
  pushImm 723
  pushFromFSp 0
  syscall 1, 237
-Z318:
-Z316:
-Z314:
-Z312:
+Z352:
+Z350:
+Z348:
+Z346:
  ret
 DECIDE:
  popToSp 0
@@ -6858,21 +7175,23 @@ DECIDE:
  pushImm 0
  syscall 1, 230
  popToSp 16
+ pushImm 0
+ popToWp WHITN
  pushFromFSp 12
  pushImm 0
  sub
  eqz
- jz Z319
+ jz Z353
  pushFromFWp WPHASE
  pushImm 0
  sub
  eqz
- jz Z321
+ jz Z355
  pushFromFSp 16
  pushImmf 0.7
  subf
  infzf
- jz Z321
+ jz Z355
  pushImm 1
  popToWp WPHASE
  pushImm 0
@@ -6883,23 +7202,23 @@ DECIDE:
  pushImmf 600
  subf
  supzf
- jz Z323
+ jz Z357
  pushFromFSp 0
  pushFromPAi TX_warp
  syscall 1, 8
-Z323:
+Z357:
  ret
-Z321:
+Z355:
  pushFromFWp WPHASE
  pushImm 1
  sub
  eqz
- jz Z325
+ jz Z359
  pushFromFSp 16
  pushImmf 0.3
  subf
  infzf
- jz Z325
+ jz Z359
  pushImm 2
  popToWp WPHASE
  pushImm 0
@@ -6910,26 +7229,26 @@ Z321:
  pushFromPAi TX_atk_laser
  syscall 1, 8
  ret
-Z325:
+Z359:
  pushFromFWp WPHASE
  pushImm 0
  sub
  eqz
- jz Z327
+ jz Z361
  pushImm 1
  popToSp 12
- jmp Z328
-Z327:
+ jmp Z362
+Z361:
  pushFromFWp WPHASE
  pushImm 1
  sub
  eqz
- jz Z329
+ jz Z363
  pushImm 4
  pushFromFWp WCOUNT
  sub
  msb
- jz Z331
+ jz Z365
  pushImm 0
  popToWp WCOUNT
  pushImm 50
@@ -6938,37 +7257,37 @@ Z327:
  pushImmf 1200
  subf
  supzf
- jz Z333
+ jz Z367
  pushFromFSp 0
  pushFromPAi TX_warp
  syscall 1, 8
-Z333:
+Z367:
  ret
-Z331:
+Z365:
  pushFromFWp WCOUNT
  pushImm 1
  add
  popToWp WCOUNT
  pushImm 20
  popToSp 12
- jmp Z330
-Z329:
+ jmp Z364
+Z363:
  pushFromFWp WCOUNT
  pushImm 0
  sub
  eqz
- jz Z335
+ jz Z369
  pushImm 1
  popToWp WCOUNT
  pushImm 50
  popToWp WSTEP
  ret
-Z335:
+Z369:
  pushImm 2
  pushFromFWp WCOUNT
  sub
  msb
- jz Z337
+ jz Z371
  pushImm 0
  popToWp WCOUNT
  pushImm 40
@@ -6977,398 +7296,209 @@ Z335:
  pushImmf 0.7
  subf
  infzf
- jz Z339
+ jz Z373
  pushFromFSp 0
  pushFromPAi TX_atk_grab
  syscall 1, 8
-Z339:
+Z373:
  ret
-Z337:
+Z371:
  pushFromFWp WCOUNT
  pushImm 1
  add
  popToWp WCOUNT
  pushImm 20
  popToSp 12
-Z330:
-Z328:
-Z319:
+Z364:
+Z362:
+Z353:
  pushFromFSp 12
  pushImm 1
  sub
  eqz
- jz Z341
+ jz Z375
  pushImm 5
  popToWp WSTEP
  pushFromFSp 8
  pushImmf 350
  subf
  infzf
- jz Z343
- pushFromFSp 4
- pushImmf 0.6
- subf
- infzf
- jz Z345
- pushFromFSp 0
- pushFromPAi TX_stance
- syscall 1, 8
- jmp Z346
-Z345:
- pushFromFSp 4
- pushImmf 0.75
- subf
- infzf
- jz Z347
- pushFromFSp 0
- pushFromPAi TX_atk_lunge
- syscall 1, 8
- jmp Z348
-Z347:
- pushFromFSp 0
- pushFromPAi TX_atk_blades
- syscall 1, 8
-Z348:
-Z346:
- jmp Z344
-Z343:
- pushFromFSp 8
- pushImmf 600
- subf
- infzf
- jz Z349
- pushFromFSp 4
- pushImmf 0.45
- subf
- infzf
- jz Z351
- pushFromFSp 0
- pushFromPAi TX_atk_lunge
- syscall 1, 8
- jmp Z352
-Z351:
- pushFromFSp 0
- pushFromPAi TX_atk_blades
- syscall 1, 8
-Z352:
- jmp Z350
-Z349:
- pushImm 3
- popToWp WSTEP
- pushFromFSp 4
- pushImmf 0.3
- subf
- infzf
- jz Z353
- pushImm 2
- popToWp WSTEP
- pushFromFSp 0
- pushFromPAi TX_warp
- syscall 1, 8
-Z353:
-Z350:
-Z344:
- ret
-Z341:
- pushFromFSp 12
- pushImm 2
- sub
- eqz
- jz Z355
- pushImm 3
- popToWp WSTEP
- pushFromFSp 0
- pushFromPAi TX_atk_lunge
- syscall 1, 8
- ret
-Z355:
- pushFromFSp 12
- pushImm 3
- sub
- eqz
- jz Z357
- pushImm 4
- popToWp WSTEP
- pushFromFSp 4
- pushImmf 0.6
- subf
- infzf
- jz Z359
- pushFromFSp 0
- pushFromPAi TX_atk_blades
- syscall 1, 8
- jmp Z360
-Z359:
- pushFromFSp 4
- pushImmf 0.8
- subf
- infzf
- jz Z361
- pushFromFSp 0
- pushFromPAi TX_atk_lunge
- syscall 1, 8
- jmp Z362
-Z361:
- pushFromFSp 0
- pushFromPAi TX_kh1_idle
- syscall 1, 8
-Z362:
-Z360:
- ret
-Z357:
- pushFromFSp 12
- pushImm 4
- sub
- eqz
- jz Z363
- pushImm 5
- popToWp WSTEP
- pushFromFSp 4
- pushImmf 0.8
- subf
- infzf
- jz Z365
- pushFromFSp 0
- pushFromPAi TX_warp
- syscall 1, 8
-Z365:
- ret
-Z363:
- pushFromFSp 12
- pushImm 5
- sub
- eqz
- jz Z367
- pushImm 0
- popToWp WSTEP
- pushFromFSp 0
- pushFromPAi TX_kh1_walk
- syscall 1, 8
- ret
-Z367:
- pushFromFSp 12
- pushImm 20
- sub
- eqz
- jz Z369
- pushFromFSp 8
- pushImmf 600
- subf
- infzf
- jz Z371
- pushImm 21
- popToWp WSTEP
- pushFromFSp 0
- pushFromPAi TX_warp_thru
- syscall 1, 8
- jmp Z372
-Z371:
- pushImm 23
- popToWp WSTEP
- pushFromFSp 0
- pushFromPAi TX_warp
- syscall 1, 8
-Z372:
- ret
-Z369:
- pushFromFSp 12
- pushImm 21
- sub
- eqz
- jz Z373
- pushImm 22
- popToWp WSTEP
- pushFromFSp 4
- pushImmf 0.7
- subf
- infzf
- jz Z375
- pushFromFSp 0
- pushFromPAi TX_atk_ring
- syscall 1, 8
- jmp Z376
-Z375:
- pushFromFSp 0
- pushFromPAi TX_atk_blades
- syscall 1, 8
-Z376:
- ret
-Z373:
- pushFromFSp 12
- pushImm 22
- sub
- eqz
  jz Z377
- pushImm 24
- popToWp WSTEP
  pushFromFSp 4
  pushImmf 0.6
  subf
  infzf
  jz Z379
  pushFromFSp 0
- pushFromPAi TX_warp
+ pushFromPAi TX_stance
  syscall 1, 8
  jmp Z380
 Z379:
- pushFromFSp 0
- pushFromPAi TX_kh1_idle
- syscall 1, 8
-Z380:
- ret
-Z377:
- pushFromFSp 12
- pushImm 23
- sub
- eqz
+ pushFromFSp 4
+ pushImmf 0.75
+ subf
+ infzf
  jz Z381
- pushImm 24
- popToWp WSTEP
- pushFromFWp WPHASE
- pushImm 1
- sub
- eqz
+ pushFromFSp 0
+ pushFromPAi TX_atk_lunge
+ syscall 1, 8
+ jmp Z382
+Z381:
+ pushFromFSp 0
+ pushFromPAi TX_atk_blades
+ syscall 1, 8
+Z382:
+Z380:
+ jmp Z378
+Z377:
+ pushFromFSp 8
+ pushImmf 600
+ subf
+ infzf
  jz Z383
  pushFromFSp 4
- pushImmf 0.4
+ pushImmf 0.45
  subf
  infzf
  jz Z385
  pushFromFSp 0
- pushFromPAi TX_atk_blades
+ pushFromPAi TX_atk_lunge
  syscall 1, 8
  jmp Z386
 Z385:
- pushFromFSp 4
- pushImmf 0.7
- subf
- infzf
- jz Z387
- pushFromFSp 0
- pushFromPAi TX_stance
- syscall 1, 8
- jmp Z388
-Z387:
- pushFromFSp 0
- pushFromPAi TX_atk_lunge
- syscall 1, 8
-Z388:
-Z386:
- jmp Z384
-Z383:
- pushFromFSp 4
- pushImmf 0.2
- subf
- infzf
- jz Z389
  pushFromFSp 0
  pushFromPAi TX_atk_blades
  syscall 1, 8
- jmp Z390
-Z389:
+Z386:
+ jmp Z384
+Z383:
+ pushImm 3
+ popToWp WSTEP
  pushFromFSp 4
- pushImmf 0.5
+ pushImmf 0.3
  subf
  infzf
- jz Z391
+ jz Z387
+ pushImm 2
+ popToWp WSTEP
  pushFromFSp 0
- pushFromPAi TX_atk_dance
+ pushFromPAi TX_warp
  syscall 1, 8
- jmp Z392
-Z391:
+Z387:
+Z384:
+Z378:
+ ret
+Z375:
+ pushFromFSp 12
+ pushImm 2
+ sub
+ eqz
+ jz Z389
+ pushImm 3
+ popToWp WSTEP
+ pushFromFSp 0
+ pushFromPAi TX_atk_lunge
+ syscall 1, 8
+ ret
+Z389:
+ pushFromFSp 12
+ pushImm 3
+ sub
+ eqz
+ jz Z391
+ pushImm 4
+ popToWp WSTEP
  pushFromFSp 4
- pushImmf 0.8
+ pushImmf 0.6
  subf
  infzf
  jz Z393
  pushFromFSp 0
- pushFromPAi TX_atk_ring
+ pushFromPAi TX_atk_blades
  syscall 1, 8
  jmp Z394
 Z393:
+ pushFromFSp 4
+ pushImmf 0.8
+ subf
+ infzf
+ jz Z395
  pushFromFSp 0
  pushFromPAi TX_atk_lunge
  syscall 1, 8
+ jmp Z396
+Z395:
+ pushFromFSp 0
+ pushFromPAi TX_kh1_idle
+ syscall 1, 8
+Z396:
 Z394:
-Z392:
-Z390:
-Z384:
  ret
-Z381:
+Z391:
  pushFromFSp 12
- pushImm 24
- sub
- eqz
- jz Z395
- pushImm 25
- popToWp WSTEP
- pushFromFWp WPHASE
- pushImm 2
+ pushImm 4
  sub
  eqz
  jz Z397
+ pushImm 5
+ popToWp WSTEP
  pushFromFSp 4
- pushImmf 0.4
+ pushImmf 0.8
  subf
  infzf
- jz Z397
- pushFromFSp 0
- pushFromPAi TX_atk_grab
- syscall 1, 8
-Z397:
- ret
-Z395:
- pushFromFSp 12
- pushImm 25
- sub
- eqz
  jz Z399
- pushImm 0
- popToWp WSTEP
- pushFromFWp WPHASE
- pushImm 1
+ pushFromFSp 0
+ pushFromPAi TX_warp
+ syscall 1, 8
+Z399:
+ ret
+Z397:
+ pushFromFSp 12
+ pushImm 5
  sub
  eqz
  jz Z401
- pushFromFSp 4
- pushImmf 0.35
- subf
- infzf
- jz Z403
+ pushImm 0
+ popToWp WSTEP
  pushFromFSp 0
- pushFromPAi TX_atk_dance
+ pushFromPAi TX_kh1_walk
  syscall 1, 8
- jmp Z404
-Z403:
- pushFromFSp 4
- pushImmf 0.65
+ ret
+Z401:
+ pushFromFSp 12
+ pushImm 20
+ sub
+ eqz
+ jz Z403
+ pushFromFSp 8
+ pushImmf 600
  subf
  infzf
  jz Z405
+ pushImm 21
+ popToWp WSTEP
  pushFromFSp 0
- pushFromPAi TX_atk_ring
+ pushFromPAi TX_warp_thru
  syscall 1, 8
  jmp Z406
 Z405:
+ pushImm 23
+ popToWp WSTEP
  pushFromFSp 0
- pushFromPAi TX_atk_blades
+ pushFromPAi TX_warp
  syscall 1, 8
 Z406:
-Z404:
- jmp Z402
-Z401:
- pushFromFSp 4
- pushImmf 0.4
- subf
- infzf
+ ret
+Z403:
+ pushFromFSp 12
+ pushImm 21
+ sub
+ eqz
  jz Z407
- pushFromFSp 0
- pushFromPAi TX_atk_dance
- syscall 1, 8
- jmp Z408
-Z407:
+ pushImm 22
+ popToWp WSTEP
  pushFromFSp 4
- pushImmf 0.9
+ pushImmf 0.7
  subf
  infzf
  jz Z409
@@ -7381,182 +7511,371 @@ Z409:
  pushFromPAi TX_atk_blades
  syscall 1, 8
 Z410:
-Z408:
-Z402:
  ret
-Z399:
+Z407:
  pushFromFSp 12
- pushImm 40
+ pushImm 22
  sub
  eqz
  jz Z411
- pushImm 0
+ pushImm 24
  popToWp WSTEP
+ pushFromFSp 4
+ pushImmf 0.6
+ subf
+ infzf
+ jz Z413
  pushFromFSp 0
- pushFromPAi TX_atk_laser
+ pushFromPAi TX_warp
  syscall 1, 8
+ jmp Z414
+Z413:
+ pushFromFSp 0
+ pushFromPAi TX_kh1_idle
+ syscall 1, 8
+Z414:
  ret
 Z411:
  pushFromFSp 12
- pushImm 50
- sub
- eqz
- jz Z413
- pushImm 51
- popToWp WSTEP
- pushFromFSp 0
- pushFromPAi TX_atk_grab
- syscall 1, 8
- ret
-Z413:
- pushFromFSp 12
- pushImm 51
+ pushImm 23
  sub
  eqz
  jz Z415
- pushImm 0
+ pushImm 24
  popToWp WSTEP
- pushFromFSp 0
- pushFromPAi TX_atk_dance
- syscall 1, 8
- ret
-Z415:
- pushFromFSp 12
- pushImm 60
+ pushFromFWp WPHASE
+ pushImm 1
  sub
  eqz
  jz Z417
- pushImm 51
- popToWp WSTEP
- pushFromFSp 0
- pushFromPAi TX_atk_ring
- syscall 1, 8
- ret
-Z417:
- pushFromFSp 12
- pushImm 70
- sub
- eqz
- jz Z419
- pushImm 73
- popToWp WSTEP
- pushFromFSp 8
- pushImmf 350
+ pushFromFSp 4
+ pushImmf 0.4
  subf
  infzf
- jz Z421
+ jz Z419
+ pushFromFSp 0
+ pushFromPAi TX_atk_blades
+ syscall 1, 8
+ jmp Z420
+Z419:
  pushFromFSp 4
  pushImmf 0.7
  subf
  infzf
- jz Z423
+ jz Z421
  pushFromFSp 0
  pushFromPAi TX_stance
  syscall 1, 8
- jmp Z424
-Z423:
+ jmp Z422
+Z421:
  pushFromFSp 0
  pushFromPAi TX_atk_lunge
  syscall 1, 8
-Z424:
- jmp Z422
-Z421:
- pushFromFSp 8
- pushImmf 600
+Z422:
+Z420:
+ jmp Z418
+Z417:
+ pushFromFSp 4
+ pushImmf 0.2
+ subf
+ infzf
+ jz Z423
+ pushFromFSp 0
+ pushFromPAi TX_atk_blades
+ syscall 1, 8
+ jmp Z424
+Z423:
+ pushFromFSp 4
+ pushImmf 0.5
  subf
  infzf
  jz Z425
+ pushFromFSp 0
+ pushFromPAi TX_atk_dance
+ syscall 1, 8
+ jmp Z426
+Z425:
  pushFromFSp 4
  pushImmf 0.8
  subf
  infzf
  jz Z427
  pushFromFSp 0
- pushFromPAi TX_atk_lunge
+ pushFromPAi TX_atk_ring
  syscall 1, 8
  jmp Z428
 Z427:
  pushFromFSp 0
- pushFromPAi TX_stance
+ pushFromPAi TX_atk_lunge
  syscall 1, 8
 Z428:
- jmp Z426
-Z425:
- pushFromFSp 0
- pushFromPAi TX_atk_blades
- syscall 1, 8
 Z426:
-Z422:
+Z424:
+Z418:
  ret
-Z419:
+Z415:
  pushFromFSp 12
- pushImm 71
+ pushImm 24
  sub
  eqz
  jz Z429
- pushImm 0
+ pushImm 25
  popToWp WSTEP
  pushFromFWp WPHASE
- pushImm 0
+ pushImm 2
  sub
  eqz
- jz Z434
- jmp Z433
-Z434:
- pushFromFSp 4
- pushImmf 0.6
- subf
- supoezf
  jz Z431
-Z433:
+ pushFromFSp 4
+ pushImmf 0.4
+ subf
+ infzf
+ jz Z431
  pushFromFSp 0
- pushFromPAi TX_atk_blades
+ pushFromPAi TX_atk_grab
  syscall 1, 8
- jmp Z432
 Z431:
- pushFromFSp 0
- pushFromPAi TX_atk_ring
- syscall 1, 8
-Z432:
  ret
 Z429:
  pushFromFSp 12
- pushImm 73
+ pushImm 25
  sub
  eqz
- jz Z435
+ jz Z433
  pushImm 0
  popToWp WSTEP
  pushFromFWp WPHASE
  pushImm 1
  sub
  eqz
- jz Z437
+ jz Z435
  pushFromFSp 4
- pushImmf 0.7
+ pushImmf 0.35
  subf
  infzf
  jz Z437
  pushFromFSp 0
+ pushFromPAi TX_atk_dance
+ syscall 1, 8
+ jmp Z438
+Z437:
+ pushFromFSp 4
+ pushImmf 0.65
+ subf
+ infzf
+ jz Z439
+ pushFromFSp 0
  pushFromPAi TX_atk_ring
  syscall 1, 8
-Z437:
- ret
+ jmp Z440
+Z439:
+ pushFromFSp 0
+ pushFromPAi TX_atk_blades
+ syscall 1, 8
+Z440:
+Z438:
+ jmp Z436
 Z435:
+ pushFromFSp 4
+ pushImmf 0.4
+ subf
+ infzf
+ jz Z441
+ pushFromFSp 0
+ pushFromPAi TX_atk_dance
+ syscall 1, 8
+ jmp Z442
+Z441:
+ pushFromFSp 4
+ pushImmf 0.9
+ subf
+ infzf
+ jz Z443
+ pushFromFSp 0
+ pushFromPAi TX_atk_ring
+ syscall 1, 8
+ jmp Z444
+Z443:
+ pushFromFSp 0
+ pushFromPAi TX_atk_blades
+ syscall 1, 8
+Z444:
+Z442:
+Z436:
+ ret
+Z433:
+ pushFromFSp 12
+ pushImm 40
+ sub
+ eqz
+ jz Z445
+ pushImm 0
+ popToWp WSTEP
+ pushFromFSp 0
+ pushFromPAi TX_atk_laser
+ syscall 1, 8
+ ret
+Z445:
+ pushFromFSp 12
+ pushImm 50
+ sub
+ eqz
+ jz Z447
+ pushImm 51
+ popToWp WSTEP
+ pushFromFSp 0
+ pushFromPAi TX_atk_grab
+ syscall 1, 8
+ ret
+Z447:
+ pushFromFSp 12
+ pushImm 51
+ sub
+ eqz
+ jz Z449
+ pushImm 0
+ popToWp WSTEP
+ pushFromFSp 0
+ pushFromPAi TX_atk_dance
+ syscall 1, 8
+ ret
+Z449:
+ pushFromFSp 12
+ pushImm 60
+ sub
+ eqz
+ jz Z451
+ pushImm 51
+ popToWp WSTEP
+ pushFromFSp 0
+ pushFromPAi TX_atk_ring
+ syscall 1, 8
+ ret
+Z451:
+ pushFromFSp 12
+ pushImm 70
+ sub
+ eqz
+ jz Z453
+ pushImm 73
+ popToWp WSTEP
+ pushFromFSp 8
+ pushImmf 350
+ subf
+ infzf
+ jz Z455
+ pushFromFSp 4
+ pushImmf 0.7
+ subf
+ infzf
+ jz Z457
+ pushFromFSp 0
+ pushFromPAi TX_stance
+ syscall 1, 8
+ jmp Z458
+Z457:
+ pushFromFSp 0
+ pushFromPAi TX_atk_lunge
+ syscall 1, 8
+Z458:
+ jmp Z456
+Z455:
+ pushFromFSp 8
+ pushImmf 600
+ subf
+ infzf
+ jz Z459
+ pushFromFSp 4
+ pushImmf 0.8
+ subf
+ infzf
+ jz Z461
+ pushFromFSp 0
+ pushFromPAi TX_atk_lunge
+ syscall 1, 8
+ jmp Z462
+Z461:
+ pushFromFSp 0
+ pushFromPAi TX_stance
+ syscall 1, 8
+Z462:
+ jmp Z460
+Z459:
+ pushFromFSp 0
+ pushFromPAi TX_atk_blades
+ syscall 1, 8
+Z460:
+Z456:
+ ret
+Z453:
+ pushFromFSp 12
+ pushImm 71
+ sub
+ eqz
+ jz Z463
+ pushImm 0
+ popToWp WSTEP
+ pushFromFWp WPHASE
+ pushImm 0
+ sub
+ eqz
+ jz Z468
+ jmp Z467
+Z468:
+ pushFromFSp 4
+ pushImmf 0.6
+ subf
+ supoezf
+ jz Z465
+Z467:
+ pushFromFSp 0
+ pushFromPAi TX_atk_blades
+ syscall 1, 8
+ jmp Z466
+Z465:
+ pushFromFSp 0
+ pushFromPAi TX_atk_ring
+ syscall 1, 8
+Z466:
+ ret
+Z463:
+ pushFromFSp 12
+ pushImm 73
+ sub
+ eqz
+ jz Z469
+ pushImm 0
+ popToWp WSTEP
+ pushFromFWp WPHASE
+ pushImm 1
+ sub
+ eqz
+ jz Z471
+ pushFromFSp 4
+ pushImmf 0.7
+ subf
+ infzf
+ jz Z471
+ pushFromFSp 0
+ pushFromPAi TX_atk_ring
+ syscall 1, 8
+Z471:
+ ret
+Z469:
  pushImm 0
  popToWp WSTEP
  ret
 SHOWUP:
  popToSp 0
  pushFromFWp WHIDE
- jz Z439
+ jz Z473
  pushImm 0
  popToWp WHIDE
  pushFromFSp 0
  fetchValue 4
  pushImmf 8
  syscall 1, 20
-Z439:
+Z473:
  pushFromFSp 0
  pushImm 3
  syscall 1, 71
@@ -7580,9 +7899,9 @@ BATTLE:
  syscall 2, 76
  pushFromFSp 0
  gosub 4, REST
- jz Z441
+ jz Z475
  ret
-Z441:
+Z475:
  pushFromFSp 0
  gosub 4, DECIDE
  ret
@@ -7597,53 +7916,53 @@ REVENGE:
  pushImmf 0.4
  subf
  infzf
- jz Z443
+ jz Z477
  pushImm 71
  popToWp WSTEP
  pushFromFSp 0
  pushFromPAi TX_warp_thru
  syscall 1, 8
  ret
-Z443:
+Z477:
  pushFromFSp 4
  pushImmf 0.7
  subf
  infzf
- jz Z445
+ jz Z479
  pushImm 70
  popToWp WSTEP
  pushFromFSp 0
  pushFromPAi L4624
  syscall 1, 8
  ret
-Z445:
+Z479:
  pushImm 73
  popToWp WSTEP
  pushFromFSp 4
  pushImmf 0.82
  subf
  infzf
- jz Z447
+ jz Z481
  pushFromFSp 0
  pushFromPAi TX_stance
  syscall 1, 8
- jmp Z448
-Z447:
+ jmp Z482
+Z481:
  pushFromFSp 4
  pushImmf 0.94
  subf
  infzf
- jz Z449
+ jz Z483
  pushFromFSp 0
  pushFromPAi TX_atk_blades
  syscall 1, 8
- jmp Z450
-Z449:
+ jmp Z484
+Z483:
  pushFromFSp 0
  pushFromPAi TX_atk_lunge
  syscall 1, 8
-Z450:
-Z448:
+Z484:
+Z482:
  ret
 DEATH:
  popToSp 0
@@ -7659,7 +7978,7 @@ DEATH:
  pushImmf 4
  syscall 1, 12
  pushImm 1
- jz Z451
+ jz Z485
  pushFromFSp 0
  gosub 4, ENDCHARGE
  pushFromFSp 0
@@ -7676,7 +7995,7 @@ DEATH:
  pushImm 0
  syscall 1, 87
  drop
-Z451:
+Z485:
  pushFromFSp 0
  pushImm 73
  pushImm 0
@@ -7973,6 +8292,12 @@ WRESTM:
 WRESTT:
  resb 4
 WMAGN:
+ resb 4
+WSEAL:
+ resb 4
+WHITF:
+ resb 4
+WHITN:
  resb 4
 WEFA:
  resb 4
