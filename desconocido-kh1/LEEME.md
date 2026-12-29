@@ -11,5 +11,5 @@ Trabajo en curso. El jefe es un objeto nuevo de KH2 (id 2562, `B_EX3010`), así 
 ## Estado
 
 - Probado en el juego (prueba 13): modelo, animaciones, IA, sala, música, efectos y sonidos, sin cierres.
-- Pendiente de probar (prueba 16): escena de entrada con todas sus tomas, escena tras la derrota, interrupción al golpear al jefe, bloqueo, agarre con drenaje y sellado, Magneto, láseres rojos y orientación de las espadas.
+- Pendiente de probar (prueba 17): escena de entrada con todas sus tomas, escena tras la derrota, interrupción al golpear al jefe, bloqueo, agarre con drenaje y sellado, Magneto, láseres rojos y orientación de las espadas.
 - Falta: voces y sonidos de las escenas, estela de las espadas y la Esencia Tangible de hb12.

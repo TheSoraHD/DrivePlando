@@ -44,7 +44,7 @@ class Scene:
     def back(s,n=15): s.f(0,n)
 def entrance():
     s=Scene(); W=s.W
-    s.so(2152,-387,-105); s.bat(1413,-90); s.al(0,0,1); s.walpha.append((0,0,0,1)); s.cam(0); W(40)
+    s.so(2152,-387,-105); s.boss(IDLE,0,0,120); s.bat(1413,-90); s.al(0,0,1); s.walpha.append((0,0,0,1)); s.cam(0); W(40)
     s.swalk(115,2152,-387,1722,-280,-104,'EEX00002C'); W(40+75)
     s.cam(1,.7); s.swalk(40,1330,-13,1180,-13,-90,'EEX00002C'); s.on(0,0); W(40); s.so(1180,-13); W(35)
     s.bwalk(1413,80); s.boss(STEP,0,0,36); s.al(0,56,15); W(20); s.al(56,10,15); W(20); s.al(10,72,15); W(20); s.al(72,0,15); W(21); s.off(0)
@@ -115,6 +115,7 @@ def events(name,s,story,first):
     mv=lambda f,l,i,x0,z0,x1,z1,r:q(f,3,'SeqPosMove',PutId=i,Frame=f,StartPositionX=x0,StartPositionY=0,StartPositionZ=z0-2,EndPositionX=x1,EndPositionY=0,EndPositionZ=z1-2,RotationX=0,RotationY=r,RotationZ=0,Length=l,Unk=0)
     for f,k,l,ms,ls,le,bl in s.B: an(f,0,'anm_ex/EEX9%04dE'%k,l,ms,ls,le,bl)
     L=s.sora
+    if L[0][4] not in('EEX00001C','EEX00016A'): an(0,2,'anm_ex_r/EEX00001C',next(x[0] for x in L if x[4] in('EEX00001C','EEX00016A')),0,-1,-1,0)   # the keyblade exists only from its first motion on
     for j,(f,x,z,r,mo,loop,st) in enumerate(L):
         e=L[j+1][0] if j+1<len(L) else END; n=e-f; SL={'EEX00001C':90,'EEX00002C':30,'EEX00003C':20}.get(mo)
         if loop: an(f,1,'anm_ex/'+mo,n,loop[0],*loop,0)
@@ -142,6 +143,13 @@ def events(name,s,story,first):
         q(0,4,'SeqPlayBgm',Frame=0,VolumeContinue=0,VolumeStart=0 if story else 2,VolumeEnd=2,FadeFrame=1 if story else 3,Bank=0)
         if not story: q(10,4,'SetBgm',Frame=10,BankIndex=0,BgmId=BGM); q(s.bgm,4,'SeqPlayBgm',Frame=s.bgm,VolumeContinue=0,VolumeStart=0,VolumeEnd=0,FadeFrame=0,Bank=0)
     else: q(0,4,'SeqPlayBgm',Frame=0,VolumeContinue=0,VolumeStart=0,VolumeEnd=2,FadeFrame=0,Bank=0)
+    # an actor is created by its first SeqPlayAnimation: naming it before closes the game (exe offset 0x3b610a, test 16)
+    made=set()
+    for _,_,(ty,k) in sorted(Q,key=lambda x:(x[0],x[1])):
+        if ty=='SeqPlayAnimation': made.add(k['ActorId'])
+        i={'SeqActorPosition':k.get('ActorId'),'SeqPosMove':k.get('PutId'),'SeqAlpha':k.get('PutId')}.get(ty)
+        if ty=='AttachEffect': i=k['ActorId'] if k['ActorId']<20 else k['AttachEffectId']
+        assert i is None or i in made,(name,ty,k)
     # with flag 0 the game throws a motion away after its first use, and playing it again closes the game (exe offset 0x2d22c6, test 12)
     plays=[(x[2][1]['ActorId'],x[2][1]['Path']) for x in Q if x[2][0]=='SeqPlayAnimation']
     for i,n in dict.fromkeys(plays): S.append(['ReadMotion',dict(ObjectId=act[i][0],ActorId=i,DeleteFlag=int(plays.count((i,n))>1),Name=n)])
