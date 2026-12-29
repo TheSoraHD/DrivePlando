@@ -24,16 +24,17 @@ def new(n):
     return USE.index(n) if n in USE else None
 def remap(t):
     def bind(m):
-        k=new(m[2]); return (m[1] or '')+(f'fx_bind(o, {k}, 1, 0)' if k is not None else '0' if m[1] else 'pass')
+        k=new(m[2]); return (m[1] or '')+(f'fx_bind(o, {k}, {0 if m[1] else 1}, 0)' if k is not None else '0' if m[1] else 'pass')
     t=re.sub(r'(EF\w+ = )?fx_bind\(o, (\d+), 1, 0\)',bind,t)
     def at(m):
         k=new(m[1]); assert k is not None,m[0]; return f'fx_pos(b[0,v], {k}, '
     t=re.sub(r'fx_pos\(b\[0,v\], (\d+), ',at,t)
     for q in(132,136): t=re.sub(rf'b\[{q}\] = (\d\d+)(?=[;\n])',lambda m:f'b[{q}] = {new(m[1])}',t)
     def shot(m): v=[new(q) for q in m[2].split(',')]; assert None not in v,m[0]; return m[1]+', '.join(map(str,v))+')'
+    t=re.sub(r'(?m)^(.*b\[\d+\] = fx_pos\(.*), 1, 0\)$',r'\1, 0, 0)',t)   # 0 = the AI keeps the effect and gives it back; 1 = the game frees it when it ends
     return re.sub(r'(?m)^( +SHOT\(.*?, )(-?\d+, -?\d+, -?\d+)\)$',shot,t)
 SRC=open('/home/user/kh1boss/ai/moves.py').read(); SRC=remap(SRC) if FX else SRC
-C=Compiler(SRC,EXT,tx,{'PHASE':'WPHASE','COUNT':'WCOUNT','STEPN':'WSTEP','GRABBED':'WGRAB','HIDDEN':'WHIDE','EFORB':'WEFA','EFSWA':'WEFB','EFSWB':'WEFC','EFCHA':'WEFD','EFCHB':'WEFE','EFBLA':'WEFF','EFBLB':'WEFG','EFTRA':'WEFH','EFTRB':'WEFI','EFSHI':'WEFJ'},{'FX':FX})
+C=Compiler(SRC,EXT,tx,{'PHASE':'WPHASE','COUNT':'WCOUNT','STEPN':'WSTEP','GRABBED':'WGRAB','HIDDEN':'WHIDE','EFORB':'WEFA','EFSWA':'WEFB','EFSWB':'WEFC','EFCHA':'WEFD','EFCHB':'WEFE','EFBLA':'WEFF','EFBLB':'WEFG','EFTRA':'WEFH','EFTRB':'WEFI','EFSHI':'WEFJ','EFHAN':'WEFK'},{'FX':FX})
 HELP=C.compile().replace(', SPAWN\n',', L1289\n').replace(', INITB\n',', L524\n').replace(', FREEB\n',', L1153\n').replace(', RETARGET\n',', L3289\n')
 acts={}
 MB='L4304: ;___label for action pushFromPAi L4624 ; ___ai mode_battle\n popToSp 0\n pushFromFSp 0\n gosub 4, BATTLE\n ret'
@@ -91,8 +92,8 @@ ins('L1476',' gosub 4, L1501\n',say('kh1unk_TR1_start')+play(210)+play(212)+say(
 ins('L2770',' popToSp 0\n',say('kh1unk_dead'))
 for n,e in {**ent,'mode_battle':'L4304'}.items(): ins(e,' popToSp 0\n',say('kh1unk_act_'+n))
 s=s.replace('\n section .bss','\n'+''.join(f"SAY_{t}:\n db '{t}'"+(',0' if len(t)%2 else ',0,0')+'\n' for t in txt2)+'\n section .bss')
-s=s.replace('WorkSize: 4208','WorkSize: 4268'); s=s.rstrip()+'\nWPHASE:\n resb 4\nWCOUNT:\n resb 4\nWSTEP:\n resb 4\nWGRAB:\n resb 4\nWHIDE:\n resb 4\n'+''.join(f'WEF{k}:\n resb 4\n' for k in 'ABCDEFGHIJ')
-ins('TR0',' popToSp 0\n',''.join(f' pushImm 0\n popToWp {w}\n' for w in('WPHASE','WCOUNT','WSTEP','WGRAB','WHIDE','WEFA','WEFB','WEFC','WEFD','WEFE','WEFF','WEFG','WEFH','WEFI','WEFJ')))
+s=s.replace('WorkSize: 4208','WorkSize: 4272'); s=s.rstrip()+'\nWPHASE:\n resb 4\nWCOUNT:\n resb 4\nWSTEP:\n resb 4\nWGRAB:\n resb 4\nWHIDE:\n resb 4\n'+''.join(f'WEF{k}:\n resb 4\n' for k in 'ABCDEFGHIJK')
+ins('TR0',' popToSp 0\n',''.join(f' pushImm 0\n popToWp {w}\n' for w in('WPHASE','WCOUNT','WSTEP','WGRAB','WHIDE','WEFA','WEFB','WEFC','WEFD','WEFE','WEFF','WEFG','WEFH','WEFI','WEFJ','WEFK')))
 s=s.replace('- Key: 16\n  Addr: TR16\n','').replace('Name: n_ex940_btl','Name: b_ex3010')
 assert s.count(' pushImm 130\n')==1; s=s.replace(' pushImm 130\n',' pushImm 252\n')
 s=re.sub(r'; codeRevealer:.*','; codeRevealer: ',s)

@@ -367,7 +367,8 @@ assets:
 - name: bgm/music698.win32.scd
   method: copy
   source:
-  - name: files/bgm/music698.win32.scd
+  - name: bgm/music087.win32.scd
+    type: internal
 - name: msg/us/eh.bar
   method: binarc
   multi:

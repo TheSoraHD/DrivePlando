@@ -90,7 +90,9 @@ for (a,k),i,n in rows: o+=struct.pack('<8I',off[a],k,i,0,eff[n][2],eff[n][3],0,0
 o=al(o+struct.pack(f'<{1+len(dp)}I',len(dp),*off)); assert len(o)==hd; dpx=o+pre+b''.join(dp)
 # elements
 WORLD={40,41,39,15,16,20,21,26,27,28,33,34,35,42,46,47,52,53,70,71}
-KILL={18,30,38,43,44,50,51,68} # loops / long ones that must end with the motion
+KILL={18,43,44,50,51,68} # loops / long ones that must end with the motion
+import json
+SE=json.load(open('/home/user/kh1boss/se/fxse.json'))   # sound of each effect: bank * 1000 + index
 els=[]
 for new,n in enumerate(USE):   # number == position, as in every KH2 file seen
     (T,R,S,fl,bone,wait,ln)=heads[eff[n][:2]]; hit=eff[n][2]|eff[n][3]<<32
@@ -103,11 +105,18 @@ for new,n in enumerate(USE):   # number == position, as in every KH2 file seen
         elif bb==0x8003: B=83; f|=4
         else: assert bb&0xf000==0x1000 and (bb&0xfff)<203,hex(bone); B=bb&0xfff
     r=[a/65536*2*math.pi for a in R]
-    els.append(struct.pack('<HHBBhQIfi13f',new,new,0,8 if f&0x40 else 0,B,hit,f,wait,-1,*T,*r,*S,0,0,0,0)); assert len(els[-1])==80
+    if f and bb==0x8001 and (T[0] or T[2]):   # offset from the object's own frame: KH1 bosses face the other way, so the shields came out behind it
+        T=(-T[0],T[1],-T[2]); r[1]+=math.pi; print('turned to the front',n,T)
+    els.append(struct.pack('<HHBBhQIfi13f',new,new,0,8 if f&0x40 else 0,B,hit,f,wait,SE.get(str(n),-1),*T,*r,*S,0,0,0,0)); assert len(els[-1])==80
     print(new,'KH1',n,'bone',B,'flags',hex(f),'hit',hex(hit),'wait',wait,'len',ln)
 E_=b''.join(els); dbg=16+len(E_); pax=struct.pack('<4sIII',b'PAX_',dbg,len(els),dbg+128)+E_+b'b_ex3010'.ljust(128,b'\0')+dpx
-# the file holds only the PAX: the sound entries would count as HD assets that do not exist
-open(OUT,'wb').write(al(struct.pack('<4s3I',b'BAR\1',1,0,0)+struct.pack('<HH4sII',18,0,b'b_ex',32,len(pax)))+al(pax))
+# PAX, a small sound bank that the PC version does not play (one silent sample) and the pointer to the real one (remastered file se/obj/se870)
+smp=b'\0\x04'+b'\0'*14+b'\0\x01'+b'\0'*14; wd=struct.pack('<2sH7I',b'WD',870,48+len(smp),1,1,2,0,0,0)+struct.pack('<4I',48,0,0,0)
+wd+=struct.pack('<4B2I2Hi4B8x',0,0,0,0,0,0,0xff,0x5fe6,0,0x7f,0x7f,0x7f,64)+smp; assert len(wd)==80+len(smp)
+seb=struct.pack('<8s4H',b'ORIGIN',870,297,870,0)+b'se/obj/se870'.ljust(32,b'\0')
+E3=[(18,b'b_ex',al(pax)),(32,b'wave',al(wd)),(31,b'se87',seb)]; o=16+16*len(E3); hd=struct.pack('<4s3I',b'BAR\1',len(E3),0,0); body=b''
+for t,nm,c in E3: hd+=struct.pack('<HH4sII',t,0,nm,o+len(body),len(c)); body+=c
+open(OUT,'wb').write(hd+body)
 # HD textures. The PC version draws effects only from remastered files, one per texture address, in Panacea's order. Canvas = area named by TEX0.
 os.makedirs(PNG,exist_ok=True)
 for f in os.listdir(PNG): os.remove(PNG+'/'+f)

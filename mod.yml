@@ -10456,3 +10456,15 @@ assets:
   - name: remastered/obj/B_EX3010.a.fm/-34.dds
   source:
   - name: files\obj\B_EX3010-remastered\fx\-34.dds
+- name: remastered/obj/B_EX3010.a.us/se/obj/se870
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/se/obj/se870
+  - name: remastered/obj/B_EX3010.a.gr/se/obj/se870
+  - name: remastered/obj/B_EX3010.a.it/se/obj/se870
+  - name: remastered/obj/B_EX3010.a.sp/se/obj/se870
+  - name: remastered/obj/B_EX3010.a.uk/se/obj/se870
+  - name: remastered/obj/B_EX3010.a.jp/se/obj/se870
+  - name: remastered/obj/B_EX3010.a.fm/se/obj/se870
+  source:
+  - name: files\obj\B_EX3010-remastered\se\se870

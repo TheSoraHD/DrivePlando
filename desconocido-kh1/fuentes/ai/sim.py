@@ -82,7 +82,7 @@ class Th:
             elif k=='syscall': sysc(st,int(c[1]),int(c[2]))
             else: raise Exception(k)
 NOFX=float(sys.argv[5]) if len(sys.argv)>5 else 0.
-ths=[]; FXN={}; LOOP={0,1,2,3,4,11,22}
+ths=[]; FXN={}; OWN=set(); LOOP={0,1,2,3,4,11,22}
 USEL=[0,1,2,3,4,7,8,9,10,11,12,13,14,15,17,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,36,37,38,39,40,41,45,46,49]; LIFE={i:120 for i,n in enumerate(USEL) if n not in(0,1,2,13,20,21,26,31,32,33,34,39,41)}
 def isf(*a): assert all(isinstance(x,float) for x in a),a
 def pops(st,n): r=st[-n:] if n else []; del st[len(st)-n:]; return r
@@ -121,13 +121,17 @@ def sysc(st,a,b):
         ar=pops(st,{21:4,87:4,22:5}[b]); stats['fx%d'%ar[1]]+=1
         if random.random()<NOFX: st.append(0); return      # no room for another effect
         h[0]+=1; st.append(h[0])
-        assert 0<=ar[1]<40,ar; alive['fx'][h[0]]=S['t']; FXN[h[0]]=ar[1]
+        assert 0<=ar[1]<40,ar; alive['fx'][h[0]]=S['t']; FXN[h[0]]=ar[1]; own=ar[{21:2,87:2,22:3}[b]]==0; own and OWN.add(h[0])
     elif k==(0,50):
-        x=pops(st,1)[0]; assert x,'effect 0 passed to is_active: closes the game'
+        x=pops(st,1)[0]; assert x,'effect 0 passed to is_active: closes the game'; assert x in OWN,'freed effect passed to is_active: %d'%USEL[FXN[x]]
         if x in alive['fx'] and (S['t']-alive['fx'][x]>LIFE.get(FXN[x],99999) or random.random()<.002): alive['fx'].pop(x)   # effects end by themselves
         st.append(int(x in alive['fx']))
-    elif k==(0,51): x=pops(st,1)[0]; assert x,'kill of effect 0'; alive['fx'].pop(x,None)
-    elif k in((0,38),(0,41),(0,39)): x,v=pops(st,2); assert x in alive['fx']; assert all(abs(q)<1e5 for q in getv(v))
+    elif k in((0,51),(0,52),(0,85)):          # the game frees the effect: the script may not touch it again
+        x=pops(st,3 if b==52 else 1)[0]; assert x,'kill of effect 0'; assert x in OWN,'effect used after it was freed (or never kept): %d'%USEL[FXN[x]]
+        if b!=51: assert x in alive['fx'],'stop of a finished effect'
+        OWN.discard(x); alive['fx'].pop(x,None)
+    elif k==(1,318): x=pops(st,2)[1]; assert x//1000==870 and 0<=x%1000<58; stats['se%d'%(x%1000)]+=1
+    elif k in((0,38),(0,41),(0,39)): x,v=pops(st,2); assert x in OWN; assert x in alive['fx']; assert all(abs(q)<1e5 for q in getv(v))
     elif k==(2,10): pops(st,4); h[0]+=1; alive['atk'][h[0]]=S['t']; st.append(h[0]); mx.append(len(alive['atk']))
     elif k==(2,13): alive['atk'].pop(pops(st,1)[0])
     elif k==(2,11): x,r,z=pops(st,3); isf(r,z); assert x in alive['atk']
@@ -166,5 +170,5 @@ for t in range(FR):
     dist.append(math.dist(S['pos'],P))
 print('phase',[mem[W+WB[w]] for w in('WPHASE','WCOUNT','WSTEP')],'hp',S['hp'],'max stack bytes',mx[0],'max attacks',max(mx[1:] or [0]),'threads left',len(ths),'spawn',stats['spawn'],'free',stats['free'],'left fx/atk',len(alive['fx']),len(alive['atk']))
 now=S['t']; print('effects never ended',collections.Counter(USEL[FXN[x]] for x,t0 in alive['fx'].items() if now-t0>LIFE.get(FXN[x],99999) or LIFE.get(FXN[x]) is None))
-print({k:v for k,v in stats.items() if isinstance(k,str)}); print('motions',dict(sorted(S['seen'].items())),'mean dist',sum(dist)/len(dist))
+print('kept effects never given back',len(OWN),collections.Counter(USEL[FXN[x]] for x in OWN)); print({k:v for k,v in stats.items() if isinstance(k,str)}); print('motions',dict(sorted(S['seen'].items())),'mean dist',sum(dist)/len(dist))
 print([(t//60,n[11:]) for t,n in log if 'act_' in n and 'mode' not in n][:int(sys.argv[4]) if len(sys.argv)>4 else 45])

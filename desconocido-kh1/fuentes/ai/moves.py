@@ -32,38 +32,61 @@ def ACT(e) -> i:                 # the game reads the effect without checking it
     if e == 0: return 0
     return fx_act(e)
 
+# These three give the effect back to the game, which frees it: the variable must take the 0 they return.
+# Using the old value again closed the game (exe offset 0x4b01d5, test 12).
+def KILL(e) -> i:                # gone at once (KH1 KillEffect)
+    if e != 0: fx_kill(e)
+    return 0
+
+def STOP(e) -> i:                # the loop ends and the rest plays out (KH1 StopEffect)
+    if e != 0:
+        if fx_act(e): fx_stop(e)
+        else: fx_kill(e)
+    return 0
+
+def FADE(e, t:f) -> i:           # KH1 FadeOutAndKillEffect
+    if e != 0:
+        if fx_act(e): fx_fade(e, t, 1)
+        else: fx_kill(e)
+    return 0
+
 def SWORDS(o, on):               # KH1 keeps effects 1 and 2 on the swords; the travel orb (0) takes their place while hidden
     if FX:
         if on:
-            if ACT(EFORB): fx_kill(EFORB)
-            if not ACT(EFSWA): EFSWA = fx_bind(o, 2, 1, 0)
-            if not ACT(EFSWB): EFSWB = fx_bind(o, 1, 1, 0)
+            EFORB = STOP(EFORB)
+            if not ACT(EFSWA):
+                EFSWA = KILL(EFSWA)
+                EFSWA = fx_bind(o, 2, 1, 0)
+            if not ACT(EFSWB):
+                EFSWB = KILL(EFSWB)
+                EFSWB = fx_bind(o, 1, 1, 0)
         else:
-            if ACT(EFSWA): fx_kill(EFSWA)
-            if ACT(EFSWB): fx_kill(EFSWB)
+            EFSWA = KILL(EFSWA)
+            EFSWB = KILL(EFSWB)
 
-def BLADESOFF(o):                # blades, trails and shield last over several motions, so the AI ends them (KH1 subs 98/100/102)
-    if FX:
-        if ACT(EFBLA): fx_kill(EFBLA)
-        if ACT(EFBLB): fx_kill(EFBLB)
-        if ACT(EFTRA): fx_kill(EFTRA)
-        if ACT(EFTRB): fx_kill(EFTRB)
-        if ACT(EFSHI): fx_kill(EFSHI)
-        EFBLA = 0; EFBLB = 0; EFTRA = 0; EFTRB = 0; EFSHI = 0
+def SHIELDOFF(o):
+    if FX: EFSHI = KILL(EFSHI)
 
-def ENDCHARGE(o):                # laser charge on the chest
+def BLADESOFF(o):                # blades last over several motions, so the AI ends them (KH1 subs 98/100/102)
     if FX:
-        if ACT(EFCHA): fx_kill(EFCHA)
-        if ACT(EFCHB): fx_kill(EFCHB)
+        EFBLA = STOP(EFBLA); EFBLB = STOP(EFBLB); EFTRA = STOP(EFTRA); EFTRB = STOP(EFTRB)
+        EFSHI = KILL(EFSHI)
+
+def ENDCHARGE(o):                # laser charge on the chest, light on the hand
+    if FX:
+        EFHAN = STOP(EFHAN)
+        EFCHA = FADE(EFCHA, 32.0); EFCHB = FADE(EFCHB, 32.0)
 
 def GLIDE(o, through, delay:f):  # vanish, slide unseen, reappear (KH1 sub 23/24/25)
     HIDDEN = 1
     flag(o, 3)
     FACE(o)
     motion_change(o[4], 202, 0.0)
+    obj_se(o, 870048)
     fadeout(o[4], 8.0)
     if FX:
         SWORDS(o, 0)
+        EFORB = KILL(EFORB)
         EFORB = fx_bind(o, 0, 1, 0)
     WAIT(12.0 + delay)
     dst = tpos(tgt(o)); d = TODIR(o)
@@ -114,6 +137,18 @@ def IDLE(o):                     # KH1 sub 21
         FACE(o); yield_()
         t -= ft()
 
+def MSE(o, n, delay:f):          # KH1 motion sound: number in the boss's own bank, tick of the motion
+    b = SPAWN(144, MSE_T, o)
+    b[72] = n; b[84] = delay; b[92] = motion_id(o[4])
+
+def MSE_T(b):
+    INITB(b)
+    yield_()
+    while b[84,f] > 0.0 and motion_id(b[4]) == b[92]:
+        b[84] = b[84,f] - ft(); yield_()
+    if motion_id(b[4]) == b[92]: obj_se(b[0,v], 870000 + b[72])
+    FREEB(b)
+
 # ---- hits. block: 0 obj, 64 effect, 68 attack, 72 param, 76 radius, 80 bone, 84 delay, 88 active, 92 motion, 96 dir, 112 pos, 128 speed, 132 effect id, 136 end effect
 def NEWB(o, fn, param, rad:f) -> i:
     b = SPAWN(144, fn, o)
@@ -157,8 +192,7 @@ def SHOT_T(b):                   # charge, aim at the target, fly, optional blas
     if b[140] >= 0: b[64] = fx_pos(b[0,v], b[140], b[112,v], 1, 0)
     while b[84,f] > 0.0:
         b[84] = b[84,f] - ft(); yield_()
-    if b[64] != 0:
-        if ACT(b[64]): fx_kill(b[64])
+    b[64] = KILL(b[64])
     FLY(b)
 
 def FLY(b):
@@ -179,23 +213,24 @@ def FLY(b):
             break
         b[88] = b[88,f] - ft(); yield_()
     if b[136] >= 0:
-        if ACT(b[64]): fx_kill(b[64])
+        b[64] = KILL(b[64])
         p = pos(b[0,v]); y = p[4,f]          # KH1 puts the burst at fixed heights over the floor
         p = b[112,v]; p[4] = y - 160.0
         fx_pos(b[0,v], 28, p, 1, 0)
         p[4] = y - 120.0
-        b[64] = fx_pos(b[0,v], b[136], p, 1, 0)
+        fx_pos(b[0,v], b[136], p, 1, 0)
         attack_pos(b[68], p)
         attack_radius(b[68], b[76,f] * 2.5, 0.0)
         t = 24.0
         while t > 0.0:
             yield_(); t -= ft()
-    elif ACT(b[64]): fx_kill(b[64])   # the bullet loops: nothing else ends it
+    b[64] = KILL(b[64])          # the bullet loops: nothing else ends it
     FREEB(b)
 
 # ---- attacks
 def LUNGE(o):                    # KH1 sub 13
     motion_change(o[4], 213, 8.0)
+    MSE(o, 50, 6.0); MSE(o, 48, 14.0)
     BLADES(o, 1601, 80.0, 6.0, 26.0)
     if FX:
         BLADESOFF(o)
@@ -205,6 +240,7 @@ def LUNGE(o):                    # KH1 sub 13
         EFTRA = fx_bind(o, 6, 1, 0)
     FINISH(o, 213, 1)
     motion_change(o[4], 214, 0.0)
+    MSE(o, 49, 24.0); MSE(o, 46, 50.0)
     BLADES(o, 654, 80.0, 24.0, 18.0)
     t = 30.0
     while t > 0.0:
@@ -254,6 +290,7 @@ def DANCE(o):                    # KH1 sub 14
         if FLATDIST(o) > 400.0:
             spd = spd * 1.3; near = 50.0; far = 100.0
         motion_change(o[4], m, 0.0)
+        if m > 216: obj_se(o, 869835 + m)
         if m == 216: BLADES(o, 1601, 80.0, 24.0, 36.0)
         if m == 217: BLADES(o, 1601, 80.0, 2.0, 40.0)
         if m == 218: BLADES(o, 1601, 80.0, 4.0, 38.0)
@@ -265,23 +302,47 @@ def DANCE(o):                    # KH1 sub 14
     BLADESOFF(o)
     HOLD(o, 222, 0.0, 0)
 
-def BULLETS(o):                  # 12 bullets on a circle, charged for 30 frames
+def BULLETS(o):                  # KH1 bd 01: 12 bullets on a circle; they drift for 15 ticks, charge and then leave one after the other
+    fx_bind(o, 19, 1, 0)
     c = pos(o); c[4] = c[4,f] - 110.0
     d = TODIR(o); s = roty(d, 1.5707963)
     n = 0
     while n < 12:
         a = itof(n) * 0.5235988
-        p = vadd(c, vmul(s, cos(a) * 90.0)); p[4] = p[4,f] + sin(a) * 90.0
-        SHOT(o, 1601, 40.0, p, d, 54.0, 30.0 + itof(n) * 2.0, 60.0, 21, 20, -1)
+        r = vmul(s, cos(a)); r[4] = sin(a); r[12] = 1.0
+        p = vadd(c, vmul(r, 90.0)); p[12] = 1.0
+        b = NEWB(o, RINGB_T, 1601, 40.0)
+        b[112,v] = p; b[96,v] = r
+        b[84] = 30.0; b[88] = 60.0; b[128] = 54.0; b[132] = 20; b[136] = -1; b[140] = 21
+        b[72] = 1601 + n * 10000
         n += 1
+
+def RINGB_T(b):
+    INITB(b)
+    n = b[72] / 10000; b[72] = 1601
+    yield_()
+    while b[84,f] > 0.0:
+        b[84] = b[84,f] - ft(); yield_()
+    b[64] = fx_pos(b[0,v], 20, b[112,v], 1, 0)
+    t = 15.0
+    while t > 0.0:
+        vaddf(b[112,v], b[96,v], 4.0 * ft())
+        if ACT(b[64]): fx_setpos(b[64], b[112,v])
+        yield_(); t -= ft()
+    b[64] = KILL(b[64])
+    b[84] = 78.0 + itof(n) * 2.0
+    b[64] = fx_pos(b[0,v], 21, b[112,v], 1, 0)
+    while b[84,f] > 0.0:
+        b[84] = b[84,f] - ft(); yield_()
+    b[64] = KILL(b[64])
+    FLY(b)
 
 def RING(o):                     # KH1 sub 8
     n = 0
     if PHASE == 2:
         n = ftoi(randr(3.0, 5.99))
         HOLD(o, 226, 8.0, 1)
-    if FX:
-        fx_bind(o, 19, 1, 0); BULLETS(o)
+    if FX: BULLETS(o)
     STRAFE(o, n)
 
 def STRAFE(o, n):
@@ -333,8 +394,10 @@ def BEAMHIT(b):                  # burst on the floor and the hit, placed on the
     if reach < 1000.0:
         p = vadd(b[112,v], vmul(b[96,v], reach)); p[12] = 1.0
         if ACT(b[132]): fx_setpos(b[132], p)
-        else: b[132] = fx_pos(b[0,v], 34, p, 1, 0)
-    elif ACT(b[132]): fx_kill(b[132])
+        else:
+            b[132] = KILL(b[132])
+            b[132] = fx_pos(b[0,v], 34, p, 1, 0)
+    else: b[132] = STOP(b[132])
     p = tpos(tgt(b[0,v])); p[4] = p[4,f] - 80.0
     p = vsub(p, b[112,v])
     t = p[0,f] * b[96,f] + p[4,f] * b[100,f] + p[8,f] * b[104,f]
@@ -356,14 +419,14 @@ def BEAM_T(b):
     while motion_id(b[4]) == 238:
         b[112,v] = bone(b[0,v], 83, vec(0.0, 0.0, 0.0, 1.0))
         BEAMDIR(b)
-        if not ACT(b[64]): b[64] = fx_pos(b[0,v], 33, b[112,v], 1, 0)
+        if not ACT(b[64]):
+            b[64] = KILL(b[64])
+            b[64] = fx_pos(b[0,v], 33, b[112,v], 1, 0)
         if b[64] != 0:
             fx_setpos(b[64], b[112,v]); fx_setdir(b[64], b[96,v])
         BEAMHIT(b)
         yield_()
-    if ACT(b[132]): fx_kill(b[132])
-    if ACT(b[64]): fx_kill(b[64])
-    b[64] = 0
+    b[132] = STOP(b[132]); b[64] = STOP(b[64])
     FREEB(b)
 
 def LASER(o):                    # KH1 sub 9
@@ -418,12 +481,13 @@ def THROW(o):                    # KH1 sub 11: both blades fly ahead and burst
     motion_change(o[4], 229, 4.0)
     if FX:
         fx_bind(o, 24, 1, 0); fx_bind(o, 25, 1, 0)
-        THROWN(o, 168, 14.0, spd, out_, -1.0); THROWN(o, 97, 28.0, spd, out_, 1.0)
+        THROWN(o, 97, 14.0, spd, out_, 1.0); THROWN(o, 168, 28.0, spd, out_, -1.0)
     else: BLADES(o, 1601, 80.0, 10.0, 18.0)
     FINISH(o, 229, 0)
 
 def STANCE(o):                   # KH1 sub 12: hit it in the stance and it answers with the lunge
     motion_change(o[4], 210, 4.0)
+    MSE(o, 49, 6.0); MSE(o, 46, 18.0)
     if FX:
         BLADESOFF(o)
         TICKFACE(o, 20.0)
@@ -438,6 +502,7 @@ def STANCE(o):                   # KH1 sub 12: hit it in the stance and it answe
             LUNGE(o)
             return
     motion_change(o[4], 212, 0.0)
+    MSE(o, 46, 14.0)
     if FX:
         BLADESOFF(o)
         fx_bind(o, 12, 1, 0); fx_bind(o, 14, 1, 0)
@@ -460,8 +525,7 @@ def TETHER_T(b):
         fx_setscale(b[64], vec(1.0, 1.0, n / 800.0, 1.0))
         fx_setdir(b[64], d)
         yield_()
-    if ACT(b[64]): fx_kill(b[64])
-    b[64] = 0
+    b[64] = STOP(b[64]); b[132] = STOP(b[132])
     q = tpos(tgt(b[0,v])); q[4] = q[4,f] - 90.0
     fx_pos(b[0,v], 46, q, 1, 0)
     FREEB(b)
@@ -478,6 +542,7 @@ def ORB_T(b):
     while motion_id(b[4]) == b[92]:
         if not ACT(b[64]):
             b[88] = 0.0
+            b[64] = KILL(b[64])
             b[64] = fx_pos(b[0,v], 41, tpos(tgt(b[0,v])), 1, 0)
         p = bone(b[0,v], 168, vec(0.0, 0.0, 0.0, 1.0))
         q = tpos(tgt(b[0,v])); q[4] = q[4,f] - 90.0
@@ -488,8 +553,7 @@ def ORB_T(b):
         b[88] = b[88,f] + ft() * 0.016667
         if b[88,f] >= 1.0: b[88] = 0.0
         yield_()
-    if ACT(b[64]): fx_kill(b[64])
-    b[64] = 0
+    b[64] = STOP(b[64])
     FREEB(b)
 
 def GRAB(o):                     # KH1 sub 16/17
@@ -501,7 +565,9 @@ def GRAB(o):                     # KH1 sub 16/17
         d = TODIR(o)
         SHOT(o, 1601, 60.0, p, d, 60.0, 8.0, 20.0, -1, -1, -1)
         TICKFACE(o, 8.0)
-        fx_bind(o, 37, 1, 0); fx_bind(o, 38, 1, 0)
+        fx_bind(o, 37, 1, 0)
+        EFHAN = KILL(EFHAN)
+        EFHAN = fx_bind(o, 38, 1, 0)
     elif FLATDIST(o) < 300.0: BLADE(o, -1, 1601, 240.0, 8.0, 12.0)
     FINISH(o, 230, 1)
     if FX and not GRABBED: WAIT(14.0)
@@ -513,7 +579,9 @@ def GRAB(o):                     # KH1 sub 16/17
         BLADES(o, 1601, 90.0, 120.0, 30.0)
         BLADES(o, 654, 110.0, 154.0, 24.0)
         FINISH(o, 231, 1)
+        if FX: EFHAN = STOP(EFHAN)
     else:
+        if FX: EFHAN = STOP(EFHAN)
         if PHASE == 1: COUNT += 2
         HOLD(o, 232, 0.0, 0)
 
@@ -678,7 +746,7 @@ def DEATH(o):                    # KH1 death motion and burst
     motion_change(o[4], 73, 4.0)
     if FX:
         ENDCHARGE(o); SWORDS(o, 0); BLADESOFF(o)
-        if ACT(EFORB): fx_kill(EFORB)
+        EFORB = STOP(EFORB)
         fx_bind(o, 49, 1, 0)
     FINISH(o, 73, 0)
     fadeout(o[4], 60.0)

@@ -22,23 +22,24 @@ END=1722
 TEXT=[(489,537,'¿Quién eres?'),(552,645,'Vaya... Parece que tú también\neres especial.'),(652,690,'¿Ansem?'),(735,845,'Ese nombre me resulta familiar.'),(872,990,'Me recuerdas a él.'),
       (1012,1085,'¿Qué quieres decir?'),(1135,1243,'Que no estás completo.'),(1260,1352,'Eres un ser incompleto.'),(1374,1462,'Permíteme...'),(1482,1585,'...poner a prueba tu fuerza.')]
 MSG0=20001
-S_=lambda t:t-40 if t>=357 else t
-SHOT=[(S_(a),S_(b-1)+1,*c) for a,b,*c in SHOT]; TEXT=[(S_(a),S_(b),c) for a,b,c in TEXT]; END=S_(END)
+CUT=150   # the first KH1 shot (the boss far away, half transparent) came out black in the game, so the scene starts on Sora
+S_=lambda t:(t-40 if t>=357 else t)-CUT
+SHOT=SHOT[1:]; SHOT=[(S_(a),S_(b-1)+1,*c) for a,b,*c in SHOT]; TEXT=[(S_(a),S_(b),c) for a,b,c in TEXT]; END=S_(END)
 # boss: (frame, anb, length, motion start, loop start, loop end, blend)
 BM=[(58,2,36,0,0,36,0),(225,2,36,0,0,36,0),(267,2,36,0,0,36,0),(357,3,50,0,-1,-1,0),(407,1,120,0,0,120,5),(692,4,111,0,57,111,0),(852,1,120,0,0,120,0),(880,5,47,0,25,47,8),(1120,1,120,0,0,120,0),(1470,6,126,START6,88,126,0)]
 W=5.2 # walk speed, from the feet of the walk motion
-BMOVE=[(58,92,1413,0),(225,42,808,0),(267,50,638,0)]          # frame, frames, x0 ; facing -x
+BMOVE=[(58,92,1413,0),(225,40,808,0),(267,47,638,0)]          # frame, frames, x0 ; facing -x
 BPOS=[(357,-535,-90),(692,-535,-90),(1120,-535,90),(1470,-535,90)]
 ALPHA=[(58,0,48,15),(78,48,16,15),(96,16,72,20),(225,128,64,15),(267,16,128,20)]
 SORA=[(0,709),(225,709),(267,709),(357,536),(1000,536),(1250,536)]    # idle, facing -x
 DRAW=1590
-BM=[(S_(a),*c) for a,*c in BM]; BPOS=[(S_(a),*c) for a,*c in BPOS]; SORA=[(S_(a),c) for a,c in SORA]; DRAW=S_(DRAW)
+BM=[(S_(a),*c) for a,*c in BM if a>=CUT]; BMOVE=[(S_(a),*c) for a,*c in BMOVE if a>=CUT]; ALPHA=[(S_(a),*c) for a,*c in ALPHA if a>=CUT]; BPOS=[(S_(a),*c) for a,*c in BPOS]; SORA=[(max(0,S_(a)),c) for a,c in SORA]; DRAW=S_(DRAW)
 def events(name,story):
     E=[]; a=lambda t,**k:E.append([t,k])
     mem=2141184
     a('SetProject',MemSize=mem,Version=2,ObjCameraType=0,Name=name); a('SetupEvent'); a('EventStart',FadeIn=20,Unused=0); a('SetEndFrame',EndFrame=END+20,Unused=18)
     S=[]
-    m=lambda o,i,n:S.append(['ReadMotion',dict(ObjectId=o,ActorId=i,DeleteFlag=0,Name=n)])
+    m=lambda o,i,n:S.append(['ReadMotion',dict(ObjectId=o,ActorId=i,DeleteFlag=0,Name=n)])   # flag set below: 1 = keep it after its first use
     act=[(BOSS,0,'b_ex3010'),(571,1,'p_ex100'),(573,2,'w_ex010')]
     for o,i,n in act: S.append(['ReadActor',dict(ObjectId=o,ActorId=i,Name=n)])
     for k in sorted({x[1] for x in BM}): m(BOSS,0,'anm_ex/EEX9%04dE'%k)
@@ -62,12 +63,15 @@ def events(name,story):
     for f,l,x,_ in BMOVE: q(f,3,'SeqPosMove',PutId=0,Frame=f,StartPositionX=x,StartPositionY=0,StartPositionZ=-2,EndPositionX=x-W*l,EndPositionY=0,EndPositionZ=-2,RotationX=0,RotationY=-90,RotationZ=0,Length=l,Unk=0)
     for f,x,r in BPOS: pos(f,0,x,r)
     for f,x,y,t in ALPHA: q(f,4,'SeqAlpha',StartFrame=f,EndFrame=f,StartAlpha=x,EndAlpha=y,Time=t,PutId=0)
-    q(150,2,'SeqActorLeave',Frame=150,ActorId=0)
     for i,(s,e,_) in enumerate(TEXT): q(s,5,'SeqSubtitle',FrameStart=s,Index=i,MessageId=MSG0+i,HideFlag=0); q(e,5,'SeqSubtitle',FrameStart=e,Index=i,MessageId=MSG0+i,HideFlag=1)
     q(1,4,'WideMask',StartFrame=1,Flag=1)
     q(0,4,'SeqPlayBgm',Frame=0,VolumeContinue=0,VolumeStart=0 if story else 2,VolumeEnd=2,FadeFrame=1 if story else 3,Bank=0)
-    if not story: q(10,4,'SetBgm',Frame=10,BankIndex=0,BgmId=BGM); q(1145,4,'SeqPlayBgm',Frame=1145,VolumeContinue=0,VolumeStart=0,VolumeEnd=0,FadeFrame=0,Bank=0)
-    q(258,4,'SeqFade',FrameIndex=258,Duration=8,Type=2); q(268,4,'SeqFade',FrameIndex=268,Duration=6,Type=5); q(1662,4,'SeqFade',FrameIndex=1662,Duration=20,Type=1)
+    if not story: q(10,4,'SetBgm',Frame=10,BankIndex=0,BgmId=BGM); q(1145-CUT,4,'SeqPlayBgm',Frame=1145-CUT,VolumeContinue=0,VolumeStart=0,VolumeEnd=0,FadeFrame=0,Bank=0)
+    F=(258-CUT,268-CUT,1662-CUT); q(F[0],4,'SeqFade',FrameIndex=F[0],Duration=8,Type=2); q(F[1],4,'SeqFade',FrameIndex=F[1],Duration=6,Type=5); q(F[2],4,'SeqFade',FrameIndex=F[2],Duration=20,Type=1)
+    # with flag 0 the game throws a motion away after its first use, and playing it again closes the game (exe offset 0x2d22c6, test 12)
+    plays=[(x[2][1]['ActorId'],x[2][1]['Path']) for x in Q if x[2][0]=='SeqPlayAnimation']; have={(d['ActorId'],d['Name']) for t,d in S if t=='ReadMotion'}; assert set(plays)<=have,set(plays)-have
+    for t,d in S:
+        if t=='ReadMotion': d['DeleteFlag']=int(plays.count((d['ActorId'],d['Name']))>1)
     return E+CQ+[x[2] for x in sorted(Q,key=lambda x:(x[0],x[1]))]
 if __name__=='__main__':
     import subprocess
