@@ -21,6 +21,26 @@ assets:
     method: spawnpoint
     source:
     - name: files/ard/eh14/b_40.yml
+  - name: "609"
+    type: Event
+    method: copy
+    source:
+    - name: files/ard/eh14/609.ev
+  - name: "119"
+    type: Event
+    method: copy
+    source:
+    - name: files/ard/eh14/119.ev
+  - name: evt
+    type: AreaDataScript
+    method: areadatascript
+    source:
+    - name: files/ard/eh14/evt_3a.areadataprogram
+  - name: evt
+    type: AreaDataScript
+    method: areadatascript
+    source:
+    - name: files/ard/eh14/evt_65.areadataprogram
 - name: msn/jp/EH14_MS103.bar
   method: copy
   multi:
@@ -272,3 +292,95 @@ assets:
   - name: remastered/map/eh14.map/-18.png
   source:
   - name: files/remastered/map/-18.png
+- name: anm/us/ex/b_ex3010/EEX90001E.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/b_ex3010/EEX90001E.anb
+  - name: anm/fr/ex/b_ex3010/EEX90001E.anb
+  - name: anm/gr/ex/b_ex3010/EEX90001E.anb
+  - name: anm/it/ex/b_ex3010/EEX90001E.anb
+  - name: anm/sp/ex/b_ex3010/EEX90001E.anb
+  - name: anm/uk/ex/b_ex3010/EEX90001E.anb
+  - name: anm/jp/ex/b_ex3010/EEX90001E.anb
+  source:
+  - name: files/anm/EEX90001E.anb
+- name: anm/us/ex/b_ex3010/EEX90002E.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/b_ex3010/EEX90002E.anb
+  - name: anm/fr/ex/b_ex3010/EEX90002E.anb
+  - name: anm/gr/ex/b_ex3010/EEX90002E.anb
+  - name: anm/it/ex/b_ex3010/EEX90002E.anb
+  - name: anm/sp/ex/b_ex3010/EEX90002E.anb
+  - name: anm/uk/ex/b_ex3010/EEX90002E.anb
+  - name: anm/jp/ex/b_ex3010/EEX90002E.anb
+  source:
+  - name: files/anm/EEX90002E.anb
+- name: anm/us/ex/b_ex3010/EEX90003E.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/b_ex3010/EEX90003E.anb
+  - name: anm/fr/ex/b_ex3010/EEX90003E.anb
+  - name: anm/gr/ex/b_ex3010/EEX90003E.anb
+  - name: anm/it/ex/b_ex3010/EEX90003E.anb
+  - name: anm/sp/ex/b_ex3010/EEX90003E.anb
+  - name: anm/uk/ex/b_ex3010/EEX90003E.anb
+  - name: anm/jp/ex/b_ex3010/EEX90003E.anb
+  source:
+  - name: files/anm/EEX90003E.anb
+- name: anm/us/ex/b_ex3010/EEX90004E.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/b_ex3010/EEX90004E.anb
+  - name: anm/fr/ex/b_ex3010/EEX90004E.anb
+  - name: anm/gr/ex/b_ex3010/EEX90004E.anb
+  - name: anm/it/ex/b_ex3010/EEX90004E.anb
+  - name: anm/sp/ex/b_ex3010/EEX90004E.anb
+  - name: anm/uk/ex/b_ex3010/EEX90004E.anb
+  - name: anm/jp/ex/b_ex3010/EEX90004E.anb
+  source:
+  - name: files/anm/EEX90004E.anb
+- name: anm/us/ex/b_ex3010/EEX90005E.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/b_ex3010/EEX90005E.anb
+  - name: anm/fr/ex/b_ex3010/EEX90005E.anb
+  - name: anm/gr/ex/b_ex3010/EEX90005E.anb
+  - name: anm/it/ex/b_ex3010/EEX90005E.anb
+  - name: anm/sp/ex/b_ex3010/EEX90005E.anb
+  - name: anm/uk/ex/b_ex3010/EEX90005E.anb
+  - name: anm/jp/ex/b_ex3010/EEX90005E.anb
+  source:
+  - name: files/anm/EEX90005E.anb
+- name: anm/us/ex/b_ex3010/EEX90006E.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/b_ex3010/EEX90006E.anb
+  - name: anm/fr/ex/b_ex3010/EEX90006E.anb
+  - name: anm/gr/ex/b_ex3010/EEX90006E.anb
+  - name: anm/it/ex/b_ex3010/EEX90006E.anb
+  - name: anm/sp/ex/b_ex3010/EEX90006E.anb
+  - name: anm/uk/ex/b_ex3010/EEX90006E.anb
+  - name: anm/jp/ex/b_ex3010/EEX90006E.anb
+  source:
+  - name: files/anm/EEX90006E.anb
+- name: bgm/music698.win32.scd
+  method: copy
+  source:
+  - name: files/bgm/music698.win32.scd
+- name: msg/us/eh.bar
+  method: binarc
+  multi:
+  - name: msg/fr/eh.bar
+  - name: msg/gr/eh.bar
+  - name: msg/it/eh.bar
+  - name: msg/sp/eh.bar
+  - name: msg/uk/eh.bar
+  - name: msg/jp/eh.bar
+  source:
+  - name: eh
+    type: list
+    method: kh2msg
+    source:
+    - name: files/msg/eh.yml
+      language: en
