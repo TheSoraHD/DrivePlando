@@ -113,7 +113,9 @@ def sysc(st,a,b):
     elif k==(1,3): st.append(99)
     elif k==(2,39): assert pops(st,1)[0] in alive['atk']; st.append(int(random.random()<.01))
     elif k==(1,233): a_,v,i=pops(st,3); assert a_==89 and v>0; PL['hp']=v; stats['drain']+=1
-    elif k==(1,237): v=pops(st,5); assert sorted(v[:4])==[104,104,104,672]; SEALED[0]+=1; S['key']=S['t'] if random.random()<.01 else S.get('key')
+    elif k==(1,155): o_,v,x,y=pops(st,4); assert mem.get(o_+4)==99 and v==-1; PL['hp']+=v; assert PL['hp']>0; stats['drain']+=1; st.append(0)
+    elif k==(2,17): x,o_,p_,q_=pops(st,4); assert x in alive['atk'] and mem.get(o_+4)==99; stats['strikes']+=1
+    elif k==(1,237): v=pops(st,5); assert sorted(v[:4]) in([103]*4,[722,722,722,723]); SEALED[0]+=1; r_=random.random(); S['key']=(S['t'],723) if r_<.004 and v[0]!=103 else (S['t'],722) if r_<.02 and v[0]!=103 else S.get('key')
     elif k==(1,112): o_,f,arg=pops(st,3); assert mem.get(o_+4)==99 and arg and not S.get('hook'); S['hook']=Th(f,[PO,arg]); stats['hook']+=1
     elif k==(1,221): o_,c_,x=pops(st,3); assert mem.get(o_+4)==99 and c_==672; st.append(1)
     elif k==(1,74): assert mem.get(pops(st,1)[0]+4)==99; PL['mo']=0
@@ -165,7 +167,7 @@ def sysc(st,a,b):
     elif k in((1,34),(1,301)): st.append(0)
     else: raise Exception(('syscall',k))
 mem[OBJ+4]=MO; mem[W]=0; mem[W+4]=MO; OBJ=W; PO=new(16); mem[PO+4]=99
-for w in('WPHASE','WCOUNT','WSTEP','WGRAB','WHIDE','WRESTM','WRESTT','WMAGN'): mem[W+WB[w]]=0
+for w in('WPHASE','WCOUNT','WSTEP','WGRAB','WWRONG','WHIDE','WRESTM','WRESTT','WMAGN'): mem[W+WB[w]]=0
 acts={}
 for m in re.finditer(r"pushFromPAi (\w+)[^\n]*\n pushImm (\d+)\n pushImm (\w+)\n(?: pushImm \w+\n){8} syscall 1, 6",T): acts[code[lab[m[1]]][1]]=(int(m[2]),m[3])
 main=Th('TR1',[]); cur=None; FR=int(sys.argv[3]) if len(sys.argv)>3 else 36000; dist=[]; run=lambda t:next(t.gen,'end')
@@ -180,12 +182,12 @@ for t in range(FR):
     if S['act'] is None and cur is None and S['push']: S['act'],S['push']=S['push'],None
     run(main)
     if S.get('hook') and run(S['hook'])=='end': S['hook']=None; assert PL['mo']==0
-    if S.get('key')==t: run(Th('TR11',[PO,672,OBJ])); stats['freed by command']+=1
+    if S.get('key',0) and S['key'][0]==t: run(Th('TR11',[PO,S['key'][1],OBJ])); stats['freed by command' if S['key'][1]==723 else 'wrong']+=1
     for x in list(ths):
         if run(x)=='end': ths.remove(x)
     if S['mv']: S['pos']=[max(-1500,min(1500,a+b)) for a,b in zip(S['pos'],S['mv'])]
     dist.append(math.dist(S['pos'],P))
-assert not S.get('hook') or S['mo']==231; print('hooks',stats['hook'],'freed',stats['freed by command']); print('seal ticks',SEALED[0],'drained',stats['drain'],'gravity',stats['act gravity']); print('phase',[mem[W+WB[w]] for w in('WPHASE','WCOUNT','WSTEP')],'hp',S['hp'],'max stack bytes',mx[0],'max attacks',max(mx[1:] or [0]),'threads left',len(ths),'spawn',stats['spawn'],'free',stats['free'],'left fx/atk',len(alive['fx']),len(alive['atk']))
+assert not S.get('hook') or S['mo']==231; print('hooks',stats['hook'],'freed',stats['freed by command'],'wrong',stats['wrong'],'strikes',stats['strikes']); print('seal ticks',SEALED[0],'drained',stats['drain'],'gravity',stats['act gravity']); print('phase',[mem[W+WB[w]] for w in('WPHASE','WCOUNT','WSTEP')],'hp',S['hp'],'max stack bytes',mx[0],'max attacks',max(mx[1:] or [0]),'threads left',len(ths),'spawn',stats['spawn'],'free',stats['free'],'left fx/atk',len(alive['fx']),len(alive['atk']))
 now=S['t']; print('effects never ended',collections.Counter(USEL[FXN[x]] for x,t0 in alive['fx'].items() if now-t0>LIFE.get(FXN[x],99999) or LIFE.get(FXN[x]) is None))
 print('kept effects never given back',len(OWN),collections.Counter(USEL[FXN[x]] for x in OWN)); print({k:v for k,v in stats.items() if isinstance(k,str)}); print('motions',dict(sorted(S['seen'].items())),'mean dist',sum(dist)/len(dist))
 print([(t//60,n[11:]) for t,n in log if 'act_' in n and 'mode' not in n][:int(sys.argv[4]) if len(sys.argv)>4 else 45])

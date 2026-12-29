@@ -11,7 +11,8 @@ A={2100:(1204,dict(Power=50,RefactSelf=2)),            # blades
    2102:(1204,dict(Power=40)),                         # bullets and thrown orbs
    2103:(1204,dict(Power=25,RefactSelf=2,Interval=16)),# laser rain
    2104:(1204,dict(Power=5)),                          # grab
-   2105:(1836,dict(Power=25))}                         # shield
+   2105:(1836,dict(Power=25)),                         # shield
+   2106:(2029,dict(Power=25,EnemyReaction=0,KnockbackStrength1=0,ComboGroup=0))}   # wrong command in the grab; 2029 is Lingering Will's (Power 400)
 if __name__=='__main__':
     for i in(1204,1836,1601): print({k:v for k,v in row(i).items() if v})
     assert not {r['Id'] for r in R}&set(A) and max(r['Id'] for r in R)<2100

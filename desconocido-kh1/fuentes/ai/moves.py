@@ -669,6 +669,7 @@ def GRAB(o):                     # KH1 sub 16/17
     if FX and not GRABBED: WAIT(14.0)
     if GRABBED:
         motion_change(o[4], 231, 0.0)
+        WRONG = 0
         NEWB(o, HELD_T, 0, 0.0)
         me = vec(0.0, 0.0, 0.0, 0.0); me[4] = player()
         hook(me, HOOKED, o)
@@ -705,8 +706,14 @@ def HELD_T(b):                   # KH1: Sora hangs from the beam and loses healt
         if ACT(b[132]): fx_setpos(b[132], p)
         loss -= ft()
         if loss <= 0.0:
-            loss = 8.0; k = hp(sheet(me), 0)
-            if k > 1: sethp(sheet(me), k - 1, 0)
+            loss = 8.0
+            if hp(sheet(me), 0) > 1: addhp(me, -1, 0, 0)
+        if WRONG:                # "Fall" was chosen: a strike that cannot miss
+            WRONG = 0
+            k = attack_new(b[0,v], 2106, -1, 0)
+            attack_pos(k, p)
+            strike(k, me, 0, 0)
+            attack_free(k)
         if hp(sheet(b[0,v]), 0) < h: GRABBED = 0
         yield_()
         t += ft()
@@ -716,7 +723,7 @@ def HELD_T(b):                   # KH1: Sora hangs from the beam and loses healt
 def HOOKED(me, o):               # runs on Sora in place of the player's control (trap_obj_hook) until it returns, as KH2's Roxas and Zexion do
     idle(me)
     motion_change(me[4], 10, 4.0)
-    t = 0.0; mix = 0.0; n = 0
+    t = 0.0; mix = 24.0; long = 24.0; n = -1
     while t < 146.0 and GRABBED and motion_id(o[4]) == 231:
         q = vadd(pos(o), vmul(TODIR(o), 190.0))
         p = pos(me)
@@ -724,18 +731,21 @@ def HOOKED(me, o):               # runs on Sora in place of the player's control
         setpos(me, p)
         if motion_id(me[4]) != 10 or motion_end(me[4]): motion_change(me[4], 10, 4.0)
         mix -= ft()
-        if mix <= 0.0:
-            mix = 50.0; n = ftoi(randf(3.99))
-        if can_cmd(me, 672, o): SEAL(o, n)
+        if mix <= 0.0:           # the menu slows down, as Lingering Will's
+            long += 6.0; mix = long
+            n = n + 1 + ftoi(randf(2.99))
+            if n > 3: n -= 4
+        SEAL(o, n)
         yield_()
         t += ft()
     idle(me)
 
-def SEAL(o, n):                  # KH2's Roxas: 104 is the "?" command that does nothing, 672 the one that breaks free (TR11 in build.py)
-    if n == 0: cmdtop(672, 104, 104, 104, o)
-    elif n == 1: cmdtop(104, 672, 104, 104, o)
-    elif n == 2: cmdtop(104, 104, 672, 104, o)
-    else: cmdtop(104, 104, 104, 672, o)
+def SEAL(o, n):                  # Lingering Will (B_EX420): 103 "-" while it starts, then three 722 "Fall" and one 723 "Escape"
+    if n < 0: cmdtop(103, 103, 103, 103, o)
+    elif n == 0: cmdtop(723, 722, 722, 722, o)
+    elif n == 1: cmdtop(722, 723, 722, 722, o)
+    elif n == 2: cmdtop(722, 722, 723, 722, o)
+    else: cmdtop(722, 722, 722, 723, o)
 
 # ---- decisions: one call picks one move; STEPN remembers the place in KH1's sequence
 def DECIDE(o):

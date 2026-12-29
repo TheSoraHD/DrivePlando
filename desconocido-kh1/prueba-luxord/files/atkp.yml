@@ -196,3 +196,36 @@
   RandomEffect: 0
   Kind: 0
   HpDrain: 0
+- SubId: 0
+  Id: 2106
+  Type: 1
+  CriticalAdjust: 0
+  Power: 25
+  Team: 0
+  Element: 0
+  EnemyReaction: 0
+  EffectOnHit: 0
+  KnockbackStrength1: 0
+  KnockbackStrength2: 0
+  Unknown: 0
+  Flags: 0
+  RefactSelf: 2
+  RefactOther: 1
+  ReflectedMotion: 0
+  ReflectHitBack: 0
+  ReflectAction: 0
+  ReflectHitSound: -1
+  ReflectRC: 0
+  ReflectRange: 0
+  ReflectAngle: 0
+  DamageEffect: 0
+  Switch: 0
+  Interval: 0
+  FloorCheck: 0
+  DriveDrain: 0
+  RevengeDamage: 10
+  AttackTrReaction: 0
+  ComboGroup: 0
+  RandomEffect: 0
+  Kind: 0
+  HpDrain: 0
