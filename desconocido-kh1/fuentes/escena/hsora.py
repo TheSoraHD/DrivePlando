@@ -58,7 +58,7 @@ def face(X,W):   # W: the body's pose; returns it with KH1's expression X on
         Z=np.eye(4); Z[:3,:3]=HB[b][:3,:3]@rodr(r); Z[3,:3]=HB[b][3,:3]+d; Y[b]=Z@head
     for b in range(142,198): W[b]=Y[b] if b in Y else (TL[b] if b in TEETH else HL[b])@W[HP[b]]   # teeth: fixed to the head and to the jaw, as KH2 does
     # clenched teeth behind open lips (KH1's bared teeth): the lower row stays just above the lower lip and the upper row comes down in front of it
-    hi=np.linalg.inv(head); tip=(np.array([0,140.15,5.48,1])@np.linalg.inv(HB[167])@W[167]@hi)[1]; s_=max(0,tip-(Y[162]@hi)[3,1]-.65)*go; q_=max(0,s_-.25); s_=min(s_,.3+.4*max(0,s_-.3))
+    hi=np.linalg.inv(head); tip=(np.array([0,140.15,5.48,1])@np.linalg.inv(HB[167])@W[167]@hi)[1]; s_=max(0,tip-(Y[162]@hi)[3,1]-.65)*go; q_=max(0,s_-.25)*.45; s_=min(s_,.25+.1*max(0,s_-.25))
     for b,dy in((167,-s_),(197,-q_)): m_=np.eye(4); m_[3,1]=dy; W[b]=W[b]@hi@m_@head
     k=lids(X)
     for b in LID: v=[lid(b,c,k[0 if b<175 else 1]) for c in range(9)]; W[b]=p100.mat(v[:3],v[3:6],v[6:])@W[HP[b]]

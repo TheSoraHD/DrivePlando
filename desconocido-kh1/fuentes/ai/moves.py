@@ -533,11 +533,11 @@ def BEAMDIR(b):                  # KH1: a new aim point every 50 to 70 ticks; th
     b[96,v] = d
 
 def BEAMHIT(b):                  # burst on the floor and the hit, placed on the beam next to the target
-    p = pos(b[0,v]); reach = 1000.0
+    p = pos(b[0,v]); reach = 1900.0   # the length of the beam
     if b[100,f] > 0.05:
         t = (p[4,f] - b[116,f]) / b[100,f]
         if t < reach: reach = t
-    if reach < 1000.0:
+    if reach < 1900.0:
         p = vadd(b[112,v], vmul(b[96,v], reach)); p[12] = 1.0
         if ACT(b[132]): fx_setpos(b[132], p)
         else:
@@ -561,11 +561,10 @@ def BEAMHIT(b):                  # burst on the floor and the hit, placed on the
 def BEAM_T(b):
     INITB(b)
     yield_()
-    while motion_id(b[4]) == 237: yield_()
-    late = 8.0                   # the motion starts again every second: a gap of a few ticks is not the end
-    while late > 0.0:
+    late = 1200.0                # it lasts as long as the light of the attack (EFCHB), which ENDCHARGE puts out; before test 24 it followed the motion number
+    grow = 0.05
+    while late > 0.0 and EFCHB != 0:
         late -= ft()
-        if motion_id(b[4]) == 238: late = 8.0
         b[112,v] = bone(b[0,v], 83, vec(0.0, 0.0, 0.0, 1.0))
         BEAMDIR(b)
         b[160] = b[160,f] - ft()
@@ -573,9 +572,12 @@ def BEAM_T(b):
             b[160] = 150.0; b[64] = STOP(b[64])
         if not ACT(b[64]):
             b[64] = KILL(b[64])
-            b[64] = fx_pos(b[0,v], 33, b[112,v], 1, 0)
+            b[64] = fx_pos(b[0,v], 133, b[112,v], 1, 0)
         if b[64] != 0:
-            fx_setpos(b[64], b[112,v]); fx_setdir(b[64], b[96,v])
+            grow += 0.125 * ft()     # it shoots out of the chest and its width trembles
+            if grow > 1.0: grow = 1.0
+            w = randr(0.8, 1.2)
+            fx_setpos(b[64], b[112,v]); fx_setdir(b[64], b[96,v]); fx_setscale(b[64], vec(w, w, grow, 1.0))
         BEAMHIT(b)
         yield_()
     b[132] = STOP(b[132]); b[64] = STOP(b[64])
@@ -587,10 +589,10 @@ def LASER(o):                    # KH1 sub 9
     motion_change(o[4], 237, 8.0)
     if FX:
         fx_bind(o, 30, 1, 0); EFCHA = fx_bind(o, 31, 1, 0)
-        BEAM(o, 0.0); BEAM(o, 0.5236); BEAM(o, -0.5236); BEAM(o, 1.0472); BEAM(o, -1.0472)
     APPROACH(o, 237)
     if FX:
         SWORDS(o, 0); EFCHB = fx_bind(o, 32, 1, 0)
+        BEAM(o, 0.0); BEAM(o, 0.5236); BEAM(o, -0.5236); BEAM(o, 1.0472); BEAM(o, -1.0472)
     n = 10
     while n > 0:
         motion_start(o[4], 238, 0.0)

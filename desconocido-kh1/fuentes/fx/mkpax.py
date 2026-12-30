@@ -88,8 +88,40 @@ def along(r):   # the rotation followed by a quarter turn about Y (vectors are r
 mverts=[]; blend=[]
 eff={e[2]:(x.dpd.index(e[0]),e[1],e[4],e[5]) for e in x.eff}
 dbeam=eff[33][:2] if SCN is None else (-1,-1)
+# 133 = the laser rain built from parts already seen working in KH2: the emitters of the thrown orb (26) and the textures of its block, with KH1's own beam shape (test 24)
+NB=133; orb=eff[26][:2] if SCN is None else (-1,-1); KB=1000
+if SCN is None: eff[NB]=(orb[0],KB,eff[33][2],eff[33][3])
+def beamdata(c,model):
+    c=bytearray(c); B=0x110; el=u(c,B+12)[0]; H=u(c,B+el+4,f'{u(c,B+el)[0]}I')
+    # emitter: colour (0-255), width, twist
+    LOOK={0:((70,130,255),5.2),6:((120,190,255),2.6),7:((255,255,255),1.7)}
+    for j,h in enumerate(H):
+        if j not in LOOK: struct.pack_into('<I',c,B+h+16,0x7fffffff); continue
+        col,w=LOOK[j]; seen=set()
+        for q in range(u(c,B+h+0x26,'h')[0]):
+            pid,ps,ec,pp,uv=u(c,B+h+0x28+16*q,'IHHII'); a=B+pp+4; seen.add(pid)
+            if pid in(211,213,214): assert ec==1; struct.pack_into('<3I',c,a,0,0,0)
+            if pid==215: assert ec==1; struct.pack_into('<3f',c,a,w,w,12.)
+            if pid==43: assert ec==1; struct.pack_into('<4H',c,a,*[v*128 for v in col],0x4000)
+            if pid==219: v=u(c,a,'9I'); assert v[7]==0x20048 and v[8]==0,(j,v); struct.pack_into('<9I',c,a,model,0,0,0,0,0,0,0x20048,0)
+        assert {43,113,213,214,215,216,217,219}<=seen,(j,seen)
+    return bytes(c)
+def beammodel(tex):   # KH1's crossed ribbons of the halo, turned to +Z, drawn with the soft round glow of the orb: its middle row, from the centre to the edge
+    p,q=x.dpd[dbeam[0]],ends[dbeam[0]]; b=d[p:q]; r=4; L=[]
+    for k in range(5): n=u(b,r)[0]; L.append(u(b,r+4,f'{n}I')); r+=4+4*n
+    m=bytearray(b[L[3][1]:L[3][2]]); va,na=u(m,24,'2I'); cnt=u(m,34,'H')[0]; fa=u(m,20)[0]; assert na-va==6*cnt and cnt==294
+    for a in range(16+va,16+va+12*cnt,6): X,Y,Z=u(m,a,'3h'); struct.pack_into('<3h',m,a,X,Z,-Y)
+    k=0
+    for a in range(16+fa,16+va-7,4):
+        v=u(m,a,'Q')[0]
+        if v>>61==2 and (v>>20)&0x3f==0x13 and v&0x3fff==0x3880: struct.pack_into('<Q',m,a,tex); k+=1
+    n=0
+    for a in range(16+fa+36,16+va-3,4):
+        U,V=u(m,a,'2H')
+        if U in(0x17a0,0x1040) and 0x1000<=V<=0x2000: struct.pack_into('<2H',m,a,0x1400 if U==0x1040 else 0x17e0,0x1800); n+=1
+    assert k==1 and n==4*u(m,32,'H')[0],(k,n,u(m,32,'H')); return bytes(m)
 for di,(p,q) in enumerate(zip(x.dpd,ends)):
-    ks=[eff[n][1] for n in USE if eff[n][0]==di]
+    ks=[eff[n][1] for n in USE if eff[n][0]==di and n!=NB]
     if not ks: continue
     b=bytearray(d[p:q]); r=4; L=[]
     for k in range(5): n=u(b,r)[0]; L.append(u(b,r+4,f'{n}I')); r+=4+4*n
@@ -110,9 +142,15 @@ for di,(p,q) in enumerate(zip(x.dpd,ends)):
             for t0 in(va,na):
                 for i in range(cnt): X,Y,Z=u(b,m_+16+t0+6*i,'3h'); struct.pack_into('<3h',b,m_+16+t0+6*i,X,Z,-Y); ys.append(-Y)
             assert min(ys[:cnt])==0 and max(ys[:cnt])==166,(min(ys[:cnt]),max(ys[:cnt]))
+    if di==orb[0] and SCN is None and NB in USE:
+        t_=[u(b,o+16,'Q')[0] for o in L[1] if u(b,o,'2H')==(0x3020,0x3e04)]; assert len(t_)==1
+        # the new shape goes right after the others, before the last block, as every KH2 file has them
+        at_=L[4][0]; assert at_==min(L[4]) and at_>max(max(l) for l in L[1:4]) and at_%16==0
+        m_=al(beammodel(t_[0])); b[at_:at_]=m_; L[3]=L[3]+(at_,); L[4]=tuple(o+len(m_) for o in L[4]); NM=len(L[3])-1
     body=bytes(b[first:])
     mverts[:]=[u(b,o+32,'H')[0] for o in L[3]]
     P=[pdata(b,bounds[k],bounds[k+1],(di,k)) for k in ks]
+    if di==orb[0] and SCN is None and NB in USE: P.append(beamdata(pdata(b,bounds[orb[1]],bounds[orb[1]+1],(di,KB)),NM)); ks=ks+[KB]
     hl=4+20+4*(len(P)+sum(map(len,L[1:])))+16; hl+=-hl%16; hl+=16; off=[];t=hl
     for c in P: off.append(t); t+=len(c)
     sh=t-first; h=struct.pack('<I',0x96)+struct.pack(f'<{len(P)+1}I',len(P),*off)
@@ -129,7 +167,7 @@ rows=sorted((where[eff[n][:2]],i,n) for i,n in enumerate(USE))
 for (a,k),i,n in rows: o+=struct.pack('<8I',off[a],k,i,0,eff[n][2],eff[n][3],0,0)
 o=al(o+struct.pack(f'<{1+len(dp)}I',len(dp),*off)); assert len(o)==hd; dpx=o+pre+b''.join(dp)
 # elements
-WORLD={42,43,45,40,41,39,15,16,20,21,26,27,28,33,34,35,42,46,47,52,53,70,71}
+WORLD={133,42,43,45,40,41,39,15,16,20,21,26,27,28,33,34,35,42,46,47,52,53,70,71}
 KILL={18,44,50} # loops / long ones that must end with the motion
 import json
 SE=json.load(open('/home/user/kh1boss/se/fxse.json'))   # sound of each effect: bank * 1000 + index

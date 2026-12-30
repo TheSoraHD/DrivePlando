@@ -83,7 +83,7 @@ class Th:
             else: raise Exception(k)
 NOFX=float(sys.argv[5]) if len(sys.argv)>5 else 0.
 ths=[]; FXN={}; OWN=set(); LOOP=set(); PL=dict(mo=0,hp=80,pos=None); SEALED=[0]
-USEL=[0,1,2,3,4,7,8,9,10,11,12,13,14,15,17,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,36,37,38,39,40,41,42,43,45,46,48,49,51,68,69,70,71]; LIFE={i:120 for i,n in enumerate(USEL) if n not in(0,1,2,13,20,21,26,31,32,33,34,39,41,42,43,51,68,70,71)}
+USEL=[0,1,2,3,4,7,8,9,10,11,12,13,14,15,17,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,36,37,38,39,40,41,42,43,45,46,48,49,51,68,69,70,71,133]; LIFE={i:120 for i,n in enumerate(USEL) if n not in(0,1,2,13,20,21,26,31,32,33,133,34,39,41,42,43,51,68,70,71)}
 def isf(*a): assert all(isinstance(x,float) for x in a),a
 def pops(st,n): r=st[-n:] if n else []; del st[len(st)-n:]; return r
 def sysc(st,a,b):
@@ -142,7 +142,7 @@ def sysc(st,a,b):
         ar=pops(st,{21:4,87:4,22:5}[b]); stats['fx%d'%ar[1]]+=1
         if random.random()<NOFX: st.append(0); return      # no room for another effect
         h[0]+=1; st.append(h[0])
-        assert 0<=ar[1]<48,ar; alive['fx'][h[0]]=S['t']; FXN[h[0]]=ar[1]; own=ar[{21:2,87:2,22:3}[b]]==0; own and OWN.add(h[0])
+        assert 0<=ar[1]<49,ar; alive['fx'][h[0]]=S['t']; FXN[h[0]]=ar[1]; own=ar[{21:2,87:2,22:3}[b]]==0; own and OWN.add(h[0])
     elif k==(0,50):
         x=pops(st,1)[0]; assert x,'effect 0 passed to is_active: closes the game'; assert x in OWN,'freed effect passed to is_active: %d'%USEL[FXN[x]]
         if x in alive['fx'] and (S['t']-alive['fx'][x]>LIFE.get(FXN[x],99999) or random.random()<.002): alive['fx'].pop(x)   # effects end by themselves
