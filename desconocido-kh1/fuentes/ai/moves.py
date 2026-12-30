@@ -507,22 +507,35 @@ def APPROACH(o, m):              # KH1 sub 10
             d = TODIR(o); move(o, d, 10.0)
         yield_(); t -= ft()
 
-def BEAM(o, ang:f):              # KH1 bd 03: a steady beam from the chest that swings around the target
+def BEAM(o, ang:f, i):           # KH1 bd 03: a steady beam from the chest; i = its number, 0 to 4
     b = NEWB(o, BEAM_T, 2103, 60.0)
     d = roty(TODIR(o), ang); d[4] = 0.2
     vnorm(d); d[12] = 1.0
     b[96,v] = d; b[144,v] = vec(0.0, 0.0, 0.0, 1.0)
     b[80] = 0; b[84] = 0.0; b[88] = 0.0; b[132] = 0; b[140] = 0; b[160] = 150.0
+    b[136] = i; b[128] = 180.0; b[164] = 0.0; b[168] = 0.0; b[172] = 0.0
 
-def BEAMDIR(b):                  # KH1: a new aim point every 50 to 70 ticks; the turn has inertia, up to 0.03 per tick
-    b[84] = b[84,f] - ft()
+def BEAMDIR(b):                  # KH1: a new aim every 50 to 70 ticks; the push towards it is fixed until the next one, so the beam swings past
+    b[84] = b[84,f] - ft(); b[128] = b[128,f] - ft()
     if b[84,f] <= 0.0:
         b[84] = randr(50.0, 70.0)
-        b[128] = randr(-50.0, 50.0); b[136] = randr(-50.0, 50.0)
-    a = tpos(tgt(b[0,v]))
-    a[0] = a[0,f] + b[128,f]; a[4] = a[4,f] - 80.0; a[8] = a[8,f] + b[136,f]
-    a = vsub(a, b[112,v]); vnorm(a)
-    w = vadd(b[144,v], vmul(vsub(a, b[96,v]), 0.0015 * ft())); w[12] = 0.0
+        # KH1 shares the beams out: Sora, Donald, Goofy, halfway to Donald, halfway to Goofy. Sora is alone here: two points at his sides stand for them
+        i = b[136]
+        if b[128,f] <= 0.0: i = ftoi(randr(0.0, 4.999))
+        s = 0.0
+        if i == 1: s = 300.0
+        if i == 2: s = -300.0
+        if i == 3: s = 150.0
+        if i == 4: s = -150.0
+        a = tpos(tgt(b[0,v]))
+        w = vsub(a, b[112,v]); w[4] = 0.0; vnorm(w)
+        a[0] = a[0,f] + w[8,f] * s + randr(-50.0, 50.0)
+        a[4] = a[4,f] - 80.0 + randr(-50.0, 50.0)
+        a[8] = a[8,f] - w[0,f] * s + randr(-50.0, 50.0)
+        a = vsub(a, b[112,v]); vnorm(a)
+        a = vmul(vsub(a, b[96,v]), 0.003)
+        b[164] = a[0,f]; b[168] = a[4,f]; b[172] = a[8,f]
+    w = vadd(b[144,v], vmul(vec(b[164,f], b[168,f], b[172,f], 0.0), ft())); w[12] = 0.0
     k = vlen(w)
     if k > 0.03: w = vmul(w, 0.03 / k)
     b[144,v] = w
@@ -591,7 +604,7 @@ def LASER(o):                    # KH1 sub 9
     APPROACH(o, 237)
     if FX:
         SWORDS(o, 0); EFCHB = fx_bind(o, 32, 1, 0)
-        BEAM(o, 0.0); BEAM(o, 0.5236); BEAM(o, -0.5236); BEAM(o, 1.0472); BEAM(o, -1.0472)
+        BEAM(o, 0.0, 0); BEAM(o, 0.5236, 1); BEAM(o, -0.5236, 2); BEAM(o, 1.0472, 3); BEAM(o, -1.0472, 4)
     n = 10
     while n > 0:
         motion_start(o[4], 238, 0.0)

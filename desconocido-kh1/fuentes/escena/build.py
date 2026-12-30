@@ -6,10 +6,11 @@ K='/home/user/kh1boss/'; BGM=698; BOSS=2562; Z0=4425
 b=open('/tmp/w/kh1/pc13.ard','rb').read(); base=0x37800+0x600; T=struct.unpack_from('<45I',b,base+16)
 UP={5:36,7:18,8:34,11:22,13:16,14:12,17:10,21:14,23:16,25:18,26:16,31:22,35:12,43:20}   # KH2's Sora is taller
 AZ={}
+NEAR={0:.2}   # the point camera 0 looks at was inside a pillar: same direction, nearer
 def cam(k):
     a=base+T[k]; n=struct.unpack_from('<I',b,a)[0]; o=[]
     for j in range(n):
-        q=a+4+0xd4*j; f=struct.unpack_from('<53f',b,q); t=struct.unpack_from('<I',b,q+8)[0]; u=UP.get(k,0); o.append((t,(f[11],f[12]-u,f[13]),(f[23],f[24]-u,f[25]+AZ.get(k,0)),f[52]))
+        q=a+4+0xd4*j; f=struct.unpack_from('<53f',b,q); t=struct.unpack_from('<I',b,q+8)[0]; u=UP.get(k,0); e=(f[11],f[12]-u,f[13]); l=(f[23],f[24]-u,f[25]+AZ.get(k,0)); r=NEAR.get(k,1.); o.append((t,e,tuple(x+(y-x)*r for x,y in zip(e,l)),f[52]))
     return o
 def samp(ks,t):
     if t<=ks[0][0]: k=ks[0]; return k[1],k[2],k[3]
@@ -47,7 +48,7 @@ class Scene:
     def back(s,n=15): s.f(0,n)
 def entrance():
     s=Scene(); W=s.W
-    s.so(102,0,(0,60),0,2152,-387,-105); s.salpha.append((0,0,0,1)); s.boss(IDLE,0,0,120); s.bat(1413,-90); s.al(0,0,1); s.walpha.append((0,0,0,1)); s.cam(0); s.se(0); W(40)
+    s.so(102,0,(0,60),0,2152,-387,-105); s.salpha.append((0,0,0,1)); s.boss(IDLE,0,0,120); s.bat(1413,-90); s.al(0,0,1); s.walpha.append((0,0,0,1)); s.cam(0); s.se(0); W(2); s.cam(0,1.,2); W(38)   # the first camera of the event came out black until the next one started (tests 12 and 25): same shot, two cameras
     s.so(101,0,None,0,2152,-387,-105); s.salpha.append((s.t+5,0,128,40)); W(40+75)
     s.cam(1,.7); s.se(1,2); s.salpha.append((s.t,128,128,1)); s.so(101,50,None,0,1268,-13); s.on(0,0); W(69); s.so(102,0,(0,60),6,768,-13); W(6)
     s.bwalk(1413,80); s.boss(STEP,0,0,36); s.al(0,56,15); W(20); s.al(56,10,15); W(20); s.al(10,72,15); W(20); s.al(72,0,15); W(21); s.off(0)
