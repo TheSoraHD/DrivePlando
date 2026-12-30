@@ -572,12 +572,11 @@ def BEAM_T(b):
             b[160] = 150.0; b[64] = STOP(b[64])
         if not ACT(b[64]):
             b[64] = KILL(b[64])
-            b[64] = fx_pos(b[0,v], 133, b[112,v], 1, 0)
+            b[64] = fx_pos(b[0,v], 33, b[112,v], 1, 0)
         if b[64] != 0:
-            grow += 0.125 * ft()     # it shoots out of the chest and its width trembles
+            grow += 0.125 * ft()     # it shoots out of the chest
             if grow > 1.0: grow = 1.0
-            w = randr(0.8, 1.2)
-            fx_setpos(b[64], b[112,v]); fx_setdir(b[64], b[96,v]); fx_setscale(b[64], vec(w, w, grow, 1.0))
+            fx_setpos(b[64], b[112,v]); fx_setdir(b[64], b[96,v]); fx_setscale(b[64], vec(1.0, 1.0, grow, 1.0))
         BEAMHIT(b)
         yield_()
     b[132] = STOP(b[132]); b[64] = STOP(b[64])

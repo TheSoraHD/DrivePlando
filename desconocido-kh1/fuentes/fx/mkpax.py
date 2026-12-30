@@ -40,24 +40,17 @@ def pdata(b,o,n,key):
         for h in u(c,B+el+4,f'{u(c,B+el)[0]}I'):
             Q=[u(c,B+h+0x28+16*j,'IHHII') for j in range(u(c,B+h+0x26,'h')[0])]
             if not any(q[0]==219 for q in Q):
-                struct.pack_into('<I',c,B+h+16,0x7fffffff)   # the spot at the far end, behind the walls: its texture is now the solid one of the cores
+                struct.pack_into('<I',c,B+h+16,0x7fffffff)   # the spot at the far end, behind the walls
                 continue
-            glow=k_==0; k_+=1; w=1. if glow else 1.7      # KH1's glow is a flat ribbon lying on its side, almost invisible from Sora's height: the same size both ways here. The two thin cores are wider
-            col=[(110,140,254),(210,200,254),(180,205,254)][k_-1]   # test 20: only two faint stripes were seen in the game. KH1's own colours are dim, and so are its textures (see beamtex)
+            glow=k_==0; k_+=1      # KH1 turns the glow, a flat ribbon, to the camera; here it is the same size both ways
             for pid,ps,ec,pp,uv in Q:
                 if pid in(212,215):
                     for i in range(ec):
-                        X,Y,Z=u(c,B+pp+i*ps+4,'3f'); struct.pack_into('<3f',c,B+pp+i*ps+4,X*w,(X if glow else Z)*w,Y)
-                if pid==43: struct.pack_into('<3H',c,B+pp+4,*[v*128 for v in col])
-                if pid==219 and glow:                 # plain addition, as KH1 writes in the two cores
-                    v=u(c,B+pp+4+28,'I')[0]; assert v==0x200ff,hex(v); struct.pack_into('<I',c,B+pp+4+28,0x20048)
+                        X,Y,Z=u(c,B+pp+i*ps+4,'3f'); struct.pack_into('<3f',c,B+pp+i*ps+4,X,X if glow else Z,Y)
+            # program 115 (pppDrawMatrixWood) turns the beam to the camera around the vertical axis, so in KH2 it ignored fx_setdir. Without it 217 (pppDrawMatrixLoop) draws the beam where the effect points
+            j_=[q[0] for q in Q].index(115); assert [q[0] for q in Q][j_-1:]==[217,115,124,219],Q
+            q_=B+h+0x28; c[q_+16*j_:q_+16*len(Q)]=c[q_+16*(j_+1):q_+16*len(Q)]+b'\0'*16; struct.pack_into('<h',c,B+h+0x26,len(Q)-1)
         assert k_==3
-    # 115 blends with what is already in the alpha of the screen: in KH2 the laser rain only showed over the sphere (test 18). 113 is the plain additive one
-    for h in u(c,B+el+4,f'{u(c,B+el)[0]}I'):
-        for j in range(u(c,B+h+0x26,'h')[0]):
-            pid,ps,ec,pp,uv=u(c,B+h+0x28+16*j,'IHHII')
-            if pid==115: assert (ps,ec)==(4,1); struct.pack_into('<I',c,B+h+0x28+16*j,113); blend.append(key)
-        if key[:2]==dbeam[:2] and u(c,B+h+24,'2I')==(0xfffff000,0xfffff000): struct.pack_into('<2I',c,B+h+24,0x1000,0x2000)
     if grow: struct.pack_into('<I',c,0xf0,(u(c,0xf0)[0]*5//4+1024)&~15)
     return al(bytes(c))
 # KH1 effects also draw from textures shared by the whole game; KH2 keeps its own copies elsewhere. The pairs come from effect
@@ -85,55 +78,17 @@ def along(r):   # the rotation followed by a quarter turn about Y (vectors are r
     if abs(r[2])<1e-6: o=[r[0],r[1]+math.pi/2,0.]
     else: y=math.asin(max(-1,min(1,-M[0,2]))); o=[math.atan2(M[1,2],M[2,2]),y,math.atan2(M[0,1],M[0,0])]
     assert abs(full(o)-M).max()<1e-3,(r,o); return o
-mverts=[]; blend=[]
+mverts=[]
 eff={e[2]:(x.dpd.index(e[0]),e[1],e[4],e[5]) for e in x.eff}
 dbeam=eff[33][:2] if SCN is None else (-1,-1)
-# 133 = the laser rain built from parts already seen working in KH2: the emitters of the thrown orb (26) and the textures of its block, with KH1's own beam shape (test 24)
-NB=133; orb=eff[26][:2] if SCN is None else (-1,-1); KB=1000
-if SCN is None: eff[NB]=(orb[0],KB,eff[33][2],eff[33][3])
-def beamdata(c,model):
-    c=bytearray(c); B=0x110; el=u(c,B+12)[0]; H=u(c,B+el+4,f'{u(c,B+el)[0]}I')
-    # emitter: colour (0-255), width, twist
-    LOOK={0:((70,130,255),5.2),6:((120,190,255),2.6),7:((255,255,255),1.7)}
-    for j,h in enumerate(H):
-        if j not in LOOK: struct.pack_into('<I',c,B+h+16,0x7fffffff); continue
-        col,w=LOOK[j]; seen=set()
-        for q in range(u(c,B+h+0x26,'h')[0]):
-            pid,ps,ec,pp,uv=u(c,B+h+0x28+16*q,'IHHII'); a=B+pp+4; seen.add(pid)
-            if pid in(211,213,214): assert ec==1; struct.pack_into('<3I',c,a,0,0,0)
-            if pid==215: assert ec==1; struct.pack_into('<3f',c,a,w,w,12.)
-            if pid==43: assert ec==1; struct.pack_into('<4H',c,a,*[v*128 for v in col],0x4000)
-            if pid==219: v=u(c,a,'9I'); assert v[7]==0x20048 and v[8]==0,(j,v); struct.pack_into('<9I',c,a,model,0,0,0,0,0,0,0x20048,0)
-        assert {43,113,213,214,215,216,217,219}<=seen,(j,seen)
-    return bytes(c)
-def beammodel(tex):   # KH1's crossed ribbons of the halo, turned to +Z, drawn with the soft round glow of the orb: its middle row, from the centre to the edge
-    p,q=x.dpd[dbeam[0]],ends[dbeam[0]]; b=d[p:q]; r=4; L=[]
-    for k in range(5): n=u(b,r)[0]; L.append(u(b,r+4,f'{n}I')); r+=4+4*n
-    m=bytearray(b[L[3][1]:L[3][2]]); va,na=u(m,24,'2I'); cnt=u(m,34,'H')[0]; fa=u(m,20)[0]; assert na-va==6*cnt and cnt==294
-    for a in range(16+va,16+va+12*cnt,6): X,Y,Z=u(m,a,'3h'); struct.pack_into('<3h',m,a,X,Z,-Y)
-    k=0
-    for a in range(16+fa,16+va-7,4):
-        v=u(m,a,'Q')[0]
-        if v>>61==2 and (v>>20)&0x3f==0x13 and v&0x3fff==0x3880: struct.pack_into('<Q',m,a,tex); k+=1
-    n=0
-    for a in range(16+fa+36,16+va-3,4):
-        U,V=u(m,a,'2H')
-        if U in(0x17a0,0x1040) and 0x1000<=V<=0x2000: struct.pack_into('<2H',m,a,0x1400 if U==0x1040 else 0x17e0,0x1800); n+=1
-    assert k==1 and n==4*u(m,32,'H')[0],(k,n,u(m,32,'H')); return bytes(m)
 for di,(p,q) in enumerate(zip(x.dpd,ends)):
-    ks=[eff[n][1] for n in USE if eff[n][0]==di and n!=NB]
+    ks=[eff[n][1] for n in USE if eff[n][0]==di]
     if not ks: continue
     b=bytearray(d[p:q]); r=4; L=[]
     for k in range(5): n=u(b,r)[0]; L.append(u(b,r+4,f'{n}I')); r+=4+4*n
     etc=u(b,r,'4I'); first=min(o for l in L[1:] for o in l) if any(L[1:]) else len(b)
     assert max(L[0])<first; bounds=list(L[0])+[first]
     n=vram(b,L[1])
-    if di==dbeam[0] and SCN is None:   # beamtex: the clouds of the cores become solid, and the halo reaches a full tone at its centre (it only uses the dark half of its gradient)
-        for j_,t_ in enumerate(L[1][:2]):
-            w_,h_=u(b,t_+12,'2h'); P_=t_+32+w_*h_
-            for i_ in range(256):
-                R_,G_,B_,A_=b[P_+4*i_:P_+4*i_+4]; f_=(lambda v:int(130+v*.49)) if j_==0 else (lambda v:min(255,int(v*3)))
-                b[P_+4*i_:P_+4*i_+4]=bytes([f_(R_),f_(G_),f_(B_),128])
     if di==dbeam[0] and SCN is None:   # turnmodels: (x,y,z) -> (x,z,-y), vertices and normals
         assert len(L[0])==1
         for m_ in L[3]:
@@ -142,15 +97,9 @@ for di,(p,q) in enumerate(zip(x.dpd,ends)):
             for t0 in(va,na):
                 for i in range(cnt): X,Y,Z=u(b,m_+16+t0+6*i,'3h'); struct.pack_into('<3h',b,m_+16+t0+6*i,X,Z,-Y); ys.append(-Y)
             assert min(ys[:cnt])==0 and max(ys[:cnt])==166,(min(ys[:cnt]),max(ys[:cnt]))
-    if di==orb[0] and SCN is None and NB in USE:
-        t_=[u(b,o+16,'Q')[0] for o in L[1] if u(b,o,'2H')==(0x3020,0x3e04)]; assert len(t_)==1
-        # the new shape goes right after the others, before the last block, as every KH2 file has them
-        at_=L[4][0]; assert at_==min(L[4]) and at_>max(max(l) for l in L[1:4]) and at_%16==0
-        m_=al(beammodel(t_[0])); b[at_:at_]=m_; L[3]=L[3]+(at_,); L[4]=tuple(o+len(m_) for o in L[4]); NM=len(L[3])-1
     body=bytes(b[first:])
     mverts[:]=[u(b,o+32,'H')[0] for o in L[3]]
     P=[pdata(b,bounds[k],bounds[k+1],(di,k)) for k in ks]
-    if di==orb[0] and SCN is None and NB in USE: P.append(beamdata(pdata(b,bounds[orb[1]],bounds[orb[1]+1],(di,KB)),NM)); ks=ks+[KB]
     hl=4+20+4*(len(P)+sum(map(len,L[1:])))+16; hl+=-hl%16; hl+=16; off=[];t=hl
     for c in P: off.append(t); t+=len(c)
     sh=t-first; h=struct.pack('<I',0x96)+struct.pack(f'<{len(P)+1}I',len(P),*off)
@@ -167,7 +116,7 @@ rows=sorted((where[eff[n][:2]],i,n) for i,n in enumerate(USE))
 for (a,k),i,n in rows: o+=struct.pack('<8I',off[a],k,i,0,eff[n][2],eff[n][3],0,0)
 o=al(o+struct.pack(f'<{1+len(dp)}I',len(dp),*off)); assert len(o)==hd; dpx=o+pre+b''.join(dp)
 # elements
-WORLD={133,42,43,45,40,41,39,15,16,20,21,26,27,28,33,34,35,42,46,47,52,53,70,71}
+WORLD={42,43,45,40,41,39,15,16,20,21,26,27,28,33,34,35,42,46,47,52,53,70,71}
 KILL={18,44,50} # loops / long ones that must end with the motion
 import json
 SE=json.load(open('/home/user/kh1boss/se/fxse.json'))   # sound of each effect: bank * 1000 + index
@@ -222,4 +171,4 @@ for b in dp:
             c=Image.new('RGBA',S[0][2])
             for z in S: assert z[1][1]+z[0].width<=c.width and z[1][2]+z[0].height<=c.height; c.paste(z[0],z[1][1:])
             save(c)
-print('blend 115 -> 113',blend); print('shared textures',dict(swapped)); print('disabled emitters',off_); print('pax',len(pax),'elements',len(els),'textures',n)
+print('shared textures',dict(swapped)); print('disabled emitters',off_); print('pax',len(pax),'elements',len(els),'textures',n)

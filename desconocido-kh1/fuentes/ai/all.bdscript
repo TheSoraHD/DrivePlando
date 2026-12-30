@@ -5604,7 +5604,7 @@ Z259:
  pushImm 64
  add
  pushFromFSp 0
- pushImm 48
+ pushImm 29
  pushFromFSp 0
  pushImm 112
  add
@@ -5633,10 +5633,6 @@ Z261:
  pushImmf 1
  popToSp 8
 Z265:
- pushImmf 0.8
- pushImmf 1.2
- syscall 0, 18
- popToSp 12
  pushFromFSp 0
  fetchValue 64
  pushFromFSp 0
@@ -5651,9 +5647,9 @@ Z265:
  syscall 0, 41
  pushFromFSp 0
  fetchValue 64
- pushFromFSp 12
+ pushImmf 1
  popToSp 16
- pushFromFSp 12
+ pushImmf 1
  popToSp 20
  pushFromFSp 8
  popToSp 24
