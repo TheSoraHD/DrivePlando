@@ -1339,6 +1339,30 @@ assets:
   - name: voice/fm/event/eh610s14.win32.scd
   source:
   - name: files/voice/eh610s14.win32.scd
+- name: voice/us/event/eh610s15.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s15.win32.scd
+  - name: voice/gr/event/eh610s15.win32.scd
+  - name: voice/it/event/eh610s15.win32.scd
+  - name: voice/sp/event/eh610s15.win32.scd
+  - name: voice/uk/event/eh610s15.win32.scd
+  - name: voice/jp/event/eh610s15.win32.scd
+  - name: voice/fm/event/eh610s15.win32.scd
+  source:
+  - name: files/voice/eh610s15.win32.scd
+- name: voice/us/event/eh610s16.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s16.win32.scd
+  - name: voice/gr/event/eh610s16.win32.scd
+  - name: voice/it/event/eh610s16.win32.scd
+  - name: voice/sp/event/eh610s16.win32.scd
+  - name: voice/uk/event/eh610s16.win32.scd
+  - name: voice/jp/event/eh610s16.win32.scd
+  - name: voice/fm/event/eh610s16.win32.scd
+  source:
+  - name: files/voice/eh610s16.win32.scd
 - name: voice/us/event/eh610v0.win32.scd
   method: copy
   multi:

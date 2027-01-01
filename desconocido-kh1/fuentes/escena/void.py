@@ -61,38 +61,40 @@ def card(l,v): return at(v,l)
 def wcard(n): return at(NV+1+n%6,n//6)       # whisper stills
 def camera(c): return (c[0],c[1],c[2]-D),c      # looks along raw +z
 FI=Image.open(K+'scene/font/evt.png'); FA=np.asarray(FI,float); FG=Image.fromarray(np.clip(FA[...,0]*2*FA[...,3]/max(1,FA[...,3].max()),0,255).astype(np.uint8)); FW=open(K+'scene/font/evt.bin','rb').read(); FC=json.load(open(K+'scene/font/evt.json'))
+GAP=3       # KH1's letters are thin, small, grey and far apart (video of 2027-01-01)
+SCALE=.61; LIT=.72; TRAIL=.38
 def text(txt,w,h,scale,lead=32):
     """white text in KH2's own scene letters (fontimage 'evt', 24x32 cells, twice the size in the remaster)"""
     L=txt.split('\n'); X=[[]for _ in L]; W=[]
     for a,l in enumerate(L):
         x=0
         for c in l:
-            if c==' ': x+=8; continue
-            g=FC[c]; X[a].append((x,g)); x+=FW[g]
+            if c==' ': x+=9+GAP; continue
+            g=FC[c]; X[a].append((x,g)); x+=FW[g]+GAP
         W.append(x)
     mw=max(W); big=Image.new('L',(mw*2+48,lead*2*len(L)+8))
     for a,l in enumerate(X):
         for x,g in l:
             q=FG.crop((g%21*48,g//21*64,g%21*48+FW[g]*2+4,g//21*64+64)); o=(int((mw-W[a])+x*2+8),a*lead*2+2); r=Image.new('L',big.size); r.paste(q,o); big=Image.fromarray(np.maximum(np.asarray(big),np.asarray(r)))
     sc=min(scale,(w-70)/big.width); big=big.resize((round(big.width*sc),round(big.height*sc)),Image.LANCZOS); im=Image.new('L',(w,h)); im.paste(big,((w-big.width)//2,(h-big.height)//2)); WIDTH[txt]=big.width/w
-    return np.asarray(im,float)
+    return 255*(np.asarray(im,float)/255)**1.7
 def blurred(txt,scale,w,h,q=1.6):
     """KH1's blur mixes every picture with the one before, moved a few pixels of a 512 wide screen. NV pictures, 1/30 s apart, that close a loop"""
     T=text(txt,w,h,scale); A=T; out=[]; E=np.zeros_like(T); E[8:-8,16:-16]=1; n=NV//2
     for k in range(2*NV):
         u=(k/2)%n; a=int(u); f=u-a; dx,dy=[MOVE[a][c]*(1-f)+MOVE[(a+1)%n][c]*f for c in(0,1)]
         for _ in range(2): A=np.maximum(T*.8,.88*np.roll(A,(round(dy*q*.6),round(dx*q*.6)),(0,1))*E)
-        if k>=NV: out.append(np.clip(A*.9+T*.25,0,255))
+        if k>=NV: out.append(np.clip(np.maximum(T*LIT,A*TRAIL),0,255))
     return out
 WIDTH={}
 CW,CH=816,144; AW=4096; PA=5*28     # pictures in one sheet
 def atlases():
     S=[np.zeros((4096,AW)) for _ in range(-(-len(LINES)*NV//PA))]; uv={}
     for l,t in enumerate(LINES):
-        for v,o in enumerate(blurred(t,.82,CW,CH)): n=l*NV+v; a,n=divmod(n,PA); x,y=n%5*CW,n//5*CH; S[a][y:y+CH,x:x+CW]=o; uv[l,v]=(a,x,y)
+        for v,o in enumerate(blurred(t,SCALE,CW,CH)): n=l*NV+v; a,n=divmod(n,PA); x,y=n%5*CW,n//5*CH; S[a][y:y+CH,x:x+CW]=o; uv[l,v]=(a,x,y)
     B=np.zeros((4096,AW)); uw={}
     for i,t in enumerate(WH):
-        o=blurred(t,.82,CW,CH)
+        o=blurred(t,SCALE,CW,CH)
         for v in range(4): n=i*4+v; x,y=n%5*CW,n//5*CH; B[y:y+CH,x:x+CW]=o[5*v]; uw[i,v]=(x,y)
     return S,uv,B,uw
 def quad(c,w,h,u0,v0,u1,v1,z=0):
@@ -115,7 +117,7 @@ def build():
     for s in range(NW):
         c=wcard(s); black(n,c); px=W0/682
         for i in range(max(0,s-4),min(s,34)):
-            x,y=uw[i,(s-i)%4]; X,Y=POS[i]; lim=320-WIDTH[WH[i]]*.608*341; X=max(-lim,min(lim,X)); tris.extend((n+ns,t) for t in quad((c[0]+X*px,c[1]+Y*px,c[2]),cw*.8,ch*.8,(x+e)/AW,(y+e)/4096,(x+CW-e)/AW,(y+CH-e)/4096,-(i-s+5)*.5-.5))
+            x,y=uw[i,(s-i)%4]; X,Y=POS[i]; lim=320-WIDTH[WH[i]]*.76*341; X=max(-lim,min(lim,X)); tris.extend((n+ns,t) for t in quad((c[0]+X*px,c[1]+Y*px,c[2]),cw,ch,(x+e)/AW,(y+e)/4096,(x+CW-e)/AW,(y+CH-e)/4096,-(i-s+5)*.5-.5))
     O=K+'room14/'; f=open(O+'room.bin','wb'); f.write(struct.pack('<I',n+ns+1)+b[4:4+16*n]+struct.pack('<4i',512,512,0,1)*ns+struct.pack('<4i',512,512,1,1)+struct.pack('<I',k+len(tris))+dusk(b[o:]))
     for m,t in tris:
         f.write(struct.pack('<i',m)); 

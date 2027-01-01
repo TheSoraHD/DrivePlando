@@ -52,10 +52,10 @@ if __name__=='__main__':
     import build as B
     shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT); res={}; idn=5020; T=0
     for ev,S,df,vf in(('609',B.S1,'pc_037.dat','pc_371.vset'),('610',B.S2,'pc_038.dat','pc_381.vset')):
-        L=[]; w=SRS//TICK; y=np.zeros((S.t+30)*SRS//TICK); miss=0
+        L=[]; w=SRS//TICK; RT=S.real(S.t); y=np.zeros(int((RT+30)*SRS/TICK)); miss=0
         for t,k in S.snd:
-            s,m,lost=seq(df,k); miss+=m; a=int(t*SRS/TICK); n=min(len(s),len(y)-a); y[a:a+n]+=s[:n]; print(ev,'sound',k,'tick',t,'sec',round(len(s)/SRS,2),'peak',round(abs(s).max(),2),'notes lost',m,'BANK MISSING' if lost else '')
-        y=y[:int(S.t*SRS/TICK)]; f=SRS//4; y[-f:]*=np.linspace(1,0,f)
+            s,m,lost=seq(df,k); miss+=m; a=int(S.real(t)*SRS/TICK); n=min(len(s),len(y)-a); y[a:a+n]+=s[:n]; print(ev,'sound',k,'tick',t,'sec',round(len(s)/SRS,2),'peak',round(abs(s).max(),2),'notes lost',m,'BANK MISSING' if lost else '')
+        y=y[:int(RT*SRS/TICK)]; f=SRS//4; y[-f:]*=np.linspace(1,0,f)
         b=SRS//40; q=len(y)//b+1; z=np.pad(y,(0,q*b-len(y))).reshape(q,b); pk=abs(z).max(1); g=np.minimum(.85,.8/np.maximum(pk,1e-6))   # limiter: only the loud moments are lowered
         rm=np.sqrt(np.convolve((z**2).mean(1),np.ones(9)/9,'same')); g=np.minimum(g,.26/np.maximum(rm,1e-6)); g=np.array([g[max(0,k-3):k+8].min() for k in range(q)]); g=np.convolve(np.pad(g,2,'edge'),np.ones(5)/5,'valid')
         y=np.clip(y*np.interp(np.arange(len(y)),np.arange(q)*b+b/2,g),-.95,.95); print(ev,'gain',g.min().round(2),np.median(g).round(2),'peak',abs(y).max().round(2)); np.save(f'/tmp/w/mix{ev}.npy',y)
@@ -64,6 +64,6 @@ if __name__=='__main__':
         for i,(a,z) in enumerate(cut(y)):
             c=y[int(a*SRS/TICK):int(z*SRS/TICK)].copy(); q=160
             if abs(c[:q]).max()>4e-3: c[:q]*=np.linspace(0,1,q)
-            c[-q:]*=np.linspace(1,0,q); n='eh%ss%02d'%(ev,i); s=scd(c,SRS,n,idn,OUT+n+'.win32.scd'); T+=s; L.append((a,n)); idn+=1
+            c[-q:]*=np.linspace(1,0,q); n='eh%ss%02d'%(ev,i); s=scd(c,SRS,n,idn,OUT+n+'.win32.scd'); T+=s; L.append((round(S.tick(a)),n)); idn+=1
         res[ev]=sorted(L); print(ev,'files',len(L),'notes lost',miss)
     json.dump(res,open(K+'scene/audio.json','w')); print('bytes',T)
