@@ -1,5 +1,5 @@
 import os,shutil,re,sys,zipfile,subprocess
-R='/home/user/kh1boss/'; o=R+'mod27'; BGM=698; LG=['fr','gr','it','sp','uk','jp']
+R='/home/user/kh1boss/'; o=R+'mod28'; BGM=698; LG=['fr','gr','it','sp','uk','jp']
 shutil.rmtree(o,ignore_errors=True); shutil.copytree(R+'mod11',o); y=open(o+'/mod.yml').read()
 F=o+'/files/'
 for a,b in(('scene/609.ev','ard/eh14/609.ev'),('scene/119.ev','ard/eh14/119.ev'),('scene/610.ev','ard/eh14/610.ev'),('scene/evt_3a.areadataprogram','ard/eh14/evt_3a.areadataprogram'),('scene/evt_65.areadataprogram','ard/eh14/evt_65.areadataprogram'),('scene/eh.yml','msg/eh.yml')):
@@ -40,11 +40,11 @@ shutil.copy(R+'scene/EH14_MS103.bar',F+'msn/EH14_MS103.bar'); os.makedirs(F+'voi
 for n in sorted(os.listdir(R+'scene/voice')):
     shutil.copy(R+'scene/voice/'+n,F+'voice/'+n); out+=f'- name: voice/us/event/{n}\n  method: copy\n  multi:\n'+''.join(f'  - name: voice/{l}/event/{n}\n' for l in LL[1:])+E+f'  - name: files/voice/{n}\n'
 k='    - name: files/ard/eh14/b_40.yml\n'; assert y.count(k)==1; y=y.replace(k,k+add)+out
-y=re.sub(r'title: .*','title: "Drive Plando - Desconocido de KH1 (prueba 27)"',y,count=1); y=re.sub(r'(?m)^description: .*','description: "Prueba 27: escena de entrada con los tiempos, la cámara lenta y los textos de KH1"',y,count=1)
+y=re.sub(r'title: .*','title: "Drive Plando - Desconocido de KH1 (prueba 28)"',y,count=1); y=re.sub(r'(?m)^description: .*','description: "Prueba 28: sin parpadeos en las animaciones de las escenas"',y,count=1)
 open(o+'/mod.yml','w').write(y)
-open(o+'/LEEME.md','w').write(open(R+'leeme27.md').read())
+open(o+'/LEEME.md','w').write(open(R+'leeme28.md').read())
 q=subprocess.run(['dotnet',R+'tst/bin/Debug/net8.0/tst.dll',o,R+'ai/all.bdx'],capture_output=True,text=True,cwd=R+'tst'); print(q.stdout[-2500:],q.stderr[-1500:]); assert q.returncode==0
-z='/mnt/project-files/desconocido-kh1/desconocido-kh1-prueba-27.zip'
+z='/mnt/project-files/desconocido-kh1/desconocido-kh1-prueba-28.zip'
 with zipfile.ZipFile('/tmp/w/t.zip','w',zipfile.ZIP_DEFLATED) as Z:
     for b,_,fs in os.walk(o):
         for f in sorted(fs): Z.write(b+'/'+f,os.path.relpath(b+'/'+f,o))
