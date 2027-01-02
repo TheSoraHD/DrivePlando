@@ -1,0 +1,10 @@
+# Prize for beating the KH1 Unknown through the portal of hb12
+600:
+  Id: 600
+  ItemId: 73 # Way to the Dawn: opens The World That Never Was
+  Type: Event
+  World: 18
+  Room: 0
+  RoomChestIndex: 0
+  EventId: 0
+  OverallChestIndex: 0

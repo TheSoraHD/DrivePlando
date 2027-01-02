@@ -58,6 +58,7 @@ AreaSettings 0 -1
 	SetUnk05 0x2
 	SetEvent "610" Type 3
 	SetJump Type 1 World HB Area 12 Entrance 50 LocalSet 0 FadeType 1
+	SetInventory 600
 	SetPartyMenu 0
 ''')
 L=bar(open(S+'07localset.bin','rb').read()); E=[]

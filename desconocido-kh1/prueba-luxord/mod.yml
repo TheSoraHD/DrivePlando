@@ -480,6 +480,15 @@ assets:
     source:
     - name: files/atkp.yml
       type: atkp
+- name: 03system.bin
+  method: binarc
+  source:
+  - name: trsr
+    type: List
+    method: listpatch
+    source:
+    - name: files/trsr.yml
+      type: trsr
 - name: event/effect/eh_event_609.pax
   method: copy
   source:
