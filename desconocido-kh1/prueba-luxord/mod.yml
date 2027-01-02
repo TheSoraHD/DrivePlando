@@ -1460,6 +1460,78 @@ assets:
   - name: remastered/obj/F_EX3010.a.fm/se/obj/se870
   source:
   - name: files/se/se870
+- name: remastered/obj/F_EX3010.a.us/-0.dds
+  method: copy
+  multi:
+  - name: remastered/obj/F_EX3010.a.fr/-0.dds
+  - name: remastered/obj/F_EX3010.a.gr/-0.dds
+  - name: remastered/obj/F_EX3010.a.it/-0.dds
+  - name: remastered/obj/F_EX3010.a.sp/-0.dds
+  - name: remastered/obj/F_EX3010.a.uk/-0.dds
+  - name: remastered/obj/F_EX3010.a.jp/-0.dds
+  - name: remastered/obj/F_EX3010.a.fm/-0.dds
+  source:
+  - name: files/remastered/portal/-0.dds
+- name: remastered/obj/F_EX3010.a.us/-1.dds
+  method: copy
+  multi:
+  - name: remastered/obj/F_EX3010.a.fr/-1.dds
+  - name: remastered/obj/F_EX3010.a.gr/-1.dds
+  - name: remastered/obj/F_EX3010.a.it/-1.dds
+  - name: remastered/obj/F_EX3010.a.sp/-1.dds
+  - name: remastered/obj/F_EX3010.a.uk/-1.dds
+  - name: remastered/obj/F_EX3010.a.jp/-1.dds
+  - name: remastered/obj/F_EX3010.a.fm/-1.dds
+  source:
+  - name: files/remastered/portal/-1.dds
+- name: remastered/obj/F_EX3010.a.us/-2.dds
+  method: copy
+  multi:
+  - name: remastered/obj/F_EX3010.a.fr/-2.dds
+  - name: remastered/obj/F_EX3010.a.gr/-2.dds
+  - name: remastered/obj/F_EX3010.a.it/-2.dds
+  - name: remastered/obj/F_EX3010.a.sp/-2.dds
+  - name: remastered/obj/F_EX3010.a.uk/-2.dds
+  - name: remastered/obj/F_EX3010.a.jp/-2.dds
+  - name: remastered/obj/F_EX3010.a.fm/-2.dds
+  source:
+  - name: files/remastered/portal/-2.dds
+- name: remastered/obj/F_EX3010.a.us/-3.dds
+  method: copy
+  multi:
+  - name: remastered/obj/F_EX3010.a.fr/-3.dds
+  - name: remastered/obj/F_EX3010.a.gr/-3.dds
+  - name: remastered/obj/F_EX3010.a.it/-3.dds
+  - name: remastered/obj/F_EX3010.a.sp/-3.dds
+  - name: remastered/obj/F_EX3010.a.uk/-3.dds
+  - name: remastered/obj/F_EX3010.a.jp/-3.dds
+  - name: remastered/obj/F_EX3010.a.fm/-3.dds
+  source:
+  - name: files/remastered/portal/-3.dds
+- name: remastered/obj/F_EX3010.a.us/-4.dds
+  method: copy
+  multi:
+  - name: remastered/obj/F_EX3010.a.fr/-4.dds
+  - name: remastered/obj/F_EX3010.a.gr/-4.dds
+  - name: remastered/obj/F_EX3010.a.it/-4.dds
+  - name: remastered/obj/F_EX3010.a.sp/-4.dds
+  - name: remastered/obj/F_EX3010.a.uk/-4.dds
+  - name: remastered/obj/F_EX3010.a.jp/-4.dds
+  - name: remastered/obj/F_EX3010.a.fm/-4.dds
+  source:
+  - name: files/remastered/portal/-4.dds
+- name: remastered/obj/F_EX3010.a.us/-5.dds
+  method: copy
+  multi:
+  - name: remastered/obj/F_EX3010.a.fr/-5.dds
+  - name: remastered/obj/F_EX3010.a.gr/-5.dds
+  - name: remastered/obj/F_EX3010.a.it/-5.dds
+  - name: remastered/obj/F_EX3010.a.sp/-5.dds
+  - name: remastered/obj/F_EX3010.a.uk/-5.dds
+  - name: remastered/obj/F_EX3010.a.jp/-5.dds
+  - name: remastered/obj/F_EX3010.a.fm/-5.dds
+  source:
+  - name: files/remastered/portal/-5.dds
 - name: 07localset.bin
   method: copy
   source:

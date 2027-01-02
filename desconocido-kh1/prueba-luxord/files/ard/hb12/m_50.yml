@@ -12,7 +12,7 @@
   - ObjectId: 566
     PositionX: 0
     PositionY: 15940
-    PositionZ: -14950
+    PositionZ: -15140
     RotationX: 0
     RotationY: 0
     RotationZ: 0
@@ -30,7 +30,7 @@
   - ObjectId: 567
     PositionX: -100
     PositionY: 15940
-    PositionZ: -15050
+    PositionZ: -15230
     RotationX: 0
     RotationY: 0
     RotationZ: 0
@@ -48,7 +48,7 @@
   - ObjectId: 568
     PositionX: 100
     PositionY: 15940
-    PositionZ: -15050
+    PositionZ: -15230
     RotationX: 0
     RotationY: 0
     RotationZ: 0
