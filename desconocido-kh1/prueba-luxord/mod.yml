@@ -1,0 +1,1631 @@
+title: "Desconocido de KH1: prueba en el combate de Luxord"
+originalAuthor: "Svenchu"
+assets:
+- name: 00objentry.bin
+  method: listpatch
+  type: List
+  source:
+  - name: files/root/00objentry.yml
+    type: objentry
+- name: ard/us/eh14.ard
+  method: binarc
+  multi:
+  - name: ard/jp/eh14.ard
+  - name: ard/fr/eh14.ard
+  - name: ard/gr/eh14.ard
+  - name: ard/it/eh14.ard
+  - name: ard/sp/eh14.ard
+  - name: ard/uk/eh14.ard
+  source:
+  - name: b_80
+    type: AreaDataSpawn
+    method: spawnpoint
+    source:
+    - name: files/ard/eh14/b_80.yml
+  - name: b_40
+    type: AreaDataSpawn
+    method: spawnpoint
+    source:
+    - name: files/ard/eh14/b_40.yml
+  - name: "609"
+    type: Event
+    method: copy
+    source:
+    - name: files/ard/eh14/609.ev
+  - name: "119"
+    type: Event
+    method: copy
+    source:
+    - name: files/ard/eh14/119.ev
+  - name: "610"
+    type: Event
+    method: copy
+    source:
+    - name: files/ard/eh14/610.ev
+  - name: evt
+    type: AreaDataScript
+    method: areadatascript
+    source:
+    - name: files/ard/eh14/evt_3a.areadataprogram
+  - name: evt
+    type: AreaDataScript
+    method: areadatascript
+    source:
+    - name: files/ard/eh14/evt_65.areadataprogram
+  - name: map
+    type: AreaDataScript
+    method: areadatascript
+    source:
+    - name: files/ard/eh14/portal_map.script
+  - name: btl
+    type: AreaDataScript
+    method: areadatascript
+    source:
+    - name: files/ard/eh14/portal_btl.script
+  - name: evt
+    type: AreaDataScript
+    method: areadatascript
+    source:
+    - name: files/ard/eh14/portal_evt.script
+- name: msn/jp/EH14_MS103.bar
+  method: copy
+  multi:
+  - name: msn/us/EH14_MS103.bar
+  - name: msn/fr/EH14_MS103.bar
+  - name: msn/gr/EH14_MS103.bar
+  - name: msn/it/EH14_MS103.bar
+  - name: msn/sp/EH14_MS103.bar
+  - name: msn/uk/EH14_MS103.bar
+  source:
+  - name: files/msn/EH14_MS103.bar
+- name: map/jp/eh14.map
+  method: copy
+  multi:
+  - name: map/us/eh14.map
+  - name: map/fr/eh14.map
+  - name: map/gr/eh14.map
+  - name: map/it/eh14.map
+  - name: map/sp/eh14.map
+  - name: map/uk/eh14.map
+  - name: map/eh14.map
+  source:
+  - name: files/map/eh14.map
+- name: anm/us/ex/b_ex3010/EEX90001E.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/b_ex3010/EEX90001E.anb
+  - name: anm/fr/ex/b_ex3010/EEX90001E.anb
+  - name: anm/gr/ex/b_ex3010/EEX90001E.anb
+  - name: anm/it/ex/b_ex3010/EEX90001E.anb
+  - name: anm/sp/ex/b_ex3010/EEX90001E.anb
+  - name: anm/uk/ex/b_ex3010/EEX90001E.anb
+  - name: anm/jp/ex/b_ex3010/EEX90001E.anb
+  source:
+  - name: files/anm/EEX90001E.anb
+- name: anm/us/ex/b_ex3010/EEX90002E.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/b_ex3010/EEX90002E.anb
+  - name: anm/fr/ex/b_ex3010/EEX90002E.anb
+  - name: anm/gr/ex/b_ex3010/EEX90002E.anb
+  - name: anm/it/ex/b_ex3010/EEX90002E.anb
+  - name: anm/sp/ex/b_ex3010/EEX90002E.anb
+  - name: anm/uk/ex/b_ex3010/EEX90002E.anb
+  - name: anm/jp/ex/b_ex3010/EEX90002E.anb
+  source:
+  - name: files/anm/EEX90002E.anb
+- name: anm/us/ex/b_ex3010/EEX90003E.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/b_ex3010/EEX90003E.anb
+  - name: anm/fr/ex/b_ex3010/EEX90003E.anb
+  - name: anm/gr/ex/b_ex3010/EEX90003E.anb
+  - name: anm/it/ex/b_ex3010/EEX90003E.anb
+  - name: anm/sp/ex/b_ex3010/EEX90003E.anb
+  - name: anm/uk/ex/b_ex3010/EEX90003E.anb
+  - name: anm/jp/ex/b_ex3010/EEX90003E.anb
+  source:
+  - name: files/anm/EEX90003E.anb
+- name: anm/us/ex/b_ex3010/EEX90004E.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/b_ex3010/EEX90004E.anb
+  - name: anm/fr/ex/b_ex3010/EEX90004E.anb
+  - name: anm/gr/ex/b_ex3010/EEX90004E.anb
+  - name: anm/it/ex/b_ex3010/EEX90004E.anb
+  - name: anm/sp/ex/b_ex3010/EEX90004E.anb
+  - name: anm/uk/ex/b_ex3010/EEX90004E.anb
+  - name: anm/jp/ex/b_ex3010/EEX90004E.anb
+  source:
+  - name: files/anm/EEX90004E.anb
+- name: anm/us/ex/b_ex3010/EEX90005E.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/b_ex3010/EEX90005E.anb
+  - name: anm/fr/ex/b_ex3010/EEX90005E.anb
+  - name: anm/gr/ex/b_ex3010/EEX90005E.anb
+  - name: anm/it/ex/b_ex3010/EEX90005E.anb
+  - name: anm/sp/ex/b_ex3010/EEX90005E.anb
+  - name: anm/uk/ex/b_ex3010/EEX90005E.anb
+  - name: anm/jp/ex/b_ex3010/EEX90005E.anb
+  source:
+  - name: files/anm/EEX90005E.anb
+- name: anm/us/ex/b_ex3010/EEX90006E.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/b_ex3010/EEX90006E.anb
+  - name: anm/fr/ex/b_ex3010/EEX90006E.anb
+  - name: anm/gr/ex/b_ex3010/EEX90006E.anb
+  - name: anm/it/ex/b_ex3010/EEX90006E.anb
+  - name: anm/sp/ex/b_ex3010/EEX90006E.anb
+  - name: anm/uk/ex/b_ex3010/EEX90006E.anb
+  - name: anm/jp/ex/b_ex3010/EEX90006E.anb
+  source:
+  - name: files/anm/EEX90006E.anb
+- name: anm/us/ex/b_ex3010/EEX90007E.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/b_ex3010/EEX90007E.anb
+  - name: anm/fr/ex/b_ex3010/EEX90007E.anb
+  - name: anm/gr/ex/b_ex3010/EEX90007E.anb
+  - name: anm/it/ex/b_ex3010/EEX90007E.anb
+  - name: anm/sp/ex/b_ex3010/EEX90007E.anb
+  - name: anm/uk/ex/b_ex3010/EEX90007E.anb
+  - name: anm/jp/ex/b_ex3010/EEX90007E.anb
+  source:
+  - name: files/anm/EEX90007E.anb
+- name: anm/us/ex/b_ex3010/EEX90011E.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/b_ex3010/EEX90011E.anb
+  - name: anm/fr/ex/b_ex3010/EEX90011E.anb
+  - name: anm/gr/ex/b_ex3010/EEX90011E.anb
+  - name: anm/it/ex/b_ex3010/EEX90011E.anb
+  - name: anm/sp/ex/b_ex3010/EEX90011E.anb
+  - name: anm/uk/ex/b_ex3010/EEX90011E.anb
+  - name: anm/jp/ex/b_ex3010/EEX90011E.anb
+  source:
+  - name: files/anm/EEX90011E.anb
+- name: anm/us/ex/b_ex3010/EEX90012E.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/b_ex3010/EEX90012E.anb
+  - name: anm/fr/ex/b_ex3010/EEX90012E.anb
+  - name: anm/gr/ex/b_ex3010/EEX90012E.anb
+  - name: anm/it/ex/b_ex3010/EEX90012E.anb
+  - name: anm/sp/ex/b_ex3010/EEX90012E.anb
+  - name: anm/uk/ex/b_ex3010/EEX90012E.anb
+  - name: anm/jp/ex/b_ex3010/EEX90012E.anb
+  source:
+  - name: files/anm/EEX90012E.anb
+- name: anm/us/ex/b_ex3010/EEX90013E.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/b_ex3010/EEX90013E.anb
+  - name: anm/fr/ex/b_ex3010/EEX90013E.anb
+  - name: anm/gr/ex/b_ex3010/EEX90013E.anb
+  - name: anm/it/ex/b_ex3010/EEX90013E.anb
+  - name: anm/sp/ex/b_ex3010/EEX90013E.anb
+  - name: anm/uk/ex/b_ex3010/EEX90013E.anb
+  - name: anm/jp/ex/b_ex3010/EEX90013E.anb
+  source:
+  - name: files/anm/EEX90013E.anb
+- name: anm/us/ex/h_ex500/EEX90101C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/h_ex500/EEX90101C.anb
+  - name: anm/fr/ex/h_ex500/EEX90101C.anb
+  - name: anm/gr/ex/h_ex500/EEX90101C.anb
+  - name: anm/it/ex/h_ex500/EEX90101C.anb
+  - name: anm/sp/ex/h_ex500/EEX90101C.anb
+  - name: anm/uk/ex/h_ex500/EEX90101C.anb
+  - name: anm/jp/ex/h_ex500/EEX90101C.anb
+  source:
+  - name: files/anm_sora/EEX90101C.anb
+- name: anm/us/ex/h_ex500/EEX90102C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/h_ex500/EEX90102C.anb
+  - name: anm/fr/ex/h_ex500/EEX90102C.anb
+  - name: anm/gr/ex/h_ex500/EEX90102C.anb
+  - name: anm/it/ex/h_ex500/EEX90102C.anb
+  - name: anm/sp/ex/h_ex500/EEX90102C.anb
+  - name: anm/uk/ex/h_ex500/EEX90102C.anb
+  - name: anm/jp/ex/h_ex500/EEX90102C.anb
+  source:
+  - name: files/anm_sora/EEX90102C.anb
+- name: anm/us/ex/h_ex500/EEX90103C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/h_ex500/EEX90103C.anb
+  - name: anm/fr/ex/h_ex500/EEX90103C.anb
+  - name: anm/gr/ex/h_ex500/EEX90103C.anb
+  - name: anm/it/ex/h_ex500/EEX90103C.anb
+  - name: anm/sp/ex/h_ex500/EEX90103C.anb
+  - name: anm/uk/ex/h_ex500/EEX90103C.anb
+  - name: anm/jp/ex/h_ex500/EEX90103C.anb
+  source:
+  - name: files/anm_sora/EEX90103C.anb
+- name: anm/us/ex/h_ex500/EEX90104C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/h_ex500/EEX90104C.anb
+  - name: anm/fr/ex/h_ex500/EEX90104C.anb
+  - name: anm/gr/ex/h_ex500/EEX90104C.anb
+  - name: anm/it/ex/h_ex500/EEX90104C.anb
+  - name: anm/sp/ex/h_ex500/EEX90104C.anb
+  - name: anm/uk/ex/h_ex500/EEX90104C.anb
+  - name: anm/jp/ex/h_ex500/EEX90104C.anb
+  source:
+  - name: files/anm_sora/EEX90104C.anb
+- name: anm/us/ex/h_ex500/EEX90105C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/h_ex500/EEX90105C.anb
+  - name: anm/fr/ex/h_ex500/EEX90105C.anb
+  - name: anm/gr/ex/h_ex500/EEX90105C.anb
+  - name: anm/it/ex/h_ex500/EEX90105C.anb
+  - name: anm/sp/ex/h_ex500/EEX90105C.anb
+  - name: anm/uk/ex/h_ex500/EEX90105C.anb
+  - name: anm/jp/ex/h_ex500/EEX90105C.anb
+  source:
+  - name: files/anm_sora/EEX90105C.anb
+- name: anm/us/ex/h_ex500/EEX90106C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/h_ex500/EEX90106C.anb
+  - name: anm/fr/ex/h_ex500/EEX90106C.anb
+  - name: anm/gr/ex/h_ex500/EEX90106C.anb
+  - name: anm/it/ex/h_ex500/EEX90106C.anb
+  - name: anm/sp/ex/h_ex500/EEX90106C.anb
+  - name: anm/uk/ex/h_ex500/EEX90106C.anb
+  - name: anm/jp/ex/h_ex500/EEX90106C.anb
+  source:
+  - name: files/anm_sora/EEX90106C.anb
+- name: anm/us/ex/h_ex500/EEX90107C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/h_ex500/EEX90107C.anb
+  - name: anm/fr/ex/h_ex500/EEX90107C.anb
+  - name: anm/gr/ex/h_ex500/EEX90107C.anb
+  - name: anm/it/ex/h_ex500/EEX90107C.anb
+  - name: anm/sp/ex/h_ex500/EEX90107C.anb
+  - name: anm/uk/ex/h_ex500/EEX90107C.anb
+  - name: anm/jp/ex/h_ex500/EEX90107C.anb
+  source:
+  - name: files/anm_sora/EEX90107C.anb
+- name: anm/us/ex/h_ex500/EEX90108C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/h_ex500/EEX90108C.anb
+  - name: anm/fr/ex/h_ex500/EEX90108C.anb
+  - name: anm/gr/ex/h_ex500/EEX90108C.anb
+  - name: anm/it/ex/h_ex500/EEX90108C.anb
+  - name: anm/sp/ex/h_ex500/EEX90108C.anb
+  - name: anm/uk/ex/h_ex500/EEX90108C.anb
+  - name: anm/jp/ex/h_ex500/EEX90108C.anb
+  source:
+  - name: files/anm_sora/EEX90108C.anb
+- name: anm/us/ex/h_ex500/EEX90109C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/h_ex500/EEX90109C.anb
+  - name: anm/fr/ex/h_ex500/EEX90109C.anb
+  - name: anm/gr/ex/h_ex500/EEX90109C.anb
+  - name: anm/it/ex/h_ex500/EEX90109C.anb
+  - name: anm/sp/ex/h_ex500/EEX90109C.anb
+  - name: anm/uk/ex/h_ex500/EEX90109C.anb
+  - name: anm/jp/ex/h_ex500/EEX90109C.anb
+  source:
+  - name: files/anm_sora/EEX90109C.anb
+- name: anm/us/ex/h_ex500/EEX90110C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/h_ex500/EEX90110C.anb
+  - name: anm/fr/ex/h_ex500/EEX90110C.anb
+  - name: anm/gr/ex/h_ex500/EEX90110C.anb
+  - name: anm/it/ex/h_ex500/EEX90110C.anb
+  - name: anm/sp/ex/h_ex500/EEX90110C.anb
+  - name: anm/uk/ex/h_ex500/EEX90110C.anb
+  - name: anm/jp/ex/h_ex500/EEX90110C.anb
+  source:
+  - name: files/anm_sora/EEX90110C.anb
+- name: anm/us/ex/h_ex500/EEX90111C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/h_ex500/EEX90111C.anb
+  - name: anm/fr/ex/h_ex500/EEX90111C.anb
+  - name: anm/gr/ex/h_ex500/EEX90111C.anb
+  - name: anm/it/ex/h_ex500/EEX90111C.anb
+  - name: anm/sp/ex/h_ex500/EEX90111C.anb
+  - name: anm/uk/ex/h_ex500/EEX90111C.anb
+  - name: anm/jp/ex/h_ex500/EEX90111C.anb
+  source:
+  - name: files/anm_sora/EEX90111C.anb
+- name: anm/us/ex/h_ex500/EEX90121C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/h_ex500/EEX90121C.anb
+  - name: anm/fr/ex/h_ex500/EEX90121C.anb
+  - name: anm/gr/ex/h_ex500/EEX90121C.anb
+  - name: anm/it/ex/h_ex500/EEX90121C.anb
+  - name: anm/sp/ex/h_ex500/EEX90121C.anb
+  - name: anm/uk/ex/h_ex500/EEX90121C.anb
+  - name: anm/jp/ex/h_ex500/EEX90121C.anb
+  source:
+  - name: files/anm_sora/EEX90121C.anb
+- name: anm/us/ex/h_ex500/EEX90122C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/h_ex500/EEX90122C.anb
+  - name: anm/fr/ex/h_ex500/EEX90122C.anb
+  - name: anm/gr/ex/h_ex500/EEX90122C.anb
+  - name: anm/it/ex/h_ex500/EEX90122C.anb
+  - name: anm/sp/ex/h_ex500/EEX90122C.anb
+  - name: anm/uk/ex/h_ex500/EEX90122C.anb
+  - name: anm/jp/ex/h_ex500/EEX90122C.anb
+  source:
+  - name: files/anm_sora/EEX90122C.anb
+- name: anm/us/ex/h_ex500/EEX90123C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/h_ex500/EEX90123C.anb
+  - name: anm/fr/ex/h_ex500/EEX90123C.anb
+  - name: anm/gr/ex/h_ex500/EEX90123C.anb
+  - name: anm/it/ex/h_ex500/EEX90123C.anb
+  - name: anm/sp/ex/h_ex500/EEX90123C.anb
+  - name: anm/uk/ex/h_ex500/EEX90123C.anb
+  - name: anm/jp/ex/h_ex500/EEX90123C.anb
+  source:
+  - name: files/anm_sora/EEX90123C.anb
+- name: anm/us/ex/h_ex500/EEX90124C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/h_ex500/EEX90124C.anb
+  - name: anm/fr/ex/h_ex500/EEX90124C.anb
+  - name: anm/gr/ex/h_ex500/EEX90124C.anb
+  - name: anm/it/ex/h_ex500/EEX90124C.anb
+  - name: anm/sp/ex/h_ex500/EEX90124C.anb
+  - name: anm/uk/ex/h_ex500/EEX90124C.anb
+  - name: anm/jp/ex/h_ex500/EEX90124C.anb
+  source:
+  - name: files/anm_sora/EEX90124C.anb
+- name: anm/us/ex/h_ex500/EEX90125C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/h_ex500/EEX90125C.anb
+  - name: anm/fr/ex/h_ex500/EEX90125C.anb
+  - name: anm/gr/ex/h_ex500/EEX90125C.anb
+  - name: anm/it/ex/h_ex500/EEX90125C.anb
+  - name: anm/sp/ex/h_ex500/EEX90125C.anb
+  - name: anm/uk/ex/h_ex500/EEX90125C.anb
+  - name: anm/jp/ex/h_ex500/EEX90125C.anb
+  source:
+  - name: files/anm_sora/EEX90125C.anb
+- name: anm/us/ex/h_ex500/EEX90126C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/h_ex500/EEX90126C.anb
+  - name: anm/fr/ex/h_ex500/EEX90126C.anb
+  - name: anm/gr/ex/h_ex500/EEX90126C.anb
+  - name: anm/it/ex/h_ex500/EEX90126C.anb
+  - name: anm/sp/ex/h_ex500/EEX90126C.anb
+  - name: anm/uk/ex/h_ex500/EEX90126C.anb
+  - name: anm/jp/ex/h_ex500/EEX90126C.anb
+  source:
+  - name: files/anm_sora/EEX90126C.anb
+- name: anm/us/ex/h_ex500/EEX90127C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/h_ex500/EEX90127C.anb
+  - name: anm/fr/ex/h_ex500/EEX90127C.anb
+  - name: anm/gr/ex/h_ex500/EEX90127C.anb
+  - name: anm/it/ex/h_ex500/EEX90127C.anb
+  - name: anm/sp/ex/h_ex500/EEX90127C.anb
+  - name: anm/uk/ex/h_ex500/EEX90127C.anb
+  - name: anm/jp/ex/h_ex500/EEX90127C.anb
+  source:
+  - name: files/anm_sora/EEX90127C.anb
+- name: anm/us/ex/h_ex500/EEX90128C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/h_ex500/EEX90128C.anb
+  - name: anm/fr/ex/h_ex500/EEX90128C.anb
+  - name: anm/gr/ex/h_ex500/EEX90128C.anb
+  - name: anm/it/ex/h_ex500/EEX90128C.anb
+  - name: anm/sp/ex/h_ex500/EEX90128C.anb
+  - name: anm/uk/ex/h_ex500/EEX90128C.anb
+  - name: anm/jp/ex/h_ex500/EEX90128C.anb
+  source:
+  - name: files/anm_sora/EEX90128C.anb
+- name: anm/us/ex/h_ex500/EEX90129C.anb
+  method: copy
+  multi:
+  - name: anm/fm/ex/h_ex500/EEX90129C.anb
+  - name: anm/fr/ex/h_ex500/EEX90129C.anb
+  - name: anm/gr/ex/h_ex500/EEX90129C.anb
+  - name: anm/it/ex/h_ex500/EEX90129C.anb
+  - name: anm/sp/ex/h_ex500/EEX90129C.anb
+  - name: anm/uk/ex/h_ex500/EEX90129C.anb
+  - name: anm/jp/ex/h_ex500/EEX90129C.anb
+  source:
+  - name: files/anm_sora/EEX90129C.anb
+- name: bgm/music698.win32.scd
+  method: copy
+  source:
+  - name: bgm/music087.win32.scd
+    type: internal
+- name: msg/us/eh.bar
+  method: binarc
+  multi:
+  - name: msg/fr/eh.bar
+  - name: msg/gr/eh.bar
+  - name: msg/it/eh.bar
+  - name: msg/sp/eh.bar
+  - name: msg/uk/eh.bar
+  - name: msg/jp/eh.bar
+  source:
+  - name: eh
+    type: list
+    method: kh2msg
+    source:
+    - name: files/msg/eh.yml
+      language: en
+- name: 00battle.bin
+  method: binarc
+  source:
+  - name: atkp
+    type: List
+    method: listpatch
+    source:
+    - name: files/atkp.yml
+      type: atkp
+  - name: bons
+    type: List
+    method: listpatch
+    source:
+    - name: files/bons.yml
+      type: bons
+- name: 03system.bin
+  method: binarc
+  source:
+  - name: trsr
+    type: List
+    method: listpatch
+    source:
+    - name: files/trsr.yml
+      type: trsr
+- name: event/effect/eh_event_609.pax
+  method: copy
+  source:
+  - name: files/event/eh_event_609.pax
+- name: remastered/event/effect/eh_event_609.pax/-0.dds
+  method: copy
+  source:
+  - name: files/event/609-0.dds
+- name: remastered/event/effect/eh_event_609.pax/-1.dds
+  method: copy
+  source:
+  - name: files/event/609-1.dds
+- name: remastered/event/effect/eh_event_609.pax/-2.dds
+  method: copy
+  source:
+  - name: files/event/609-2.dds
+- name: remastered/event/effect/eh_event_609.pax/-3.dds
+  method: copy
+  source:
+  - name: files/event/609-3.dds
+- name: remastered/event/effect/eh_event_609.pax/-4.dds
+  method: copy
+  source:
+  - name: files/event/609-4.dds
+- name: remastered/event/effect/eh_event_609.pax/-5.dds
+  method: copy
+  source:
+  - name: files/event/609-5.dds
+- name: remastered/event/effect/eh_event_609.pax/-6.dds
+  method: copy
+  source:
+  - name: files/event/609-6.dds
+- name: remastered/event/effect/eh_event_609.pax/-7.dds
+  method: copy
+  source:
+  - name: files/event/609-7.dds
+- name: remastered/event/effect/eh_event_609.pax/-8.dds
+  method: copy
+  source:
+  - name: files/event/609-8.dds
+- name: remastered/event/effect/eh_event_609.pax/-9.dds
+  method: copy
+  source:
+  - name: files/event/609-9.dds
+- name: event/effect/eh_event_610.pax
+  method: copy
+  source:
+  - name: files/event/eh_event_610.pax
+- name: remastered/event/effect/eh_event_610.pax/-0.dds
+  method: copy
+  source:
+  - name: files/event/610-0.dds
+- name: remastered/event/effect/eh_event_610.pax/-1.dds
+  method: copy
+  source:
+  - name: files/event/610-1.dds
+- name: remastered/event/effect/eh_event_610.pax/-2.dds
+  method: copy
+  source:
+  - name: files/event/610-2.dds
+- name: remastered/event/effect/eh_event_610.pax/-3.dds
+  method: copy
+  source:
+  - name: files/event/610-3.dds
+- name: remastered/event/effect/eh_event_610.pax/-4.dds
+  method: copy
+  source:
+  - name: files/event/610-4.dds
+- name: remastered/map/jp/eh14.map/-0.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-0.png
+  - name: remastered/map/fr/eh14.map/-0.png
+  - name: remastered/map/gr/eh14.map/-0.png
+  - name: remastered/map/it/eh14.map/-0.png
+  - name: remastered/map/sp/eh14.map/-0.png
+  - name: remastered/map/uk/eh14.map/-0.png
+  - name: remastered/map/eh14.map/-0.png
+  source:
+  - name: files/remastered/map/-0.png
+- name: remastered/map/jp/eh14.map/-1.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-1.png
+  - name: remastered/map/fr/eh14.map/-1.png
+  - name: remastered/map/gr/eh14.map/-1.png
+  - name: remastered/map/it/eh14.map/-1.png
+  - name: remastered/map/sp/eh14.map/-1.png
+  - name: remastered/map/uk/eh14.map/-1.png
+  - name: remastered/map/eh14.map/-1.png
+  source:
+  - name: files/remastered/map/-1.png
+- name: remastered/map/jp/eh14.map/-2.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-2.png
+  - name: remastered/map/fr/eh14.map/-2.png
+  - name: remastered/map/gr/eh14.map/-2.png
+  - name: remastered/map/it/eh14.map/-2.png
+  - name: remastered/map/sp/eh14.map/-2.png
+  - name: remastered/map/uk/eh14.map/-2.png
+  - name: remastered/map/eh14.map/-2.png
+  source:
+  - name: files/remastered/map/-2.png
+- name: remastered/map/jp/eh14.map/-3.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-3.png
+  - name: remastered/map/fr/eh14.map/-3.png
+  - name: remastered/map/gr/eh14.map/-3.png
+  - name: remastered/map/it/eh14.map/-3.png
+  - name: remastered/map/sp/eh14.map/-3.png
+  - name: remastered/map/uk/eh14.map/-3.png
+  - name: remastered/map/eh14.map/-3.png
+  source:
+  - name: files/remastered/map/-3.png
+- name: remastered/map/jp/eh14.map/-4.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-4.png
+  - name: remastered/map/fr/eh14.map/-4.png
+  - name: remastered/map/gr/eh14.map/-4.png
+  - name: remastered/map/it/eh14.map/-4.png
+  - name: remastered/map/sp/eh14.map/-4.png
+  - name: remastered/map/uk/eh14.map/-4.png
+  - name: remastered/map/eh14.map/-4.png
+  source:
+  - name: files/remastered/map/-4.png
+- name: remastered/map/jp/eh14.map/-5.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-5.png
+  - name: remastered/map/fr/eh14.map/-5.png
+  - name: remastered/map/gr/eh14.map/-5.png
+  - name: remastered/map/it/eh14.map/-5.png
+  - name: remastered/map/sp/eh14.map/-5.png
+  - name: remastered/map/uk/eh14.map/-5.png
+  - name: remastered/map/eh14.map/-5.png
+  source:
+  - name: files/remastered/map/-5.png
+- name: remastered/map/jp/eh14.map/-6.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-6.png
+  - name: remastered/map/fr/eh14.map/-6.png
+  - name: remastered/map/gr/eh14.map/-6.png
+  - name: remastered/map/it/eh14.map/-6.png
+  - name: remastered/map/sp/eh14.map/-6.png
+  - name: remastered/map/uk/eh14.map/-6.png
+  - name: remastered/map/eh14.map/-6.png
+  source:
+  - name: files/remastered/map/-6.png
+- name: remastered/map/jp/eh14.map/-7.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-7.png
+  - name: remastered/map/fr/eh14.map/-7.png
+  - name: remastered/map/gr/eh14.map/-7.png
+  - name: remastered/map/it/eh14.map/-7.png
+  - name: remastered/map/sp/eh14.map/-7.png
+  - name: remastered/map/uk/eh14.map/-7.png
+  - name: remastered/map/eh14.map/-7.png
+  source:
+  - name: files/remastered/map/-7.png
+- name: remastered/map/jp/eh14.map/-8.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-8.png
+  - name: remastered/map/fr/eh14.map/-8.png
+  - name: remastered/map/gr/eh14.map/-8.png
+  - name: remastered/map/it/eh14.map/-8.png
+  - name: remastered/map/sp/eh14.map/-8.png
+  - name: remastered/map/uk/eh14.map/-8.png
+  - name: remastered/map/eh14.map/-8.png
+  source:
+  - name: files/remastered/map/-8.png
+- name: remastered/map/jp/eh14.map/-9.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-9.png
+  - name: remastered/map/fr/eh14.map/-9.png
+  - name: remastered/map/gr/eh14.map/-9.png
+  - name: remastered/map/it/eh14.map/-9.png
+  - name: remastered/map/sp/eh14.map/-9.png
+  - name: remastered/map/uk/eh14.map/-9.png
+  - name: remastered/map/eh14.map/-9.png
+  source:
+  - name: files/remastered/map/-9.png
+- name: remastered/map/jp/eh14.map/-10.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-10.png
+  - name: remastered/map/fr/eh14.map/-10.png
+  - name: remastered/map/gr/eh14.map/-10.png
+  - name: remastered/map/it/eh14.map/-10.png
+  - name: remastered/map/sp/eh14.map/-10.png
+  - name: remastered/map/uk/eh14.map/-10.png
+  - name: remastered/map/eh14.map/-10.png
+  source:
+  - name: files/remastered/map/-10.png
+- name: remastered/map/jp/eh14.map/-11.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-11.png
+  - name: remastered/map/fr/eh14.map/-11.png
+  - name: remastered/map/gr/eh14.map/-11.png
+  - name: remastered/map/it/eh14.map/-11.png
+  - name: remastered/map/sp/eh14.map/-11.png
+  - name: remastered/map/uk/eh14.map/-11.png
+  - name: remastered/map/eh14.map/-11.png
+  source:
+  - name: files/remastered/map/-11.png
+- name: remastered/map/jp/eh14.map/-12.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-12.png
+  - name: remastered/map/fr/eh14.map/-12.png
+  - name: remastered/map/gr/eh14.map/-12.png
+  - name: remastered/map/it/eh14.map/-12.png
+  - name: remastered/map/sp/eh14.map/-12.png
+  - name: remastered/map/uk/eh14.map/-12.png
+  - name: remastered/map/eh14.map/-12.png
+  source:
+  - name: files/remastered/map/-12.png
+- name: remastered/map/jp/eh14.map/-13.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-13.png
+  - name: remastered/map/fr/eh14.map/-13.png
+  - name: remastered/map/gr/eh14.map/-13.png
+  - name: remastered/map/it/eh14.map/-13.png
+  - name: remastered/map/sp/eh14.map/-13.png
+  - name: remastered/map/uk/eh14.map/-13.png
+  - name: remastered/map/eh14.map/-13.png
+  source:
+  - name: files/remastered/map/-13.png
+- name: remastered/map/jp/eh14.map/-14.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-14.png
+  - name: remastered/map/fr/eh14.map/-14.png
+  - name: remastered/map/gr/eh14.map/-14.png
+  - name: remastered/map/it/eh14.map/-14.png
+  - name: remastered/map/sp/eh14.map/-14.png
+  - name: remastered/map/uk/eh14.map/-14.png
+  - name: remastered/map/eh14.map/-14.png
+  source:
+  - name: files/remastered/map/-14.png
+- name: remastered/map/jp/eh14.map/-15.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-15.png
+  - name: remastered/map/fr/eh14.map/-15.png
+  - name: remastered/map/gr/eh14.map/-15.png
+  - name: remastered/map/it/eh14.map/-15.png
+  - name: remastered/map/sp/eh14.map/-15.png
+  - name: remastered/map/uk/eh14.map/-15.png
+  - name: remastered/map/eh14.map/-15.png
+  source:
+  - name: files/remastered/map/-15.png
+- name: remastered/map/jp/eh14.map/-16.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-16.png
+  - name: remastered/map/fr/eh14.map/-16.png
+  - name: remastered/map/gr/eh14.map/-16.png
+  - name: remastered/map/it/eh14.map/-16.png
+  - name: remastered/map/sp/eh14.map/-16.png
+  - name: remastered/map/uk/eh14.map/-16.png
+  - name: remastered/map/eh14.map/-16.png
+  source:
+  - name: files/remastered/map/-16.png
+- name: remastered/map/jp/eh14.map/-17.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-17.png
+  - name: remastered/map/fr/eh14.map/-17.png
+  - name: remastered/map/gr/eh14.map/-17.png
+  - name: remastered/map/it/eh14.map/-17.png
+  - name: remastered/map/sp/eh14.map/-17.png
+  - name: remastered/map/uk/eh14.map/-17.png
+  - name: remastered/map/eh14.map/-17.png
+  source:
+  - name: files/remastered/map/-17.png
+- name: remastered/map/jp/eh14.map/-18.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-18.png
+  - name: remastered/map/fr/eh14.map/-18.png
+  - name: remastered/map/gr/eh14.map/-18.png
+  - name: remastered/map/it/eh14.map/-18.png
+  - name: remastered/map/sp/eh14.map/-18.png
+  - name: remastered/map/uk/eh14.map/-18.png
+  - name: remastered/map/eh14.map/-18.png
+  source:
+  - name: files/remastered/map/-18.png
+- name: remastered/map/jp/eh14.map/-19.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-19.png
+  - name: remastered/map/fr/eh14.map/-19.png
+  - name: remastered/map/gr/eh14.map/-19.png
+  - name: remastered/map/it/eh14.map/-19.png
+  - name: remastered/map/sp/eh14.map/-19.png
+  - name: remastered/map/uk/eh14.map/-19.png
+  - name: remastered/map/eh14.map/-19.png
+  source:
+  - name: files/remastered/map/-19.png
+- name: remastered/map/jp/eh14.map/-20.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-20.png
+  - name: remastered/map/fr/eh14.map/-20.png
+  - name: remastered/map/gr/eh14.map/-20.png
+  - name: remastered/map/it/eh14.map/-20.png
+  - name: remastered/map/sp/eh14.map/-20.png
+  - name: remastered/map/uk/eh14.map/-20.png
+  - name: remastered/map/eh14.map/-20.png
+  source:
+  - name: files/remastered/map/-20.png
+- name: remastered/map/jp/eh14.map/-21.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-21.png
+  - name: remastered/map/fr/eh14.map/-21.png
+  - name: remastered/map/gr/eh14.map/-21.png
+  - name: remastered/map/it/eh14.map/-21.png
+  - name: remastered/map/sp/eh14.map/-21.png
+  - name: remastered/map/uk/eh14.map/-21.png
+  - name: remastered/map/eh14.map/-21.png
+  source:
+  - name: files/remastered/map/-21.png
+- name: remastered/map/jp/eh14.map/-22.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-22.png
+  - name: remastered/map/fr/eh14.map/-22.png
+  - name: remastered/map/gr/eh14.map/-22.png
+  - name: remastered/map/it/eh14.map/-22.png
+  - name: remastered/map/sp/eh14.map/-22.png
+  - name: remastered/map/uk/eh14.map/-22.png
+  - name: remastered/map/eh14.map/-22.png
+  source:
+  - name: files/remastered/map/-22.png
+- name: voice/us/event/eh609s00.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s00.win32.scd
+  - name: voice/gr/event/eh609s00.win32.scd
+  - name: voice/it/event/eh609s00.win32.scd
+  - name: voice/sp/event/eh609s00.win32.scd
+  - name: voice/uk/event/eh609s00.win32.scd
+  - name: voice/jp/event/eh609s00.win32.scd
+  - name: voice/fm/event/eh609s00.win32.scd
+  source:
+  - name: files/voice/eh609s00.win32.scd
+- name: voice/us/event/eh609s01.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s01.win32.scd
+  - name: voice/gr/event/eh609s01.win32.scd
+  - name: voice/it/event/eh609s01.win32.scd
+  - name: voice/sp/event/eh609s01.win32.scd
+  - name: voice/uk/event/eh609s01.win32.scd
+  - name: voice/jp/event/eh609s01.win32.scd
+  - name: voice/fm/event/eh609s01.win32.scd
+  source:
+  - name: files/voice/eh609s01.win32.scd
+- name: voice/us/event/eh609s02.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s02.win32.scd
+  - name: voice/gr/event/eh609s02.win32.scd
+  - name: voice/it/event/eh609s02.win32.scd
+  - name: voice/sp/event/eh609s02.win32.scd
+  - name: voice/uk/event/eh609s02.win32.scd
+  - name: voice/jp/event/eh609s02.win32.scd
+  - name: voice/fm/event/eh609s02.win32.scd
+  source:
+  - name: files/voice/eh609s02.win32.scd
+- name: voice/us/event/eh609s03.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s03.win32.scd
+  - name: voice/gr/event/eh609s03.win32.scd
+  - name: voice/it/event/eh609s03.win32.scd
+  - name: voice/sp/event/eh609s03.win32.scd
+  - name: voice/uk/event/eh609s03.win32.scd
+  - name: voice/jp/event/eh609s03.win32.scd
+  - name: voice/fm/event/eh609s03.win32.scd
+  source:
+  - name: files/voice/eh609s03.win32.scd
+- name: voice/us/event/eh609s04.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s04.win32.scd
+  - name: voice/gr/event/eh609s04.win32.scd
+  - name: voice/it/event/eh609s04.win32.scd
+  - name: voice/sp/event/eh609s04.win32.scd
+  - name: voice/uk/event/eh609s04.win32.scd
+  - name: voice/jp/event/eh609s04.win32.scd
+  - name: voice/fm/event/eh609s04.win32.scd
+  source:
+  - name: files/voice/eh609s04.win32.scd
+- name: voice/us/event/eh609s05.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s05.win32.scd
+  - name: voice/gr/event/eh609s05.win32.scd
+  - name: voice/it/event/eh609s05.win32.scd
+  - name: voice/sp/event/eh609s05.win32.scd
+  - name: voice/uk/event/eh609s05.win32.scd
+  - name: voice/jp/event/eh609s05.win32.scd
+  - name: voice/fm/event/eh609s05.win32.scd
+  source:
+  - name: files/voice/eh609s05.win32.scd
+- name: voice/us/event/eh609s06.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s06.win32.scd
+  - name: voice/gr/event/eh609s06.win32.scd
+  - name: voice/it/event/eh609s06.win32.scd
+  - name: voice/sp/event/eh609s06.win32.scd
+  - name: voice/uk/event/eh609s06.win32.scd
+  - name: voice/jp/event/eh609s06.win32.scd
+  - name: voice/fm/event/eh609s06.win32.scd
+  source:
+  - name: files/voice/eh609s06.win32.scd
+- name: voice/us/event/eh609s07.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s07.win32.scd
+  - name: voice/gr/event/eh609s07.win32.scd
+  - name: voice/it/event/eh609s07.win32.scd
+  - name: voice/sp/event/eh609s07.win32.scd
+  - name: voice/uk/event/eh609s07.win32.scd
+  - name: voice/jp/event/eh609s07.win32.scd
+  - name: voice/fm/event/eh609s07.win32.scd
+  source:
+  - name: files/voice/eh609s07.win32.scd
+- name: voice/us/event/eh609s08.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s08.win32.scd
+  - name: voice/gr/event/eh609s08.win32.scd
+  - name: voice/it/event/eh609s08.win32.scd
+  - name: voice/sp/event/eh609s08.win32.scd
+  - name: voice/uk/event/eh609s08.win32.scd
+  - name: voice/jp/event/eh609s08.win32.scd
+  - name: voice/fm/event/eh609s08.win32.scd
+  source:
+  - name: files/voice/eh609s08.win32.scd
+- name: voice/us/event/eh609s09.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s09.win32.scd
+  - name: voice/gr/event/eh609s09.win32.scd
+  - name: voice/it/event/eh609s09.win32.scd
+  - name: voice/sp/event/eh609s09.win32.scd
+  - name: voice/uk/event/eh609s09.win32.scd
+  - name: voice/jp/event/eh609s09.win32.scd
+  - name: voice/fm/event/eh609s09.win32.scd
+  source:
+  - name: files/voice/eh609s09.win32.scd
+- name: voice/us/event/eh609s10.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s10.win32.scd
+  - name: voice/gr/event/eh609s10.win32.scd
+  - name: voice/it/event/eh609s10.win32.scd
+  - name: voice/sp/event/eh609s10.win32.scd
+  - name: voice/uk/event/eh609s10.win32.scd
+  - name: voice/jp/event/eh609s10.win32.scd
+  - name: voice/fm/event/eh609s10.win32.scd
+  source:
+  - name: files/voice/eh609s10.win32.scd
+- name: voice/us/event/eh609s11.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s11.win32.scd
+  - name: voice/gr/event/eh609s11.win32.scd
+  - name: voice/it/event/eh609s11.win32.scd
+  - name: voice/sp/event/eh609s11.win32.scd
+  - name: voice/uk/event/eh609s11.win32.scd
+  - name: voice/jp/event/eh609s11.win32.scd
+  - name: voice/fm/event/eh609s11.win32.scd
+  source:
+  - name: files/voice/eh609s11.win32.scd
+- name: voice/us/event/eh609s12.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s12.win32.scd
+  - name: voice/gr/event/eh609s12.win32.scd
+  - name: voice/it/event/eh609s12.win32.scd
+  - name: voice/sp/event/eh609s12.win32.scd
+  - name: voice/uk/event/eh609s12.win32.scd
+  - name: voice/jp/event/eh609s12.win32.scd
+  - name: voice/fm/event/eh609s12.win32.scd
+  source:
+  - name: files/voice/eh609s12.win32.scd
+- name: voice/us/event/eh609s13.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s13.win32.scd
+  - name: voice/gr/event/eh609s13.win32.scd
+  - name: voice/it/event/eh609s13.win32.scd
+  - name: voice/sp/event/eh609s13.win32.scd
+  - name: voice/uk/event/eh609s13.win32.scd
+  - name: voice/jp/event/eh609s13.win32.scd
+  - name: voice/fm/event/eh609s13.win32.scd
+  source:
+  - name: files/voice/eh609s13.win32.scd
+- name: voice/us/event/eh609s14.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s14.win32.scd
+  - name: voice/gr/event/eh609s14.win32.scd
+  - name: voice/it/event/eh609s14.win32.scd
+  - name: voice/sp/event/eh609s14.win32.scd
+  - name: voice/uk/event/eh609s14.win32.scd
+  - name: voice/jp/event/eh609s14.win32.scd
+  - name: voice/fm/event/eh609s14.win32.scd
+  source:
+  - name: files/voice/eh609s14.win32.scd
+- name: voice/us/event/eh609s15.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s15.win32.scd
+  - name: voice/gr/event/eh609s15.win32.scd
+  - name: voice/it/event/eh609s15.win32.scd
+  - name: voice/sp/event/eh609s15.win32.scd
+  - name: voice/uk/event/eh609s15.win32.scd
+  - name: voice/jp/event/eh609s15.win32.scd
+  - name: voice/fm/event/eh609s15.win32.scd
+  source:
+  - name: files/voice/eh609s15.win32.scd
+- name: voice/us/event/eh609s16.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s16.win32.scd
+  - name: voice/gr/event/eh609s16.win32.scd
+  - name: voice/it/event/eh609s16.win32.scd
+  - name: voice/sp/event/eh609s16.win32.scd
+  - name: voice/uk/event/eh609s16.win32.scd
+  - name: voice/jp/event/eh609s16.win32.scd
+  - name: voice/fm/event/eh609s16.win32.scd
+  source:
+  - name: files/voice/eh609s16.win32.scd
+- name: voice/us/event/eh609s17.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s17.win32.scd
+  - name: voice/gr/event/eh609s17.win32.scd
+  - name: voice/it/event/eh609s17.win32.scd
+  - name: voice/sp/event/eh609s17.win32.scd
+  - name: voice/uk/event/eh609s17.win32.scd
+  - name: voice/jp/event/eh609s17.win32.scd
+  - name: voice/fm/event/eh609s17.win32.scd
+  source:
+  - name: files/voice/eh609s17.win32.scd
+- name: voice/us/event/eh609s18.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s18.win32.scd
+  - name: voice/gr/event/eh609s18.win32.scd
+  - name: voice/it/event/eh609s18.win32.scd
+  - name: voice/sp/event/eh609s18.win32.scd
+  - name: voice/uk/event/eh609s18.win32.scd
+  - name: voice/jp/event/eh609s18.win32.scd
+  - name: voice/fm/event/eh609s18.win32.scd
+  source:
+  - name: files/voice/eh609s18.win32.scd
+- name: voice/us/event/eh609s19.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s19.win32.scd
+  - name: voice/gr/event/eh609s19.win32.scd
+  - name: voice/it/event/eh609s19.win32.scd
+  - name: voice/sp/event/eh609s19.win32.scd
+  - name: voice/uk/event/eh609s19.win32.scd
+  - name: voice/jp/event/eh609s19.win32.scd
+  - name: voice/fm/event/eh609s19.win32.scd
+  source:
+  - name: files/voice/eh609s19.win32.scd
+- name: voice/us/event/eh609s20.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s20.win32.scd
+  - name: voice/gr/event/eh609s20.win32.scd
+  - name: voice/it/event/eh609s20.win32.scd
+  - name: voice/sp/event/eh609s20.win32.scd
+  - name: voice/uk/event/eh609s20.win32.scd
+  - name: voice/jp/event/eh609s20.win32.scd
+  - name: voice/fm/event/eh609s20.win32.scd
+  source:
+  - name: files/voice/eh609s20.win32.scd
+- name: voice/us/event/eh609s21.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s21.win32.scd
+  - name: voice/gr/event/eh609s21.win32.scd
+  - name: voice/it/event/eh609s21.win32.scd
+  - name: voice/sp/event/eh609s21.win32.scd
+  - name: voice/uk/event/eh609s21.win32.scd
+  - name: voice/jp/event/eh609s21.win32.scd
+  - name: voice/fm/event/eh609s21.win32.scd
+  source:
+  - name: files/voice/eh609s21.win32.scd
+- name: voice/us/event/eh609s22.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s22.win32.scd
+  - name: voice/gr/event/eh609s22.win32.scd
+  - name: voice/it/event/eh609s22.win32.scd
+  - name: voice/sp/event/eh609s22.win32.scd
+  - name: voice/uk/event/eh609s22.win32.scd
+  - name: voice/jp/event/eh609s22.win32.scd
+  - name: voice/fm/event/eh609s22.win32.scd
+  source:
+  - name: files/voice/eh609s22.win32.scd
+- name: voice/us/event/eh609s23.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s23.win32.scd
+  - name: voice/gr/event/eh609s23.win32.scd
+  - name: voice/it/event/eh609s23.win32.scd
+  - name: voice/sp/event/eh609s23.win32.scd
+  - name: voice/uk/event/eh609s23.win32.scd
+  - name: voice/jp/event/eh609s23.win32.scd
+  - name: voice/fm/event/eh609s23.win32.scd
+  source:
+  - name: files/voice/eh609s23.win32.scd
+- name: voice/us/event/eh609s24.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s24.win32.scd
+  - name: voice/gr/event/eh609s24.win32.scd
+  - name: voice/it/event/eh609s24.win32.scd
+  - name: voice/sp/event/eh609s24.win32.scd
+  - name: voice/uk/event/eh609s24.win32.scd
+  - name: voice/jp/event/eh609s24.win32.scd
+  - name: voice/fm/event/eh609s24.win32.scd
+  source:
+  - name: files/voice/eh609s24.win32.scd
+- name: voice/us/event/eh609s25.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609s25.win32.scd
+  - name: voice/gr/event/eh609s25.win32.scd
+  - name: voice/it/event/eh609s25.win32.scd
+  - name: voice/sp/event/eh609s25.win32.scd
+  - name: voice/uk/event/eh609s25.win32.scd
+  - name: voice/jp/event/eh609s25.win32.scd
+  - name: voice/fm/event/eh609s25.win32.scd
+  source:
+  - name: files/voice/eh609s25.win32.scd
+- name: voice/us/event/eh609v0.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609v0.win32.scd
+  - name: voice/gr/event/eh609v0.win32.scd
+  - name: voice/it/event/eh609v0.win32.scd
+  - name: voice/sp/event/eh609v0.win32.scd
+  - name: voice/uk/event/eh609v0.win32.scd
+  - name: voice/jp/event/eh609v0.win32.scd
+  - name: voice/fm/event/eh609v0.win32.scd
+  source:
+  - name: files/voice/eh609v0.win32.scd
+- name: voice/us/event/eh609v1.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609v1.win32.scd
+  - name: voice/gr/event/eh609v1.win32.scd
+  - name: voice/it/event/eh609v1.win32.scd
+  - name: voice/sp/event/eh609v1.win32.scd
+  - name: voice/uk/event/eh609v1.win32.scd
+  - name: voice/jp/event/eh609v1.win32.scd
+  - name: voice/fm/event/eh609v1.win32.scd
+  source:
+  - name: files/voice/eh609v1.win32.scd
+- name: voice/us/event/eh609v2.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609v2.win32.scd
+  - name: voice/gr/event/eh609v2.win32.scd
+  - name: voice/it/event/eh609v2.win32.scd
+  - name: voice/sp/event/eh609v2.win32.scd
+  - name: voice/uk/event/eh609v2.win32.scd
+  - name: voice/jp/event/eh609v2.win32.scd
+  - name: voice/fm/event/eh609v2.win32.scd
+  source:
+  - name: files/voice/eh609v2.win32.scd
+- name: voice/us/event/eh609v3.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609v3.win32.scd
+  - name: voice/gr/event/eh609v3.win32.scd
+  - name: voice/it/event/eh609v3.win32.scd
+  - name: voice/sp/event/eh609v3.win32.scd
+  - name: voice/uk/event/eh609v3.win32.scd
+  - name: voice/jp/event/eh609v3.win32.scd
+  - name: voice/fm/event/eh609v3.win32.scd
+  source:
+  - name: files/voice/eh609v3.win32.scd
+- name: voice/us/event/eh609v4.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609v4.win32.scd
+  - name: voice/gr/event/eh609v4.win32.scd
+  - name: voice/it/event/eh609v4.win32.scd
+  - name: voice/sp/event/eh609v4.win32.scd
+  - name: voice/uk/event/eh609v4.win32.scd
+  - name: voice/jp/event/eh609v4.win32.scd
+  - name: voice/fm/event/eh609v4.win32.scd
+  source:
+  - name: files/voice/eh609v4.win32.scd
+- name: voice/us/event/eh609v5.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh609v5.win32.scd
+  - name: voice/gr/event/eh609v5.win32.scd
+  - name: voice/it/event/eh609v5.win32.scd
+  - name: voice/sp/event/eh609v5.win32.scd
+  - name: voice/uk/event/eh609v5.win32.scd
+  - name: voice/jp/event/eh609v5.win32.scd
+  - name: voice/fm/event/eh609v5.win32.scd
+  source:
+  - name: files/voice/eh609v5.win32.scd
+- name: voice/us/event/eh610s00.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s00.win32.scd
+  - name: voice/gr/event/eh610s00.win32.scd
+  - name: voice/it/event/eh610s00.win32.scd
+  - name: voice/sp/event/eh610s00.win32.scd
+  - name: voice/uk/event/eh610s00.win32.scd
+  - name: voice/jp/event/eh610s00.win32.scd
+  - name: voice/fm/event/eh610s00.win32.scd
+  source:
+  - name: files/voice/eh610s00.win32.scd
+- name: voice/us/event/eh610s01.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s01.win32.scd
+  - name: voice/gr/event/eh610s01.win32.scd
+  - name: voice/it/event/eh610s01.win32.scd
+  - name: voice/sp/event/eh610s01.win32.scd
+  - name: voice/uk/event/eh610s01.win32.scd
+  - name: voice/jp/event/eh610s01.win32.scd
+  - name: voice/fm/event/eh610s01.win32.scd
+  source:
+  - name: files/voice/eh610s01.win32.scd
+- name: voice/us/event/eh610s02.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s02.win32.scd
+  - name: voice/gr/event/eh610s02.win32.scd
+  - name: voice/it/event/eh610s02.win32.scd
+  - name: voice/sp/event/eh610s02.win32.scd
+  - name: voice/uk/event/eh610s02.win32.scd
+  - name: voice/jp/event/eh610s02.win32.scd
+  - name: voice/fm/event/eh610s02.win32.scd
+  source:
+  - name: files/voice/eh610s02.win32.scd
+- name: voice/us/event/eh610s03.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s03.win32.scd
+  - name: voice/gr/event/eh610s03.win32.scd
+  - name: voice/it/event/eh610s03.win32.scd
+  - name: voice/sp/event/eh610s03.win32.scd
+  - name: voice/uk/event/eh610s03.win32.scd
+  - name: voice/jp/event/eh610s03.win32.scd
+  - name: voice/fm/event/eh610s03.win32.scd
+  source:
+  - name: files/voice/eh610s03.win32.scd
+- name: voice/us/event/eh610s04.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s04.win32.scd
+  - name: voice/gr/event/eh610s04.win32.scd
+  - name: voice/it/event/eh610s04.win32.scd
+  - name: voice/sp/event/eh610s04.win32.scd
+  - name: voice/uk/event/eh610s04.win32.scd
+  - name: voice/jp/event/eh610s04.win32.scd
+  - name: voice/fm/event/eh610s04.win32.scd
+  source:
+  - name: files/voice/eh610s04.win32.scd
+- name: voice/us/event/eh610s05.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s05.win32.scd
+  - name: voice/gr/event/eh610s05.win32.scd
+  - name: voice/it/event/eh610s05.win32.scd
+  - name: voice/sp/event/eh610s05.win32.scd
+  - name: voice/uk/event/eh610s05.win32.scd
+  - name: voice/jp/event/eh610s05.win32.scd
+  - name: voice/fm/event/eh610s05.win32.scd
+  source:
+  - name: files/voice/eh610s05.win32.scd
+- name: voice/us/event/eh610s06.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s06.win32.scd
+  - name: voice/gr/event/eh610s06.win32.scd
+  - name: voice/it/event/eh610s06.win32.scd
+  - name: voice/sp/event/eh610s06.win32.scd
+  - name: voice/uk/event/eh610s06.win32.scd
+  - name: voice/jp/event/eh610s06.win32.scd
+  - name: voice/fm/event/eh610s06.win32.scd
+  source:
+  - name: files/voice/eh610s06.win32.scd
+- name: voice/us/event/eh610s07.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s07.win32.scd
+  - name: voice/gr/event/eh610s07.win32.scd
+  - name: voice/it/event/eh610s07.win32.scd
+  - name: voice/sp/event/eh610s07.win32.scd
+  - name: voice/uk/event/eh610s07.win32.scd
+  - name: voice/jp/event/eh610s07.win32.scd
+  - name: voice/fm/event/eh610s07.win32.scd
+  source:
+  - name: files/voice/eh610s07.win32.scd
+- name: voice/us/event/eh610s08.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s08.win32.scd
+  - name: voice/gr/event/eh610s08.win32.scd
+  - name: voice/it/event/eh610s08.win32.scd
+  - name: voice/sp/event/eh610s08.win32.scd
+  - name: voice/uk/event/eh610s08.win32.scd
+  - name: voice/jp/event/eh610s08.win32.scd
+  - name: voice/fm/event/eh610s08.win32.scd
+  source:
+  - name: files/voice/eh610s08.win32.scd
+- name: voice/us/event/eh610s09.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s09.win32.scd
+  - name: voice/gr/event/eh610s09.win32.scd
+  - name: voice/it/event/eh610s09.win32.scd
+  - name: voice/sp/event/eh610s09.win32.scd
+  - name: voice/uk/event/eh610s09.win32.scd
+  - name: voice/jp/event/eh610s09.win32.scd
+  - name: voice/fm/event/eh610s09.win32.scd
+  source:
+  - name: files/voice/eh610s09.win32.scd
+- name: voice/us/event/eh610s10.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s10.win32.scd
+  - name: voice/gr/event/eh610s10.win32.scd
+  - name: voice/it/event/eh610s10.win32.scd
+  - name: voice/sp/event/eh610s10.win32.scd
+  - name: voice/uk/event/eh610s10.win32.scd
+  - name: voice/jp/event/eh610s10.win32.scd
+  - name: voice/fm/event/eh610s10.win32.scd
+  source:
+  - name: files/voice/eh610s10.win32.scd
+- name: voice/us/event/eh610s11.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s11.win32.scd
+  - name: voice/gr/event/eh610s11.win32.scd
+  - name: voice/it/event/eh610s11.win32.scd
+  - name: voice/sp/event/eh610s11.win32.scd
+  - name: voice/uk/event/eh610s11.win32.scd
+  - name: voice/jp/event/eh610s11.win32.scd
+  - name: voice/fm/event/eh610s11.win32.scd
+  source:
+  - name: files/voice/eh610s11.win32.scd
+- name: voice/us/event/eh610s12.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s12.win32.scd
+  - name: voice/gr/event/eh610s12.win32.scd
+  - name: voice/it/event/eh610s12.win32.scd
+  - name: voice/sp/event/eh610s12.win32.scd
+  - name: voice/uk/event/eh610s12.win32.scd
+  - name: voice/jp/event/eh610s12.win32.scd
+  - name: voice/fm/event/eh610s12.win32.scd
+  source:
+  - name: files/voice/eh610s12.win32.scd
+- name: voice/us/event/eh610s13.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s13.win32.scd
+  - name: voice/gr/event/eh610s13.win32.scd
+  - name: voice/it/event/eh610s13.win32.scd
+  - name: voice/sp/event/eh610s13.win32.scd
+  - name: voice/uk/event/eh610s13.win32.scd
+  - name: voice/jp/event/eh610s13.win32.scd
+  - name: voice/fm/event/eh610s13.win32.scd
+  source:
+  - name: files/voice/eh610s13.win32.scd
+- name: voice/us/event/eh610s14.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s14.win32.scd
+  - name: voice/gr/event/eh610s14.win32.scd
+  - name: voice/it/event/eh610s14.win32.scd
+  - name: voice/sp/event/eh610s14.win32.scd
+  - name: voice/uk/event/eh610s14.win32.scd
+  - name: voice/jp/event/eh610s14.win32.scd
+  - name: voice/fm/event/eh610s14.win32.scd
+  source:
+  - name: files/voice/eh610s14.win32.scd
+- name: voice/us/event/eh610s15.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s15.win32.scd
+  - name: voice/gr/event/eh610s15.win32.scd
+  - name: voice/it/event/eh610s15.win32.scd
+  - name: voice/sp/event/eh610s15.win32.scd
+  - name: voice/uk/event/eh610s15.win32.scd
+  - name: voice/jp/event/eh610s15.win32.scd
+  - name: voice/fm/event/eh610s15.win32.scd
+  source:
+  - name: files/voice/eh610s15.win32.scd
+- name: voice/us/event/eh610s16.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610s16.win32.scd
+  - name: voice/gr/event/eh610s16.win32.scd
+  - name: voice/it/event/eh610s16.win32.scd
+  - name: voice/sp/event/eh610s16.win32.scd
+  - name: voice/uk/event/eh610s16.win32.scd
+  - name: voice/jp/event/eh610s16.win32.scd
+  - name: voice/fm/event/eh610s16.win32.scd
+  source:
+  - name: files/voice/eh610s16.win32.scd
+- name: voice/us/event/eh610v0.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610v0.win32.scd
+  - name: voice/gr/event/eh610v0.win32.scd
+  - name: voice/it/event/eh610v0.win32.scd
+  - name: voice/sp/event/eh610v0.win32.scd
+  - name: voice/uk/event/eh610v0.win32.scd
+  - name: voice/jp/event/eh610v0.win32.scd
+  - name: voice/fm/event/eh610v0.win32.scd
+  source:
+  - name: files/voice/eh610v0.win32.scd
+- name: voice/us/event/eh610v1.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610v1.win32.scd
+  - name: voice/gr/event/eh610v1.win32.scd
+  - name: voice/it/event/eh610v1.win32.scd
+  - name: voice/sp/event/eh610v1.win32.scd
+  - name: voice/uk/event/eh610v1.win32.scd
+  - name: voice/jp/event/eh610v1.win32.scd
+  - name: voice/fm/event/eh610v1.win32.scd
+  source:
+  - name: files/voice/eh610v1.win32.scd
+- name: voice/us/event/eh610v2.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610v2.win32.scd
+  - name: voice/gr/event/eh610v2.win32.scd
+  - name: voice/it/event/eh610v2.win32.scd
+  - name: voice/sp/event/eh610v2.win32.scd
+  - name: voice/uk/event/eh610v2.win32.scd
+  - name: voice/jp/event/eh610v2.win32.scd
+  - name: voice/fm/event/eh610v2.win32.scd
+  source:
+  - name: files/voice/eh610v2.win32.scd
+- name: voice/us/event/eh610v3.win32.scd
+  method: copy
+  multi:
+  - name: voice/fr/event/eh610v3.win32.scd
+  - name: voice/gr/event/eh610v3.win32.scd
+  - name: voice/it/event/eh610v3.win32.scd
+  - name: voice/sp/event/eh610v3.win32.scd
+  - name: voice/uk/event/eh610v3.win32.scd
+  - name: voice/jp/event/eh610v3.win32.scd
+  - name: voice/fm/event/eh610v3.win32.scd
+  source:
+  - name: files/voice/eh610v3.win32.scd
+- name: obj/F_EX3010.mdlx
+  method: copy
+  source:
+  - name: files/obj/F_EX3010.mdlx
+- name: obj/F_EX3010.a.us
+  method: copy
+  multi:
+  - name: obj/F_EX3010.a.fr
+  - name: obj/F_EX3010.a.gr
+  - name: obj/F_EX3010.a.it
+  - name: obj/F_EX3010.a.sp
+  - name: obj/F_EX3010.a.uk
+  - name: obj/F_EX3010.a.jp
+  - name: obj/F_EX3010.a.fm
+  source:
+  - name: files/obj/F_EX3010.a.us
+- name: remastered/obj/F_EX3010.a.us/se/obj/se870
+  method: copy
+  multi:
+  - name: remastered/obj/F_EX3010.a.fr/se/obj/se870
+  - name: remastered/obj/F_EX3010.a.gr/se/obj/se870
+  - name: remastered/obj/F_EX3010.a.it/se/obj/se870
+  - name: remastered/obj/F_EX3010.a.sp/se/obj/se870
+  - name: remastered/obj/F_EX3010.a.uk/se/obj/se870
+  - name: remastered/obj/F_EX3010.a.jp/se/obj/se870
+  - name: remastered/obj/F_EX3010.a.fm/se/obj/se870
+  source:
+  - name: files/se/se870
+- name: remastered/obj/F_EX3010.a.us/-0.dds
+  method: copy
+  multi:
+  - name: remastered/obj/F_EX3010.a.fr/-0.dds
+  - name: remastered/obj/F_EX3010.a.gr/-0.dds
+  - name: remastered/obj/F_EX3010.a.it/-0.dds
+  - name: remastered/obj/F_EX3010.a.sp/-0.dds
+  - name: remastered/obj/F_EX3010.a.uk/-0.dds
+  - name: remastered/obj/F_EX3010.a.jp/-0.dds
+  - name: remastered/obj/F_EX3010.a.fm/-0.dds
+  source:
+  - name: files/remastered/portal/-0.dds
+- name: remastered/obj/F_EX3010.a.us/-1.dds
+  method: copy
+  multi:
+  - name: remastered/obj/F_EX3010.a.fr/-1.dds
+  - name: remastered/obj/F_EX3010.a.gr/-1.dds
+  - name: remastered/obj/F_EX3010.a.it/-1.dds
+  - name: remastered/obj/F_EX3010.a.sp/-1.dds
+  - name: remastered/obj/F_EX3010.a.uk/-1.dds
+  - name: remastered/obj/F_EX3010.a.jp/-1.dds
+  - name: remastered/obj/F_EX3010.a.fm/-1.dds
+  source:
+  - name: files/remastered/portal/-1.dds
+- name: remastered/obj/F_EX3010.a.us/-2.dds
+  method: copy
+  multi:
+  - name: remastered/obj/F_EX3010.a.fr/-2.dds
+  - name: remastered/obj/F_EX3010.a.gr/-2.dds
+  - name: remastered/obj/F_EX3010.a.it/-2.dds
+  - name: remastered/obj/F_EX3010.a.sp/-2.dds
+  - name: remastered/obj/F_EX3010.a.uk/-2.dds
+  - name: remastered/obj/F_EX3010.a.jp/-2.dds
+  - name: remastered/obj/F_EX3010.a.fm/-2.dds
+  source:
+  - name: files/remastered/portal/-2.dds
+- name: remastered/obj/F_EX3010.a.us/-3.dds
+  method: copy
+  multi:
+  - name: remastered/obj/F_EX3010.a.fr/-3.dds
+  - name: remastered/obj/F_EX3010.a.gr/-3.dds
+  - name: remastered/obj/F_EX3010.a.it/-3.dds
+  - name: remastered/obj/F_EX3010.a.sp/-3.dds
+  - name: remastered/obj/F_EX3010.a.uk/-3.dds
+  - name: remastered/obj/F_EX3010.a.jp/-3.dds
+  - name: remastered/obj/F_EX3010.a.fm/-3.dds
+  source:
+  - name: files/remastered/portal/-3.dds
+- name: 07localset.bin
+  method: copy
+  source:
+  - name: files/root/07localset.bin
+- name: libretto-hb.bar
+  method: binarc
+  source:
+  - name: hb
+    type: List
+    method: listpatch
+    source:
+    - name: files/root/libretto-hb.yml
+      type: libretto
+- name: msg/us/hb.bar
+  method: binarc
+  multi:
+  - name: msg/fr/hb.bar
+  - name: msg/gr/hb.bar
+  - name: msg/it/hb.bar
+  - name: msg/sp/hb.bar
+  - name: msg/uk/hb.bar
+  - name: msg/jp/hb.bar
+  source:
+  - name: hb
+    type: list
+    method: kh2msg
+    source:
+    - name: files/msg/hb.yml
+      language: en
+- name: map/hb12.map
+  method: copy
+  source:
+  - name: files/map/hb12.map
+- name: ard/us/hb12.ard
+  method: binarc
+  multi:
+  - name: ard/fr/hb12.ard
+  - name: ard/gr/hb12.ard
+  - name: ard/it/hb12.ard
+  - name: ard/sp/hb12.ard
+  - name: ard/uk/hb12.ard
+  - name: ard/jp/hb12.ard
+  source:
+  - name: map
+    type: AreaDataScript
+    method: areadatascript
+    source:
+    - name: files/ard/hb12/map.script
+  - name: m_00
+    type: AreaDataSpawn
+    method: spawnpoint
+    source:
+    - name: files/ard/hb12/m_00.yml
+  - name: m_10
+    type: AreaDataSpawn
+    method: spawnpoint
+    source:
+    - name: files/ard/hb12/m_10.yml
+  - name: m_11
+    type: AreaDataSpawn
+    method: spawnpoint
+    source:
+    - name: files/ard/hb12/m_11.yml
+  - name: m_70
+    type: AreaDataSpawn
+    method: spawnpoint
+    source:
+    - name: files/ard/hb12/m_70.yml
+  - name: m_50
+    type: AreaDataSpawn
+    method: spawnpoint
+    source:
+    - name: files/ard/hb12/m_50.yml
+  - name: m_80
+    type: AreaDataSpawn
+    method: spawnpoint
+    source:
+    - name: files/ard/hb12/m_80.yml

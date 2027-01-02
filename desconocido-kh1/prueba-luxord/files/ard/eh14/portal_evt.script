@@ -1,0 +1,23 @@
+Program 4880
+Party NO_FRIEND
+Bgm Default Default
+AreaSettings 0 -1
+	SetEvent "609" Type 2
+	SetJump Type 2 World EH Area 0 Entrance 0 LocalSet 4881 FadeType 1
+	SetPartyMenu 0
+
+Program 4881
+Bgm 698 698
+AreaSettings 16 -1
+	SetJump Type 2 World EH Area 0 Entrance 0 LocalSet 4882 FadeType 16386
+	SetPartyMenu 0
+
+Program 4882
+Party W_FRIEND_IN
+Bgm 151 151
+AreaSettings 0 -1
+	SetUnk05 0x2
+	SetEvent "610" Type 3
+	SetJump Type 1 World HB Area 12 Entrance 50 LocalSet 0 FadeType 1
+	SetInventory 600
+	SetPartyMenu 0

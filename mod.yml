@@ -72,6 +72,12 @@ assets:
 - name: 00battle.bin
   method: binarc
   source:
+  - name: atkp
+    method: listpatch
+    type: List
+    source:
+    - name: files/obj/B_EX3010-atkp.yml
+      type: atkp
   - name: fmlv
     method: listpatch
     type: List
@@ -9968,3 +9974,503 @@ assets:
   source:
   - name: files\map\hb12.map
   
+- name: obj/B_EX3010.mdlx
+  method: copy
+  source:
+  - name: files\obj\B_EX3010.mdlx
+- name: obj/B_EX3010.mset
+  method: copy
+  source:
+  - name: files\obj\B_EX3010.mset
+- name: remastered/obj/B_EX3010.mdlx/-0.png
+  method: copy
+  source:
+  - name: files\obj\B_EX3010-remastered\mdlx\-0.png
+- name: remastered/obj/B_EX3010.mdlx/-1.png
+  method: copy
+  source:
+  - name: files\obj\B_EX3010-remastered\mdlx\-1.png
+- name: remastered/obj/B_EX3010.mdlx/-2.png
+  method: copy
+  source:
+  - name: files\obj\B_EX3010-remastered\mdlx\-2.png
+- name: remastered/obj/B_EX3010.mdlx/-3.png
+  method: copy
+  source:
+  - name: files\obj\B_EX3010-remastered\mdlx\-3.png
+- name: remastered/obj/B_EX3010.mdlx/-4.png
+  method: copy
+  source:
+  - name: files\obj\B_EX3010-remastered\mdlx\-4.png
+- name: remastered/obj/B_EX3010.mdlx/-5.png
+  method: copy
+  source:
+  - name: files\obj\B_EX3010-remastered\mdlx\-5.png
+- name: remastered/obj/B_EX3010.mdlx/-6.png
+  method: copy
+  source:
+  - name: files\obj\B_EX3010-remastered\mdlx\-6.png
+- name: remastered/obj/B_EX3010.mdlx/-7.png
+  method: copy
+  source:
+  - name: files\obj\B_EX3010-remastered\mdlx\-7.png
+- name: remastered/obj/B_EX3010.mdlx/-8.png
+  method: copy
+  source:
+  - name: files\obj\B_EX3010-remastered\mdlx\-8.png
+- name: remastered/obj/B_EX3010.mdlx/-9.png
+  method: copy
+  source:
+  - name: files\obj\B_EX3010-remastered\mdlx\-9.png
+- name: remastered/obj/B_EX3010.mdlx/-10.png
+  method: copy
+  source:
+  - name: files\obj\B_EX3010-remastered\mdlx\-10.png
+- name: remastered/obj/B_EX3010.mdlx/-11.png
+  method: copy
+  source:
+  - name: files\obj\B_EX3010-remastered\mdlx\-11.png
+- name: obj/B_EX3010.a.us
+  method: copy
+  multi:
+  - name: obj/B_EX3010.a.fr
+  - name: obj/B_EX3010.a.gr
+  - name: obj/B_EX3010.a.it
+  - name: obj/B_EX3010.a.sp
+  - name: obj/B_EX3010.a.uk
+  - name: obj/B_EX3010.a.jp
+  - name: obj/B_EX3010.a.fm
+  source:
+  - name: files\obj\B_EX3010.a.us
+- name: remastered/obj/B_EX3010.a.us/-0.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-0.dds
+  - name: remastered/obj/B_EX3010.a.gr/-0.dds
+  - name: remastered/obj/B_EX3010.a.it/-0.dds
+  - name: remastered/obj/B_EX3010.a.sp/-0.dds
+  - name: remastered/obj/B_EX3010.a.uk/-0.dds
+  - name: remastered/obj/B_EX3010.a.jp/-0.dds
+  - name: remastered/obj/B_EX3010.a.fm/-0.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-0.dds
+- name: remastered/obj/B_EX3010.a.us/-1.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-1.dds
+  - name: remastered/obj/B_EX3010.a.gr/-1.dds
+  - name: remastered/obj/B_EX3010.a.it/-1.dds
+  - name: remastered/obj/B_EX3010.a.sp/-1.dds
+  - name: remastered/obj/B_EX3010.a.uk/-1.dds
+  - name: remastered/obj/B_EX3010.a.jp/-1.dds
+  - name: remastered/obj/B_EX3010.a.fm/-1.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-1.dds
+- name: remastered/obj/B_EX3010.a.us/-2.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-2.dds
+  - name: remastered/obj/B_EX3010.a.gr/-2.dds
+  - name: remastered/obj/B_EX3010.a.it/-2.dds
+  - name: remastered/obj/B_EX3010.a.sp/-2.dds
+  - name: remastered/obj/B_EX3010.a.uk/-2.dds
+  - name: remastered/obj/B_EX3010.a.jp/-2.dds
+  - name: remastered/obj/B_EX3010.a.fm/-2.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-2.dds
+- name: remastered/obj/B_EX3010.a.us/-3.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-3.dds
+  - name: remastered/obj/B_EX3010.a.gr/-3.dds
+  - name: remastered/obj/B_EX3010.a.it/-3.dds
+  - name: remastered/obj/B_EX3010.a.sp/-3.dds
+  - name: remastered/obj/B_EX3010.a.uk/-3.dds
+  - name: remastered/obj/B_EX3010.a.jp/-3.dds
+  - name: remastered/obj/B_EX3010.a.fm/-3.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-3.dds
+- name: remastered/obj/B_EX3010.a.us/-4.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-4.dds
+  - name: remastered/obj/B_EX3010.a.gr/-4.dds
+  - name: remastered/obj/B_EX3010.a.it/-4.dds
+  - name: remastered/obj/B_EX3010.a.sp/-4.dds
+  - name: remastered/obj/B_EX3010.a.uk/-4.dds
+  - name: remastered/obj/B_EX3010.a.jp/-4.dds
+  - name: remastered/obj/B_EX3010.a.fm/-4.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-4.dds
+- name: remastered/obj/B_EX3010.a.us/-5.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-5.dds
+  - name: remastered/obj/B_EX3010.a.gr/-5.dds
+  - name: remastered/obj/B_EX3010.a.it/-5.dds
+  - name: remastered/obj/B_EX3010.a.sp/-5.dds
+  - name: remastered/obj/B_EX3010.a.uk/-5.dds
+  - name: remastered/obj/B_EX3010.a.jp/-5.dds
+  - name: remastered/obj/B_EX3010.a.fm/-5.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-5.dds
+- name: remastered/obj/B_EX3010.a.us/-6.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-6.dds
+  - name: remastered/obj/B_EX3010.a.gr/-6.dds
+  - name: remastered/obj/B_EX3010.a.it/-6.dds
+  - name: remastered/obj/B_EX3010.a.sp/-6.dds
+  - name: remastered/obj/B_EX3010.a.uk/-6.dds
+  - name: remastered/obj/B_EX3010.a.jp/-6.dds
+  - name: remastered/obj/B_EX3010.a.fm/-6.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-6.dds
+- name: remastered/obj/B_EX3010.a.us/-7.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-7.dds
+  - name: remastered/obj/B_EX3010.a.gr/-7.dds
+  - name: remastered/obj/B_EX3010.a.it/-7.dds
+  - name: remastered/obj/B_EX3010.a.sp/-7.dds
+  - name: remastered/obj/B_EX3010.a.uk/-7.dds
+  - name: remastered/obj/B_EX3010.a.jp/-7.dds
+  - name: remastered/obj/B_EX3010.a.fm/-7.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-7.dds
+- name: remastered/obj/B_EX3010.a.us/-8.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-8.dds
+  - name: remastered/obj/B_EX3010.a.gr/-8.dds
+  - name: remastered/obj/B_EX3010.a.it/-8.dds
+  - name: remastered/obj/B_EX3010.a.sp/-8.dds
+  - name: remastered/obj/B_EX3010.a.uk/-8.dds
+  - name: remastered/obj/B_EX3010.a.jp/-8.dds
+  - name: remastered/obj/B_EX3010.a.fm/-8.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-8.dds
+- name: remastered/obj/B_EX3010.a.us/-9.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-9.dds
+  - name: remastered/obj/B_EX3010.a.gr/-9.dds
+  - name: remastered/obj/B_EX3010.a.it/-9.dds
+  - name: remastered/obj/B_EX3010.a.sp/-9.dds
+  - name: remastered/obj/B_EX3010.a.uk/-9.dds
+  - name: remastered/obj/B_EX3010.a.jp/-9.dds
+  - name: remastered/obj/B_EX3010.a.fm/-9.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-9.dds
+- name: remastered/obj/B_EX3010.a.us/-10.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-10.dds
+  - name: remastered/obj/B_EX3010.a.gr/-10.dds
+  - name: remastered/obj/B_EX3010.a.it/-10.dds
+  - name: remastered/obj/B_EX3010.a.sp/-10.dds
+  - name: remastered/obj/B_EX3010.a.uk/-10.dds
+  - name: remastered/obj/B_EX3010.a.jp/-10.dds
+  - name: remastered/obj/B_EX3010.a.fm/-10.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-10.dds
+- name: remastered/obj/B_EX3010.a.us/-11.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-11.dds
+  - name: remastered/obj/B_EX3010.a.gr/-11.dds
+  - name: remastered/obj/B_EX3010.a.it/-11.dds
+  - name: remastered/obj/B_EX3010.a.sp/-11.dds
+  - name: remastered/obj/B_EX3010.a.uk/-11.dds
+  - name: remastered/obj/B_EX3010.a.jp/-11.dds
+  - name: remastered/obj/B_EX3010.a.fm/-11.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-11.dds
+- name: remastered/obj/B_EX3010.a.us/-12.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-12.dds
+  - name: remastered/obj/B_EX3010.a.gr/-12.dds
+  - name: remastered/obj/B_EX3010.a.it/-12.dds
+  - name: remastered/obj/B_EX3010.a.sp/-12.dds
+  - name: remastered/obj/B_EX3010.a.uk/-12.dds
+  - name: remastered/obj/B_EX3010.a.jp/-12.dds
+  - name: remastered/obj/B_EX3010.a.fm/-12.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-12.dds
+- name: remastered/obj/B_EX3010.a.us/-13.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-13.dds
+  - name: remastered/obj/B_EX3010.a.gr/-13.dds
+  - name: remastered/obj/B_EX3010.a.it/-13.dds
+  - name: remastered/obj/B_EX3010.a.sp/-13.dds
+  - name: remastered/obj/B_EX3010.a.uk/-13.dds
+  - name: remastered/obj/B_EX3010.a.jp/-13.dds
+  - name: remastered/obj/B_EX3010.a.fm/-13.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-13.dds
+- name: remastered/obj/B_EX3010.a.us/-14.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-14.dds
+  - name: remastered/obj/B_EX3010.a.gr/-14.dds
+  - name: remastered/obj/B_EX3010.a.it/-14.dds
+  - name: remastered/obj/B_EX3010.a.sp/-14.dds
+  - name: remastered/obj/B_EX3010.a.uk/-14.dds
+  - name: remastered/obj/B_EX3010.a.jp/-14.dds
+  - name: remastered/obj/B_EX3010.a.fm/-14.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-14.dds
+- name: remastered/obj/B_EX3010.a.us/-15.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-15.dds
+  - name: remastered/obj/B_EX3010.a.gr/-15.dds
+  - name: remastered/obj/B_EX3010.a.it/-15.dds
+  - name: remastered/obj/B_EX3010.a.sp/-15.dds
+  - name: remastered/obj/B_EX3010.a.uk/-15.dds
+  - name: remastered/obj/B_EX3010.a.jp/-15.dds
+  - name: remastered/obj/B_EX3010.a.fm/-15.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-15.dds
+- name: remastered/obj/B_EX3010.a.us/-16.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-16.dds
+  - name: remastered/obj/B_EX3010.a.gr/-16.dds
+  - name: remastered/obj/B_EX3010.a.it/-16.dds
+  - name: remastered/obj/B_EX3010.a.sp/-16.dds
+  - name: remastered/obj/B_EX3010.a.uk/-16.dds
+  - name: remastered/obj/B_EX3010.a.jp/-16.dds
+  - name: remastered/obj/B_EX3010.a.fm/-16.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-16.dds
+- name: remastered/obj/B_EX3010.a.us/-17.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-17.dds
+  - name: remastered/obj/B_EX3010.a.gr/-17.dds
+  - name: remastered/obj/B_EX3010.a.it/-17.dds
+  - name: remastered/obj/B_EX3010.a.sp/-17.dds
+  - name: remastered/obj/B_EX3010.a.uk/-17.dds
+  - name: remastered/obj/B_EX3010.a.jp/-17.dds
+  - name: remastered/obj/B_EX3010.a.fm/-17.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-17.dds
+- name: remastered/obj/B_EX3010.a.us/-18.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-18.dds
+  - name: remastered/obj/B_EX3010.a.gr/-18.dds
+  - name: remastered/obj/B_EX3010.a.it/-18.dds
+  - name: remastered/obj/B_EX3010.a.sp/-18.dds
+  - name: remastered/obj/B_EX3010.a.uk/-18.dds
+  - name: remastered/obj/B_EX3010.a.jp/-18.dds
+  - name: remastered/obj/B_EX3010.a.fm/-18.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-18.dds
+- name: remastered/obj/B_EX3010.a.us/-19.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-19.dds
+  - name: remastered/obj/B_EX3010.a.gr/-19.dds
+  - name: remastered/obj/B_EX3010.a.it/-19.dds
+  - name: remastered/obj/B_EX3010.a.sp/-19.dds
+  - name: remastered/obj/B_EX3010.a.uk/-19.dds
+  - name: remastered/obj/B_EX3010.a.jp/-19.dds
+  - name: remastered/obj/B_EX3010.a.fm/-19.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-19.dds
+- name: remastered/obj/B_EX3010.a.us/-20.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-20.dds
+  - name: remastered/obj/B_EX3010.a.gr/-20.dds
+  - name: remastered/obj/B_EX3010.a.it/-20.dds
+  - name: remastered/obj/B_EX3010.a.sp/-20.dds
+  - name: remastered/obj/B_EX3010.a.uk/-20.dds
+  - name: remastered/obj/B_EX3010.a.jp/-20.dds
+  - name: remastered/obj/B_EX3010.a.fm/-20.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-20.dds
+- name: remastered/obj/B_EX3010.a.us/-21.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-21.dds
+  - name: remastered/obj/B_EX3010.a.gr/-21.dds
+  - name: remastered/obj/B_EX3010.a.it/-21.dds
+  - name: remastered/obj/B_EX3010.a.sp/-21.dds
+  - name: remastered/obj/B_EX3010.a.uk/-21.dds
+  - name: remastered/obj/B_EX3010.a.jp/-21.dds
+  - name: remastered/obj/B_EX3010.a.fm/-21.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-21.dds
+- name: remastered/obj/B_EX3010.a.us/-22.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-22.dds
+  - name: remastered/obj/B_EX3010.a.gr/-22.dds
+  - name: remastered/obj/B_EX3010.a.it/-22.dds
+  - name: remastered/obj/B_EX3010.a.sp/-22.dds
+  - name: remastered/obj/B_EX3010.a.uk/-22.dds
+  - name: remastered/obj/B_EX3010.a.jp/-22.dds
+  - name: remastered/obj/B_EX3010.a.fm/-22.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-22.dds
+- name: remastered/obj/B_EX3010.a.us/-23.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-23.dds
+  - name: remastered/obj/B_EX3010.a.gr/-23.dds
+  - name: remastered/obj/B_EX3010.a.it/-23.dds
+  - name: remastered/obj/B_EX3010.a.sp/-23.dds
+  - name: remastered/obj/B_EX3010.a.uk/-23.dds
+  - name: remastered/obj/B_EX3010.a.jp/-23.dds
+  - name: remastered/obj/B_EX3010.a.fm/-23.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-23.dds
+- name: remastered/obj/B_EX3010.a.us/-24.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-24.dds
+  - name: remastered/obj/B_EX3010.a.gr/-24.dds
+  - name: remastered/obj/B_EX3010.a.it/-24.dds
+  - name: remastered/obj/B_EX3010.a.sp/-24.dds
+  - name: remastered/obj/B_EX3010.a.uk/-24.dds
+  - name: remastered/obj/B_EX3010.a.jp/-24.dds
+  - name: remastered/obj/B_EX3010.a.fm/-24.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-24.dds
+- name: remastered/obj/B_EX3010.a.us/-25.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-25.dds
+  - name: remastered/obj/B_EX3010.a.gr/-25.dds
+  - name: remastered/obj/B_EX3010.a.it/-25.dds
+  - name: remastered/obj/B_EX3010.a.sp/-25.dds
+  - name: remastered/obj/B_EX3010.a.uk/-25.dds
+  - name: remastered/obj/B_EX3010.a.jp/-25.dds
+  - name: remastered/obj/B_EX3010.a.fm/-25.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-25.dds
+- name: remastered/obj/B_EX3010.a.us/-26.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-26.dds
+  - name: remastered/obj/B_EX3010.a.gr/-26.dds
+  - name: remastered/obj/B_EX3010.a.it/-26.dds
+  - name: remastered/obj/B_EX3010.a.sp/-26.dds
+  - name: remastered/obj/B_EX3010.a.uk/-26.dds
+  - name: remastered/obj/B_EX3010.a.jp/-26.dds
+  - name: remastered/obj/B_EX3010.a.fm/-26.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-26.dds
+- name: remastered/obj/B_EX3010.a.us/-27.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-27.dds
+  - name: remastered/obj/B_EX3010.a.gr/-27.dds
+  - name: remastered/obj/B_EX3010.a.it/-27.dds
+  - name: remastered/obj/B_EX3010.a.sp/-27.dds
+  - name: remastered/obj/B_EX3010.a.uk/-27.dds
+  - name: remastered/obj/B_EX3010.a.jp/-27.dds
+  - name: remastered/obj/B_EX3010.a.fm/-27.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-27.dds
+- name: remastered/obj/B_EX3010.a.us/-28.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-28.dds
+  - name: remastered/obj/B_EX3010.a.gr/-28.dds
+  - name: remastered/obj/B_EX3010.a.it/-28.dds
+  - name: remastered/obj/B_EX3010.a.sp/-28.dds
+  - name: remastered/obj/B_EX3010.a.uk/-28.dds
+  - name: remastered/obj/B_EX3010.a.jp/-28.dds
+  - name: remastered/obj/B_EX3010.a.fm/-28.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-28.dds
+- name: remastered/obj/B_EX3010.a.us/-29.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-29.dds
+  - name: remastered/obj/B_EX3010.a.gr/-29.dds
+  - name: remastered/obj/B_EX3010.a.it/-29.dds
+  - name: remastered/obj/B_EX3010.a.sp/-29.dds
+  - name: remastered/obj/B_EX3010.a.uk/-29.dds
+  - name: remastered/obj/B_EX3010.a.jp/-29.dds
+  - name: remastered/obj/B_EX3010.a.fm/-29.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-29.dds
+- name: remastered/obj/B_EX3010.a.us/-30.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-30.dds
+  - name: remastered/obj/B_EX3010.a.gr/-30.dds
+  - name: remastered/obj/B_EX3010.a.it/-30.dds
+  - name: remastered/obj/B_EX3010.a.sp/-30.dds
+  - name: remastered/obj/B_EX3010.a.uk/-30.dds
+  - name: remastered/obj/B_EX3010.a.jp/-30.dds
+  - name: remastered/obj/B_EX3010.a.fm/-30.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-30.dds
+- name: remastered/obj/B_EX3010.a.us/-31.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-31.dds
+  - name: remastered/obj/B_EX3010.a.gr/-31.dds
+  - name: remastered/obj/B_EX3010.a.it/-31.dds
+  - name: remastered/obj/B_EX3010.a.sp/-31.dds
+  - name: remastered/obj/B_EX3010.a.uk/-31.dds
+  - name: remastered/obj/B_EX3010.a.jp/-31.dds
+  - name: remastered/obj/B_EX3010.a.fm/-31.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-31.dds
+- name: remastered/obj/B_EX3010.a.us/-32.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-32.dds
+  - name: remastered/obj/B_EX3010.a.gr/-32.dds
+  - name: remastered/obj/B_EX3010.a.it/-32.dds
+  - name: remastered/obj/B_EX3010.a.sp/-32.dds
+  - name: remastered/obj/B_EX3010.a.uk/-32.dds
+  - name: remastered/obj/B_EX3010.a.jp/-32.dds
+  - name: remastered/obj/B_EX3010.a.fm/-32.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-32.dds
+- name: remastered/obj/B_EX3010.a.us/-33.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-33.dds
+  - name: remastered/obj/B_EX3010.a.gr/-33.dds
+  - name: remastered/obj/B_EX3010.a.it/-33.dds
+  - name: remastered/obj/B_EX3010.a.sp/-33.dds
+  - name: remastered/obj/B_EX3010.a.uk/-33.dds
+  - name: remastered/obj/B_EX3010.a.jp/-33.dds
+  - name: remastered/obj/B_EX3010.a.fm/-33.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-33.dds
+- name: remastered/obj/B_EX3010.a.us/-34.dds
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/-34.dds
+  - name: remastered/obj/B_EX3010.a.gr/-34.dds
+  - name: remastered/obj/B_EX3010.a.it/-34.dds
+  - name: remastered/obj/B_EX3010.a.sp/-34.dds
+  - name: remastered/obj/B_EX3010.a.uk/-34.dds
+  - name: remastered/obj/B_EX3010.a.jp/-34.dds
+  - name: remastered/obj/B_EX3010.a.fm/-34.dds
+  source:
+  - name: files\obj\B_EX3010-remastered\fx\-34.dds
+- name: remastered/obj/B_EX3010.a.us/se/obj/se870
+  method: copy
+  multi:
+  - name: remastered/obj/B_EX3010.a.fr/se/obj/se870
+  - name: remastered/obj/B_EX3010.a.gr/se/obj/se870
+  - name: remastered/obj/B_EX3010.a.it/se/obj/se870
+  - name: remastered/obj/B_EX3010.a.sp/se/obj/se870
+  - name: remastered/obj/B_EX3010.a.uk/se/obj/se870
+  - name: remastered/obj/B_EX3010.a.jp/se/obj/se870
+  - name: remastered/obj/B_EX3010.a.fm/se/obj/se870
+  source:
+  - name: files\obj\B_EX3010-remastered\se\se870

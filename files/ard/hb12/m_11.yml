@@ -2,9 +2,9 @@
   Flag: 0
   Id: 28
   Teleport:
-    Place: 5
-    Door: 1
-    World: 1
+    Place: 12
+    Door: 0
+    World: 0
     Unknown: 0
   Unk20: 0
   Unk24: 0
@@ -13,26 +13,11 @@
   - Shape: 0
     Option: 0
     PositionX: 0
-    PositionY: 16500
-    PositionZ: 0
-    ScaleX: 10000
-    ScaleY: 100
-    ScaleZ: 10000
-    RotationX: 0
-    RotationY: 0
-    RotationZ: 0
-    Flags: 0
-    Type: 0
-    OnBgGroup: 0
-    OffBgGroup: 0
-  - Shape: 1
-    Option: 1
-    PositionX: 0
-    PositionY: 16300
-    PositionZ: 0
-    ScaleX: 10100
-    ScaleY: 600
-    ScaleZ: 10100
+    PositionY: 17200
+    PositionZ: -700
+    ScaleX: 1700
+    ScaleY: 750
+    ScaleZ: 1700
     RotationX: 0
     RotationY: 0
     RotationZ: 0

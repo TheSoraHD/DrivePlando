@@ -1,0 +1,40 @@
+#MCP
+32:
+  Sora:
+    RewardId: 32
+    CharacterId: 1
+    BonusItem1: 32 # Torn Page (was Unknown Disk: now at the end of the Hundred Acre Wood)
+    BonusItem2: 0 # EMPTY
+    HpIncrease: 0
+    MpIncrease: 0
+    ArmorSlotUpgrade: 0
+    AccessorySlotUpgrade: 0
+    ItemSlotUpgrade: 0
+    DriveGaugeUpgrade: 0
+    Padding: 0
+    
+  Donald:
+    RewardId: 32
+    CharacterId: 2
+    BonusItem1: 0 # EMPTY
+    BonusItem2: 0 # EMPTY
+    HpIncrease: 5
+    MpIncrease: 0
+    ArmorSlotUpgrade: 0
+    AccessorySlotUpgrade: 0
+    ItemSlotUpgrade: 0
+    DriveGaugeUpgrade: 0
+    Padding: 0
+    
+  Goofy:
+    RewardId: 32
+    CharacterId: 3
+    BonusItem1: 0 # EMPTY
+    BonusItem2: 0 # EMPTY
+    HpIncrease: 5
+    MpIncrease: 0
+    ArmorSlotUpgrade: 0
+    AccessorySlotUpgrade: 0
+    ItemSlotUpgrade: 0
+    DriveGaugeUpgrade: 0
+    Padding: 0

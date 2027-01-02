@@ -1,0 +1,17 @@
+# Prize for beating the KH1 Unknown through the portal of hb12
+600:
+  Id: 600
+  ItemId: 73 # Way to the Dawn: opens The World That Never Was
+  Type: Event
+  World: 18
+  Room: 0
+  RoomChestIndex: 0
+  EventId: 0
+  OverallChestIndex: 0
+# The Unknown is the only way in to The World That Never Was, and the Hundred Acre Wood leads to the Unknown:
+# its end gives the disk that opens the Heartless Manufactory (hb12), instead of a Way to the Dawn
+285:
+  ItemId: 462 # I'll Always Be With You (A) is now Unknown Disk
+# The fifth Torn Page was in the Manufactory itself, and the wood needs all five to end: it goes to the MCP, where the disk was (bons.yml)
+311:
+  ItemId: 471 # Heartless Manufactory is now Max MP Up
