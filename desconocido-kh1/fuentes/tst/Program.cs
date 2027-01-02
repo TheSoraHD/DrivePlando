@@ -26,11 +26,14 @@ foreach(var e in Bar.Read(Rd(O+"ard/us/eh14.ard"))) { Console.Write($"{e.Name}:{
 if(File.Exists(O+"msg/us/eh.bar")) foreach(var q2 in OpenKh.Kh2.Msg.Read(Bar.Read(Rd(O+"msg/us/eh.bar"))[0].Stream)) Console.Write($"[{q2.Id}:{q2.Data.Length}] ");
 foreach(var d2 in new[]{"anm","bgm"}) if(Directory.Exists(O+d2)) Console.WriteLine(d2+" "+string.Join(" ",Directory.GetFiles(O+d2,"*",SearchOption.AllDirectories).Where(z=>!z.Contains("/fm/")&&!z.Contains("/jp/")).Take(8).Select(z=>z[O.Length..])));
 
+{ List<OpenKh.Kh2.Battle.Bons> T(string p)=>OpenKh.Kh2.Battle.Bons.Read(Bar.Read(Rd(p)).First(e=>e.Name=="bons").Stream); var t0=T(G+"00battle.bin"); var t1=T(O+"00battle.bin");
+ foreach(var z in t1.Where(z=>z.RewardId==32)) Console.WriteLine($"bons 32 char {z.CharacterId} item {z.BonusItem1} {z}");
+ string K(OpenKh.Kh2.Battle.Bons z)=>$"{z.RewardId} {z.CharacterId} {z.DriveGaugeUpgrade} {z.ArmorSlotUpgrade} {z}"; if(t0.Count!=t1.Count||!t0.Where(z=>z.RewardId!=32).Select(K).OrderBy(z=>z).SequenceEqual(t1.Where(z=>z.RewardId!=32).Select(K).OrderBy(z=>z))) throw new Exception("bons"); }
 { List<OpenKh.Kh2.SystemData.Trsr> T(string p)=>OpenKh.Kh2.SystemData.Trsr.Read(Bar.Read(Rd(p)).First(e=>e.Name=="trsr").Stream); var t0=T(G+"03system.bin"); var t1=T(O+"03system.bin"); var w=t1[^1];
- Console.WriteLine($"trsr {t0.Count}->{t1.Count} last {w.Id} item {w.ItemId} {w.Type} world {w.World}"); if(t1.Count!=t0.Count+1||w.Id!=600||w.ItemId!=73||t0.Zip(t1).Any(z=>z.First.Id!=z.Second.Id||z.Second.ItemId!=(z.First.Id==285?471:z.First.ItemId))) throw new Exception("trsr");
+ Console.WriteLine($"trsr {t0.Count}->{t1.Count} last {w.Id} item {w.ItemId} {w.Type} world {w.World}"); if(t1.Count!=t0.Count+1||w.Id!=600||w.ItemId!=73||t0.Zip(t1).Any(z=>z.First.Id!=z.Second.Id||z.Second.ItemId!=(z.First.Id==285?462:z.First.Id==311?471:z.First.ItemId))) throw new Exception("trsr");
  foreach(var (a,b) in Bar.Read(Rd(G+"03system.bin")).Zip(Bar.Read(Rd(O+"03system.bin")))) if(a.Name!=b.Name||a.Name!="trsr"&&a.Stream.Length!=b.Stream.Length) throw new Exception("system "+a.Name); }
 { Bar.Entry A(string p)=>Bar.Read(Rd(p)).First(e=>e.Name=="atkp"); byte[] B(Bar.Entry e){ var m=new MemoryStream(); e.Stream.Position=0; e.Stream.CopyTo(m); return m.ToArray(); }
  var x0=B(A(G+"00battle.bin")); var x1=B(A(O+"00battle.bin")); int n0=BitConverter.ToInt32(x0,4),n1=BitConverter.ToInt32(x1,4); bool same=x0.AsSpan(8,n0*48).SequenceEqual(x1.AsSpan(8,n0*48));
  Console.WriteLine($"\natkp {n0}->{n1} original rows unchanged {same}, new: "+string.Join(" ",Enumerable.Range(n0,n1-n0).Select(i=>BitConverter.ToUInt16(x1,8+48*i+2)+"/pow"+BitConverter.ToUInt16(x1,8+48*i+6)+"/self"+x1[8+48*i+19]+"/other"+x1[8+48*i+20]+"/flags"+x1[8+48*i+18]+"/react"+x1[8+48*i+10]+"/int"+BitConverter.ToUInt16(x1,8+48*i+36))));
  if(!same||n1!=n0+7) throw new Exception("atkp");
- foreach(var (a,b) in Bar.Read(Rd(G+"00battle.bin")).Zip(Bar.Read(Rd(O+"00battle.bin")))) if(a.Name!=b.Name||a.Name!="atkp"&&!B(a).SequenceEqual(B(b))) throw new Exception("battle "+a.Name); }
+ foreach(var (a,b) in Bar.Read(Rd(G+"00battle.bin")).Zip(Bar.Read(Rd(O+"00battle.bin")))) if(a.Name!=b.Name||a.Name!="atkp"&&a.Name!="bons"&&!B(a).SequenceEqual(B(b))) throw new Exception("battle "+a.Name); }

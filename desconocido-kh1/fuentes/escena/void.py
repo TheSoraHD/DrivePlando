@@ -58,7 +58,9 @@ NV=20; D=1000.; H0=2*D*np.tan(np.radians(41/2)); W0=H0*16/9
 SX,SY=2600.,1500.; BASE=(0.,-20000.,0.)   # raw coordinates (y down): 20000 above the room
 def at(i,j): return (BASE[0]+(i-14)*SX,BASE[1]-j*SY,BASE[2])   # centre of a card
 def card(l,v): return at(v,l)
-def wcard(n): return at(NV+1+n%6,n//6)       # whisper stills
+# The flood of whispers: a new one every 5 ticks, each stays 20 ticks. One card per tick, as KH1's blur never stops (they were 38 stills of 5 ticks, 6 pictures a second: seen by Svenchu on 2027-01-02)
+WT=12+36*5+9; WSTEP=[0]*12+[i for i in range(1,37) for _ in range(5)]+[37]*9; WC=16
+def wcard(t): t=max(0,t-11); return at(NV+1+t%WC,t//WC)     # t = tick; the first 12 are one empty card
 def camera(c): return (c[0],c[1],c[2]-D),c      # looks along raw +z
 FI=Image.open(K+'scene/font/evt.png'); FA=np.asarray(FI,float); FG=Image.fromarray(np.clip(FA[...,0]*2*FA[...,3]/max(1,FA[...,3].max()),0,255).astype(np.uint8)); FW=open(K+'scene/font/evt.bin','rb').read(); FC=json.load(open(K+'scene/font/evt.json'))
 GAP=3       # KH1's letters are thin, small, grey and far apart (video of 2027-01-01)
@@ -92,10 +94,13 @@ def atlases():
     S=[np.zeros((4096,AW)) for _ in range(-(-len(LINES)*NV//PA))]; uv={}
     for l,t in enumerate(LINES):
         for v,o in enumerate(blurred(t,SCALE,CW,CH)): n=l*NV+v; a,n=divmod(n,PA); x,y=n%5*CW,n//5*CH; S[a][y:y+CH,x:x+CW]=o; uv[l,v]=(a,x,y)
-    B=np.zeros((4096,AW)); uw={}
+    B=[]; uw={}; x=y=hi=AW      # only the part of each picture that has something, in rows
     for i,t in enumerate(WH):
-        o=blurred(t,SCALE,CW,CH)
-        for v in range(4): n=i*4+v; x,y=n%5*CW,n//5*CH; B[y:y+CH,x:x+CW]=o[5*v]; uw[i,v]=(x,y)
+        o=blurred(t,SCALE,CW,CH); M=np.max(o,0)>2; r=np.where(M.any(1))[0]; c=np.where(M.any(0))[0]; y0,y1,x0,x1=max(0,r[0]-3),min(CH,r[-1]+4),max(0,c[0]-3),min(CW,c[-1]+4); w,h=x1-x0,y1-y0
+        for v in range(NV):
+            if x+w>AW: x=0; y+=hi; hi=0
+            if y+h>4096: B.append(np.zeros((4096,AW))); x=y=hi=0
+            B[-1][y:y+h,x:x+w]=o[v][y0:y1,x0:x1]; uw[i,v]=(len(B)-1,x,y,w,h,(x0+x1)/2-CW/2,(y0+y1)/2-CH/2); x+=w; hi=max(hi,h)
     return S,uv,B,uw
 def quad(c,w,h,u0,v0,u1,v1,z=0):
     x,y,q=c; q+=z; P=[(x-w/2,y-h/2,u0,v0),(x+w/2,y-h/2,u1,v0),(x+w/2,y+h/2,u1,v1),(x-w/2,y+h/2,u0,v1)]; o=[]
@@ -109,25 +114,24 @@ def dusk(d,m=18,f=(.22,.16,.26)):
         for c in range(3): r[k,4+24*j+20+c]=(r[k,4+24*j+20+c]*f[c]).astype(np.uint8)
     return r.tobytes()
 def build():
-    S,uv,B,uw=atlases(); ns=len(S); R=K+'room/'; b=open(R+'room.bin','rb').read(); n=struct.unpack_from('<I',b)[0]; k=struct.unpack_from('<I',b,4+16*n)[0]; o=8+16*n
+    S,uv,B,uw=atlases(); ns=len(S); nb=len(B); R=K+'room/'; b=open(R+'room.bin','rb').read(); n=struct.unpack_from('<I',b)[0]; k=struct.unpack_from('<I',b,4+16*n)[0]; o=8+16*n
     tris=[]; cw=.76*W0; ch=cw*CH/CW; e=4
     blk=(4,4096-60)    # an unused, black corner
     def black(m,c): tris.extend((m,t) for t in quad(c,2400,1300,(blk[0]+8)/AW,(blk[1])/4096,(blk[0]+40)/AW,(blk[1]+32)/4096,8))
     for (l,v),(a,x,y) in uv.items(): c=card(l,v); black(n,c); tris.extend((n+a,t) for t in quad(c,cw,ch,(x+e)/AW,(y+e)/4096,(x+CW-e)/AW,(y+CH-e)/4096))
-    for s in range(NW):
-        c=wcard(s); black(n,c); px=W0/682
+    for t in [0]+list(range(12,WT)):
+        c=wcard(t); s=WSTEP[t]; black(n,c); px=W0/682; m=cw/CW
         for i in range(max(0,s-4),min(s,34)):
-            x,y=uw[i,(s-i)%4]; X,Y=POS[i]; lim=320-WIDTH[WH[i]]*.76*341; X=max(-lim,min(lim,X)); tris.extend((n+ns,t) for t in quad((c[0]+X*px,c[1]+Y*px,c[2]),cw,ch,(x+e)/AW,(y+e)/4096,(x+CW-e)/AW,(y+CH-e)/4096,-(i-s+5)*.5-.5))
-    O=K+'room14/'; f=open(O+'room.bin','wb'); f.write(struct.pack('<I',n+ns+1)+b[4:4+16*n]+struct.pack('<4i',512,512,0,1)*ns+struct.pack('<4i',512,512,1,1)+struct.pack('<I',k+len(tris))+dusk(b[o:]))
+            a,x,y,w,h,ox,oy=uw[i,t%NV]; X,Y=POS[i]; lim=320-WIDTH[WH[i]]*.76*341; X=max(-lim,min(lim,X)); tris.extend((n+ns+a,q) for q in quad((c[0]+X*px+ox*m,c[1]+Y*px+oy*m,c[2]),(w-2)*m,(h-2)*m,(x+1)/AW,(y+1)/4096,(x+w-1)/AW,(y+h-1)/4096,-(i-s+5)*.5-.5))
+    O=K+'room14/'; f=open(O+'room.bin','wb'); f.write(struct.pack('<I',n+ns+nb)+b[4:4+16*n]+struct.pack('<4i',512,512,0,1)*ns+struct.pack('<4i',512,512,1,1)*nb+struct.pack('<I',k+len(tris))+dusk(b[o:]))
     for m,t in tris:
         f.write(struct.pack('<i',m)); 
         for v in t: f.write(struct.pack('<5f4B',*v,128,128,128,128))
-    f.close(); t=open(R+'tex.bin','rb').read(); f=open(O+'tex.bin','wb'); f.write(struct.pack('<I',n+ns+1)+t[4:])
+    f.close(); t=open(R+'tex.bin','rb').read(); f=open(O+'tex.bin','wb'); f.write(struct.pack('<I',n+ns+nb)+t[4:])
     import shutil,glob
     for q in glob.glob(R+'hd/*.png'): shutil.copy(q,O+'hd/')
     shutil.copy(R+'col.bin',O+'col.bin'); pal=b''.join(bytes([i,i,i,255]) for i in range(256))
-    for j,X in enumerate(S+[B]):
+    for j,X in enumerate(S+B):
         im=Image.fromarray(X.astype(np.uint8)); (im.convert('RGB') if j<ns else Image.merge('RGBA',(im.point(lambda v:255),)*3+(im,))).save(O+f'hd/{n+j:03d}.png',optimize=True); s=im.resize((512,512),Image.BOX); f.write(struct.pack('<2I',512,512)+s.tobytes()+(pal if j<ns else b''.join(bytes([255,255,255,i]) for i in range(256))))
-    f.close(); print('cards',len(uv)+NW,'triangles',len(tris))
-NW=38
+    f.close(); print('whisper sheets',nb,'cards',len(uv)+WT-11,'triangles',len(tris))
 if __name__=='__main__': build()

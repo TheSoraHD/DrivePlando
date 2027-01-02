@@ -480,6 +480,12 @@ assets:
     source:
     - name: files/atkp.yml
       type: atkp
+  - name: bons
+    type: List
+    method: listpatch
+    source:
+    - name: files/bons.yml
+      type: bons
 - name: 03system.bin
   method: binarc
   source:
@@ -821,6 +827,18 @@ assets:
   - name: remastered/map/eh14.map/-21.png
   source:
   - name: files/remastered/map/-21.png
+- name: remastered/map/jp/eh14.map/-22.png
+  method: copy
+  multi:
+  - name: remastered/map/us/eh14.map/-22.png
+  - name: remastered/map/fr/eh14.map/-22.png
+  - name: remastered/map/gr/eh14.map/-22.png
+  - name: remastered/map/it/eh14.map/-22.png
+  - name: remastered/map/sp/eh14.map/-22.png
+  - name: remastered/map/uk/eh14.map/-22.png
+  - name: remastered/map/eh14.map/-22.png
+  source:
+  - name: files/remastered/map/-22.png
 - name: voice/us/event/eh609s00.win32.scd
   method: copy
   multi:

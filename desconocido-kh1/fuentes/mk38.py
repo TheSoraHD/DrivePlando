@@ -1,5 +1,5 @@
 import os,shutil,re,sys,zipfile,subprocess
-R='/home/user/kh1boss/'; o=R+'mod37'; BGM=698; LG=['fr','gr','it','sp','uk','jp']
+R='/home/user/kh1boss/'; o=R+'mod38'; BGM=698; LG=['fr','gr','it','sp','uk','jp']
 shutil.rmtree(o,ignore_errors=True); shutil.copytree(R+'mod11',o); y=open(o+'/mod.yml').read()
 F=o+'/files/'
 for a,b in(('scene/609.ev','ard/eh14/609.ev'),('scene/119.ev','ard/eh14/119.ev'),('scene/610.ev','ard/eh14/610.ev'),('scene/evt_3a.areadataprogram','ard/eh14/evt_3a.areadataprogram'),('scene/evt_65.areadataprogram','ard/eh14/evt_65.areadataprogram'),('scene/eh.yml','msg/eh.yml')):
@@ -21,7 +21,7 @@ shutil.copy(R+'fx/all.a.us',F+'obj/B_EX3010.a.us'); os.makedirs(F+'se',exist_ok=
 out+='- name: remastered/obj/B_EX3010.a.us/se/obj/se870\n  method: copy\n  multi:\n'+''.join(f'  - name: remastered/obj/B_EX3010.a.{l}/se/obj/se870\n' for l in LL[1:])+E+'  - name: files/se/se870\n'
 for i in range(35): assert os.path.exists(F+f'remastered/fx/-{i}.dds'); shutil.copy(R+f'fx/pngall/-{i}.dds',F+f'remastered/fx/-{i}.dds')   # HD textures of the combat effects
 # own attacks
-shutil.copy(R+'atkp.yml',F+'atkp.yml'); out+='- name: 00battle.bin\n  method: binarc\n'+E+'  - name: atkp\n    type: List\n    method: listpatch\n    source:\n    - name: files/atkp.yml\n      type: atkp\n'
+shutil.copy(R+'atkp.yml',F+'atkp.yml'); out+='- name: 00battle.bin\n  method: binarc\n'+E+'  - name: atkp\n    type: List\n    method: listpatch\n    source:\n    - name: files/atkp.yml\n      type: atkp\n  - name: bons\n    type: List\n    method: listpatch\n    source:\n    - name: files/bons.yml\n      type: bons\n'; shutil.copy(R+'bons.yml',F+'bons.yml')
 # prize of the portal route
 shutil.copy(R+'trsr.yml',F+'trsr.yml'); out+='- name: 03system.bin\n  method: binarc\n'+E+'  - name: trsr\n    type: List\n    method: listpatch\n    source:\n    - name: files/trsr.yml\n      type: trsr\n'
 # effects of the two scenes
@@ -56,11 +56,11 @@ out+='- name: msg/us/hb.bar\n  method: binarc\n  multi:\n'+''.join(f'  - name: m
 out+='- name: map/hb12.map\n  method: copy\n'+E+'  - name: files/map/hb12.map\n- name: ard/us/hb12.ard\n  method: binarc\n  multi:\n'+''.join(f'  - name: ard/{l}/hb12.ard\n' for l in LG)+E+'  - name: map\n    type: AreaDataScript\n    method: areadatascript\n    source:\n    - name: files/ard/hb12/map.script\n'+''.join(f'  - name: {n}\n    type: AreaDataSpawn\n    method: spawnpoint\n    source:\n    - name: files/ard/hb12/{n}.yml\n' for n in('m_00','m_10','m_11','m_70','m_50','m_80'))
 add+=''.join(f'  - name: {t}\n    type: AreaDataScript\n    method: areadatascript\n    source:\n    - name: files/ard/eh14/portal_{t}.script\n' for t in('map','btl','evt'))
 k='    - name: files/ard/eh14/b_40.yml\n'; assert y.count(k)==1; y=y.replace(k,k+add)+out
-y=re.sub(r'title: .*','title: "Drive Plando - Desconocido de KH1 (prueba 37)"',y,count=1); y=re.sub(r'(?m)^description: .*','description: "Prueba 37: premio obligatorio"',y,count=1)
+y=re.sub(r'title: .*','title: "Drive Plando - Desconocido de KH1 (prueba 38)"',y,count=1); y=re.sub(r'(?m)^description: .*','description: "Prueba 38: texto fluido y disco en el Bosque"',y,count=1)
 open(o+'/mod.yml','w').write(y)
-open(o+'/LEEME.md','w').write(open(R+'leeme37.md').read())
+open(o+'/LEEME.md','w').write(open(R+'leeme38.md').read())
 q=subprocess.run(['dotnet',R+'tst/bin/Debug/net8.0/tst.dll',o,R+'ai/all.bdx'],capture_output=True,text=True,cwd=R+'tst'); print(q.stdout[-2500:],q.stderr[-1500:]); assert q.returncode==0
-z='/mnt/project-files/desconocido-kh1/desconocido-kh1-prueba-37.zip'
+z='/mnt/project-files/desconocido-kh1/desconocido-kh1-prueba-38.zip'
 with zipfile.ZipFile('/tmp/w/t.zip','w',zipfile.ZIP_DEFLATED) as Z:
     for b,_,fs in os.walk(o):
         for f in sorted(fs): Z.write(b+'/'+f,os.path.relpath(b+'/'+f,o))

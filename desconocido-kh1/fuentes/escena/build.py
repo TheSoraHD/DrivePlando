@@ -68,8 +68,9 @@ def entrance():
     s.bwalk(1413,80); s.boss(STEP,0,0,36); s.al(0,56,15); W(20); s.al(56,10,15); W(20); s.al(10,72,15); W(20); s.al(72,0,15); W(21); s.off(0)
     s.cam(2); s.so(103,0,None,0,709); s.bat(1000,-90); s.vo(3,90); W(100)
     s.cam(3); s.se(3); s.so(103,100); s.bwalk(808,45); s.boss(STEP,0,0,36); s.al(0,128,1); W(5); s.al(128,64,15); s.on(0,0); W(28); s.f(2,10); W(22)
-    L=[(12,V.wcard(0))]+[(5,V.wcard(i)) for i in range(1,V.NW-1)]+[(9,V.wcard(V.NW-1))]
-    s.cards(L); s.se(4); s.f(5,8); W(sum(x[0] for x in L)-11); s.f(2,10); W(11)
+    L=[(12,V.wcard(0))]+[(1,V.wcard(t)) for t in range(12,V.WT)]; C=s.t
+    for a,b in((0,61),(61,126),(126,len(L))): s.shots.append([C,None,-1,1.,0,L[a:b]]); C+=sum(x[0] for x in L[a:b])     # three cameras: no more keys in each than a line has
+    s.se(4); s.f(5,8); W(V.WT-11); s.f(2,10); W(11)
     s.cam(4,.75); s.se(5,6); s.so(104,60,(127,157)); s.bwalk(638,52); s.boss(STEP,0,0,36); s.al(64,128,15); s.f(5,5); s.off(0,True); W(62)
     s.cam(5); s.bat(-535,-90); s.boss(IDLE,0,0,120); W(40)
     s.cam(6); s.boss(TURN,0,after=IDLE); W(120)
@@ -178,7 +179,7 @@ def events(name,s,story,first,extra=0):
     for c,(st,e,k,sp,o,cards) in enumerate(s.shots):
         d=e-st; key=lambda f:round(f*512/30)
         if cards:
-            P=[]; t=0
+            P=[]; t=0; key=lambda f:int(f*512/30+1e-6)     # rounded down: a key a hair after its tick showed a mix of two cards
             for n,p in cards: eye,at=V.camera(p); eye,at=[(x[0],x[1],x[2]+Z0) for x in(eye,at)]; P+=[(key(t),(eye,at,None)),(key(t+n)-1,(eye,at,None))]; t+=n
             fov=lambda p:41.
         else:

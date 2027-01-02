@@ -14,5 +14,7 @@ class P{ static void Main(string[] a){ var R=a.Length>0?a[0]:"/home/user/kh1boss
  var cfg=new MapGenConfig{ fog=new MapGenConfig.FogData{color=C(0x37,0x30,0x3f,0x1c),min=650,max=70000,near=0xC6,far=255}, onColorTable=new uint[]{0x80808080} };
  var b=new MapBuilder(F,cfg,m=>imgs[int.Parse(m.name[1..])]);
  var es=b.GetBarEntries(null).ToArray(); using(var o=File.Create(R+"room.map")) Bar.Write(o,es);
+ { var mt=es.First(e=>e.Type==Bar.EntryType.ModelTexture).Stream; mt.Position=0; var T=ModelTexture.Read(mt).Images; string H(byte[] x)=>Convert.ToHexString(System.Security.Cryptography.MD5.HashData(x)); var hs=imgs.Select(x=>H(x.GetData())+H(x.GetClut())).ToList();   // which picture of hd/ goes to each texture of the map
+  var ix=T.Select(x=>{ var k=H(x.GetData())+H(x.GetClut()); return Enumerable.Range(0,hs.Count).Where(i=>hs[i]==k).ToArray(); }).ToList(); Console.WriteLine("matches "+string.Join(" ",ix.Select(x=>string.Join("/",x)))); if(ix.Count==hs.Count) { var u=new List<int>(); foreach(var x in ix) u.Add(x.First(i=>!u.Contains(i))); ix=u.Select(i=>new[]{i}).ToList(); } if(ix.All(x=>x.Length==1)) File.WriteAllText(R+"order.txt",string.Join(" ",ix.Select(x=>x[0]))); es.First(e=>e.Type==Bar.EntryType.ModelTexture).Stream.Position=0; }
  foreach(var e in es) Console.WriteLine($"{e.Type} {e.Name} {e.Stream.Length}"); 
  }}
