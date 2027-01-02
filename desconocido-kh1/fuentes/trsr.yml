@@ -8,3 +8,6 @@
   RoomChestIndex: 0
   EventId: 0
   OverallChestIndex: 0
+# The Unknown is the only way in: the end of the Hundred Acre Wood no longer gives a Way to the Dawn
+285:
+  ItemId: 471 # I'll Always Be With You (A) is now Max MP Up, like its second prize (539)

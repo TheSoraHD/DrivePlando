@@ -27,7 +27,7 @@ if(File.Exists(O+"msg/us/eh.bar")) foreach(var q2 in OpenKh.Kh2.Msg.Read(Bar.Rea
 foreach(var d2 in new[]{"anm","bgm"}) if(Directory.Exists(O+d2)) Console.WriteLine(d2+" "+string.Join(" ",Directory.GetFiles(O+d2,"*",SearchOption.AllDirectories).Where(z=>!z.Contains("/fm/")&&!z.Contains("/jp/")).Take(8).Select(z=>z[O.Length..])));
 
 { List<OpenKh.Kh2.SystemData.Trsr> T(string p)=>OpenKh.Kh2.SystemData.Trsr.Read(Bar.Read(Rd(p)).First(e=>e.Name=="trsr").Stream); var t0=T(G+"03system.bin"); var t1=T(O+"03system.bin"); var w=t1[^1];
- Console.WriteLine($"trsr {t0.Count}->{t1.Count} last {w.Id} item {w.ItemId} {w.Type} world {w.World}"); if(t1.Count!=t0.Count+1||w.Id!=600||w.ItemId!=73||t0.Zip(t1).Any(z=>z.First.Id!=z.Second.Id||z.First.ItemId!=z.Second.ItemId)) throw new Exception("trsr");
+ Console.WriteLine($"trsr {t0.Count}->{t1.Count} last {w.Id} item {w.ItemId} {w.Type} world {w.World}"); if(t1.Count!=t0.Count+1||w.Id!=600||w.ItemId!=73||t0.Zip(t1).Any(z=>z.First.Id!=z.Second.Id||z.Second.ItemId!=(z.First.Id==285?471:z.First.ItemId))) throw new Exception("trsr");
  foreach(var (a,b) in Bar.Read(Rd(G+"03system.bin")).Zip(Bar.Read(Rd(O+"03system.bin")))) if(a.Name!=b.Name||a.Name!="trsr"&&a.Stream.Length!=b.Stream.Length) throw new Exception("system "+a.Name); }
 { Bar.Entry A(string p)=>Bar.Read(Rd(p)).First(e=>e.Name=="atkp"); byte[] B(Bar.Entry e){ var m=new MemoryStream(); e.Stream.Position=0; e.Stream.CopyTo(m); return m.ToArray(); }
  var x0=B(A(G+"00battle.bin")); var x1=B(A(O+"00battle.bin")); int n0=BitConverter.ToInt32(x0,4),n1=BitConverter.ToInt32(x1,4); bool same=x0.AsSpan(8,n0*48).SequenceEqual(x1.AsSpan(8,n0*48));
