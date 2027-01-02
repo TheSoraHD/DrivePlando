@@ -29,7 +29,7 @@ def build(src,S,o):
     for k in range(5): n=u(c,r)[0]; L.append([b+v for v in u(c,r+4,f'{n}I')]); r+=4+4*n
     assert [len(l) for l in L]==[1,6,4,2,0]
     for s,a in((1,(W,H)),(2,(W*1.06,H*1.05))):       # four corners in 1/16, then the two corners of the texture
-        q=L[2][s]+96; struct.pack_into('<8h',c,q-16,*[int(round(v*16)) for v in(-a[0],-a[1],a[0],-a[1],-a[0],a[1],a[0],a[1])]); struct.pack_into('<4h',c,q,8,8,127*16+8,127*16+8)
+        q=L[2][s]+96; struct.pack_into('<8h',c,q-16,*[int(round(v*16)) for v in(-a[0],-a[1],a[0],-a[1],-a[0],a[1],a[0],a[1])]); struct.pack_into('<4h',c,q,8,8,4088,4088)     # texture corners: 4096 is the whole canvas, whatever its size
     m=L[3][1]; assert u(c,m+0x26,'H')[0]==0x48 or c[m:m+48].count(b'\x48')==1; i=c.index(b'\x48',m,m+48); c[i]=0x44      # smoke that lit up the room: now it covers
     B=L[0][0]+0x110; el=u(c,B+12)[0]; P={}
     for n,h in enumerate(u(c,B+el+4,f'{u(c,B+el)[0]}I')):
