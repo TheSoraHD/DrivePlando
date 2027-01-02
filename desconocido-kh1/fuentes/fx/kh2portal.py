@@ -3,18 +3,18 @@ usage: kh2portal.py EH_EVENT_301.pax FOLDER_OF_ITS_HD_TEXTURES SCENE.pax N X Z Y
 import struct,sys,os,shutil,math
 u=lambda d,o,f='I':struct.unpack_from('<'+f,d,o)
 SCALE=.698      # the one that the game itself uses in event 301
-DEPTH=-.2       # the inside of the portal is a bag 309 units deep that shows from the back (captures of test 33): shallower, and turned so that the mouth looks along +z in the game
+BAGS=(30,31,32); DEPTH=-.08      # the inside of the portal is three bags 309 units deep that show from the back and the side (captures of tests 33 and 34): almost flat, and turned so that the mouth looks along +z in the game
 def block(f):
     d=open(f,'rb').read(); d=d[u(d,12)[0]:]; n=u(d,12)[0]; r=u(d,16,'8I'); assert n==1 and u(d,48)[0]==1 and r[2]==0 and u(d,52)[0]==r[0]
     b=bytearray(d[r[0]:]); B=u(b,8+4*r[1])[0]+0x110; el=u(b,B+12)[0]; done=[]
     for i,h in enumerate(u(b,B+el+4,f'{u(b,B+el)[0]}I')):
         for j in range(u(b,B+h+0x26,'h')[0]):
             pid,ps,ec,pp,_=u(b,B+h+0x28+16*j,'IHHII')
-            if pid in(28,36,40) or i==30 and pid in(30,38,42):     # z of every position; z of the scale of the bag
+            if pid in(28,36,40,213) or i in BAGS and pid in(30,38,42,212,215):     # z of every position; z of the scale of the bags
                 for k in range(ec):
                     q=B+pp+k*ps+12; v=u(b,q,'f')[0]
                     if v: struct.pack_into('<f',b,q,v*DEPTH); done.append((i,pid))
-    assert sorted(set(x for x,_ in done if x in(1,30,34)))==[1,30,34]; return bytes(b),r
+    assert sorted(set(x for x,_ in done if x in(1,34,*BAGS)))==[1,*BAGS,34]; return bytes(b),r
 def textures(d,p): q=p+4; q+=4*u(d,q)[0]+4; return u(d,q)[0]
 def dpx(rows,blk):     # rows: [block number, offset inside, effect number, ...]
     h=16+32*len(rows)+4+4*len(blk); h+=-h%16; off=[]; t=h
