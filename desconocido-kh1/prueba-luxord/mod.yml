@@ -1,6 +1,12 @@
 title: "Desconocido de KH1: prueba en el combate de Luxord"
 originalAuthor: "Svenchu"
 assets:
+- name: 00objentry.bin
+  method: listpatch
+  type: List
+  source:
+  - name: files/root/00objentry.yml
+    type: objentry
 - name: ard/us/eh14.ard
   method: binarc
   multi:
@@ -46,6 +52,21 @@ assets:
     method: areadatascript
     source:
     - name: files/ard/eh14/evt_65.areadataprogram
+  - name: map
+    type: AreaDataScript
+    method: areadatascript
+    source:
+    - name: files/ard/eh14/portal_map.script
+  - name: btl
+    type: AreaDataScript
+    method: areadatascript
+    source:
+    - name: files/ard/eh14/portal_btl.script
+  - name: evt
+    type: AreaDataScript
+    method: areadatascript
+    source:
+    - name: files/ard/eh14/portal_evt.script
 - name: msn/jp/EH14_MS103.bar
   method: copy
   multi:
@@ -1411,3 +1432,109 @@ assets:
   - name: voice/fm/event/eh610v3.win32.scd
   source:
   - name: files/voice/eh610v3.win32.scd
+- name: obj/F_EX3010.mdlx
+  method: copy
+  source:
+  - name: files/obj/F_EX3010.mdlx
+- name: obj/F_EX3010.a.us
+  method: copy
+  multi:
+  - name: obj/F_EX3010.a.fr
+  - name: obj/F_EX3010.a.gr
+  - name: obj/F_EX3010.a.it
+  - name: obj/F_EX3010.a.sp
+  - name: obj/F_EX3010.a.uk
+  - name: obj/F_EX3010.a.jp
+  - name: obj/F_EX3010.a.fm
+  source:
+  - name: files/obj/F_EX3010.a.us
+- name: remastered/obj/F_EX3010.a.us/se/obj/se870
+  method: copy
+  multi:
+  - name: remastered/obj/F_EX3010.a.fr/se/obj/se870
+  - name: remastered/obj/F_EX3010.a.gr/se/obj/se870
+  - name: remastered/obj/F_EX3010.a.it/se/obj/se870
+  - name: remastered/obj/F_EX3010.a.sp/se/obj/se870
+  - name: remastered/obj/F_EX3010.a.uk/se/obj/se870
+  - name: remastered/obj/F_EX3010.a.jp/se/obj/se870
+  - name: remastered/obj/F_EX3010.a.fm/se/obj/se870
+  source:
+  - name: files/se/se870
+- name: 07localset.bin
+  method: copy
+  source:
+  - name: files/root/07localset.bin
+- name: libretto-hb.bar
+  method: binarc
+  source:
+  - name: hb
+    type: List
+    method: listpatch
+    source:
+    - name: files/root/libretto-hb.yml
+      type: libretto
+- name: msg/us/hb.bar
+  method: binarc
+  multi:
+  - name: msg/fr/hb.bar
+  - name: msg/gr/hb.bar
+  - name: msg/it/hb.bar
+  - name: msg/sp/hb.bar
+  - name: msg/uk/hb.bar
+  - name: msg/jp/hb.bar
+  source:
+  - name: hb
+    type: list
+    method: kh2msg
+    source:
+    - name: files/msg/hb.yml
+      language: en
+- name: map/hb12.map
+  method: copy
+  source:
+  - name: files/map/hb12.map
+- name: ard/us/hb12.ard
+  method: binarc
+  multi:
+  - name: ard/fr/hb12.ard
+  - name: ard/gr/hb12.ard
+  - name: ard/it/hb12.ard
+  - name: ard/sp/hb12.ard
+  - name: ard/uk/hb12.ard
+  - name: ard/jp/hb12.ard
+  source:
+  - name: map
+    type: AreaDataScript
+    method: areadatascript
+    source:
+    - name: files/ard/hb12/map.script
+  - name: m_00
+    type: AreaDataSpawn
+    method: spawnpoint
+    source:
+    - name: files/ard/hb12/m_00.yml
+  - name: m_10
+    type: AreaDataSpawn
+    method: spawnpoint
+    source:
+    - name: files/ard/hb12/m_10.yml
+  - name: m_11
+    type: AreaDataSpawn
+    method: spawnpoint
+    source:
+    - name: files/ard/hb12/m_11.yml
+  - name: m_70
+    type: AreaDataSpawn
+    method: spawnpoint
+    source:
+    - name: files/ard/hb12/m_70.yml
+  - name: m_50
+    type: AreaDataSpawn
+    method: spawnpoint
+    source:
+    - name: files/ard/hb12/m_50.yml
+  - name: m_80
+    type: AreaDataSpawn
+    method: spawnpoint
+    source:
+    - name: files/ard/hb12/m_80.yml

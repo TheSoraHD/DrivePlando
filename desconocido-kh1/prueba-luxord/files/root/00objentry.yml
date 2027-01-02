@@ -1,0 +1,45 @@
+2562:
+  AnimationName: B_EX3010.mset
+  CommandMenuOption: Default
+  DrawPriority: 0
+  Flag: 0
+  ModelName: B_EX3010
+  NeoMoveset: 0
+  NeoStatus: 0
+  ObjectId: 2562
+  ObjectType: BOSS
+  Padding: 0
+  Page: 6
+  ShadowSize: 1
+  SpawnLimiter: 1
+  SpawnObject1: 0
+  SpawnObject2: 0
+  SpawnObject3: 0
+  SpawnObject4: 0
+  SubType: 0
+  TargetType: 0
+  WeaponJoint: 0
+  Weight: 100
+
+2563:
+  ObjectId: 2563
+  ObjectType: G_OBJ
+  SubType: 0
+  DrawPriority: 0
+  WeaponJoint: 0
+  ModelName: F_EX3010
+  AnimationName: ''
+  Flags: 0
+  ObjectTargetType: 0
+  Padding: 0
+  NeoStatus: 0
+  NeoMoveset: 0
+  Weight: 0
+  SpawnLimiter: 0
+  Page: 8
+  ObjectShadowSize: 0
+  ObjectForm: 11
+  SpawnObject1: 0
+  SpawnObject2: 0
+  SpawnObject3: 0
+  SpawnObject4: 0

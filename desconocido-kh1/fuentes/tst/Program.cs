@@ -11,6 +11,7 @@ using(var f=File.Create(G+"00objentry.bin")) Objentry.Write(f,new List<Objentry>
 foreach(var q in rooms) File.Copy("/tmp/w/kh2/eh14.ard",G+$"ard/us/{q}.ard");
 Directory.CreateDirectory(G+"bgm"); File.WriteAllText(G+"bgm/music087.win32.scd","KH2-087"); Directory.CreateDirectory(G+"msg/us"); { var mm=new MemoryStream(); OpenKh.Kh2.Msg.Write(mm,new(){new(){Id=16448,Data=new byte[]{0x2e,0}}}); using var f=File.Create(G+"msg/us/eh.bar"); Bar.Write(f,new[]{new Bar.Entry{Type=Bar.EntryType.List,Name="eh",Stream=mm}}); }
 File.Copy("/mnt/user-data/uploads/e47189c5-00battle.bin",G+"00battle.bin");
+File.Copy("/home/user/thesorahd/kh2sephirothas/ard/us/hb01.ard",G+"ard/us/hb12.ard"); File.Copy("/home/user/thesorahd/kh2sephirothas/07localset.bin",G+"07localset.bin"); File.Copy("/home/user/thesorahd/kh2sephirothas/libretto-hb.bar",G+"libretto-hb.bar"); File.Copy("/home/user/thesorahd/kh2sephirothas/msg/us/hb.bar",G+"msg/us/hb.bar");
 OpenKh.Patcher.Metadata md; using(var s=File.OpenRead(mod+"mod.yml")) md=OpenKh.Patcher.Metadata.Read(s);
 new PatcherProcessor().Patch(G,O,md,mod,2,false,new Dictionary<string,string>(),"kh2");
 foreach(var x in Objentry.Read(Rd(O+"00objentry.bin"))) Console.WriteLine($"obj {x.ObjectId} {x.ModelName} {x.AnimationName}");
