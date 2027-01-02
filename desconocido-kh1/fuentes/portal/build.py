@@ -27,9 +27,9 @@ open(o+'F_EX3010.a.us','wb').write(wbar([(18,b'f_ex',bytes(x)),(32,b'wave',r[1][
 # --- room hb12
 def ent(oid,x,y,z,ry,ty,arg,ser,a2=0,rc=0,cmd=0): return f'  - ObjectId: {oid}\n    PositionX: {x}\n    PositionY: {y}\n    PositionZ: {z}\n    RotationX: 0\n    RotationY: {ry}\n    RotationZ: 0\n    SpawnType: {ty}\n    SpawnArgument: {arg}\n    Serial: {ser}\n    Argument1: 0\n    Argument2: {a2}\n    ReactionCommand: {rc}\n    SpawnDelay: 0\n    Command: {cmd}\n    SpawnRange: 0\n    Level: 0\n    Medal: 0\n'
 def spawn(ty,i,E,R=()): return f'- Type: {ty}\n  Flag: 0\n  Id: {i}\n  Teleport:\n    Place: 0\n    Door: 0\n    World: 0\n    Unknown: 0\n  Unk20: 0\n  Unk24: 0\n  Entities:\n'+''.join(E)+'  EventActivators: []\n  WalkPath: []\n'+('  ReturnParameters:\n'+''.join(f'  - Id: 0\n    Type: 0\n    Rate: 0\n    EntryType: {v}\n    Argument04: 0\n    Argument08: 0\n    Argument0c: 0\n' for v in R) if R else '  ReturnParameters: []\n')+'  Signals: []\n'
-Y=15940; PI=3.1415927     # floor of the chamber; the chair is at z -14294, looking to -z, and the portal goes straight ahead of it, where Svenchu stood in the capture of test 30 (-15440)
-open(o+'m_80.yml','w').write(spawn(6,73,[ent(OBJ,0,Y,-15440,0,0,0,20,1,TALK,30)],(4,0,0)))
-open(o+'m_50.yml','w').write(spawn(1,150,[ent(566,0,Y,-15140,0,1,50,21),ent(567,-100,Y,-15230,0,1,50,22),ent(568,100,Y,-15230,0,1,50,23)]))
+Y=15940; Z=-15625; PI=3.1415927     # floor of the chamber; the chair is at z -14294, looking to -z, and the portal is straight ahead of it with its back against the wall (-15692), as Svenchu asked after test 33
+open(o+'m_80.yml','w').write(spawn(6,73,[ent(OBJ,0,Y,Z,0,0,0,20,1,TALK,30)],(4,0,0)))
+open(o+'m_50.yml','w').write(spawn(1,150,[ent(566,0,Y,Z+300,0,1,50,21),ent(567,-100,Y,Z+210,0,1,50,22),ent(568,100,Y,Z+210,0,1,50,23)]))
 ms=open(P+'files/ard/hb12/map.script').read().replace('\r',''); pr=ms.rstrip().split('\n\n'); assert len(pr)==5
 add=f'Spawn "m_50"\nSpawn "m_80"\nAreaSettings {KEY} -1\n\tSetUnk05 0x1\n\tSetJump Type 2 World EH Area 0 Entrance 0 LocalSet {GO} FadeType 1\n\tSetPartyMenu 0\n'
 open(o+'hb12_map.script','w').write('\n'.join(v.rstrip()+'\n'+add for v in pr))
