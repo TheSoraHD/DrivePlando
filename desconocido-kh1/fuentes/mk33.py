@@ -1,5 +1,5 @@
 import os,shutil,re,sys,zipfile,subprocess
-R='/home/user/kh1boss/'; o=R+'mod32'; BGM=698; LG=['fr','gr','it','sp','uk','jp']
+R='/home/user/kh1boss/'; o=R+'mod33'; BGM=698; LG=['fr','gr','it','sp','uk','jp']
 shutil.rmtree(o,ignore_errors=True); shutil.copytree(R+'mod11',o); y=open(o+'/mod.yml').read()
 F=o+'/files/'
 for a,b in(('scene/609.ev','ard/eh14/609.ev'),('scene/119.ev','ard/eh14/119.ev'),('scene/610.ev','ard/eh14/610.ev'),('scene/evt_3a.areadataprogram','ard/eh14/evt_3a.areadataprogram'),('scene/evt_65.areadataprogram','ard/eh14/evt_65.areadataprogram'),('scene/eh.yml','msg/eh.yml')):
@@ -48,17 +48,17 @@ put(D+'map/hb12.map','map/hb12.map')
 open(F+'root/00objentry.yml','a').write('\n'+open(Q+'obj.yml').read())
 out+='- name: obj/F_EX3010.mdlx\n  method: copy\n'+E+'  - name: files/obj/F_EX3010.mdlx\n- name: obj/F_EX3010.a.us\n  method: copy\n  multi:\n'+''.join(f'  - name: obj/F_EX3010.a.{l}\n' for l in LL[1:])+E+'  - name: files/obj/F_EX3010.a.us\n'
 out+='- name: remastered/obj/F_EX3010.a.us/se/obj/se870\n  method: copy\n  multi:\n'+''.join(f'  - name: remastered/obj/F_EX3010.a.{l}/se/obj/se870\n' for l in LL[1:])+E+'  - name: files/se/se870\n'
-for i in range(6): put(Q+f'png/-{i}.dds',f'remastered/portal/-{i}.dds'); out+=f'- name: remastered/obj/F_EX3010.a.us/-{i}.dds\n  method: copy\n  multi:\n'+''.join(f'  - name: remastered/obj/F_EX3010.a.{l}/-{i}.dds\n' for l in LL[1:])+E+f'  - name: files/remastered/portal/-{i}.dds\n'
+for i in range(4): put(Q+f'png/-{i}.dds',f'remastered/portal/-{i}.dds'); out+=f'- name: remastered/obj/F_EX3010.a.us/-{i}.dds\n  method: copy\n  multi:\n'+''.join(f'  - name: remastered/obj/F_EX3010.a.{l}/-{i}.dds\n' for l in LL[1:])+E+f'  - name: files/remastered/portal/-{i}.dds\n'
 out+='- name: 07localset.bin\n  method: copy\n'+E+'  - name: files/root/07localset.bin\n- name: libretto-hb.bar\n  method: binarc\n'+E+'  - name: hb\n    type: List\n    method: listpatch\n    source:\n    - name: files/root/libretto-hb.yml\n      type: libretto\n'
 out+='- name: msg/us/hb.bar\n  method: binarc\n  multi:\n'+''.join(f'  - name: msg/{l}/hb.bar\n' for l in LG)+E+'  - name: hb\n    type: list\n    method: kh2msg\n    source:\n    - name: files/msg/hb.yml\n      language: en\n'
 out+='- name: map/hb12.map\n  method: copy\n'+E+'  - name: files/map/hb12.map\n- name: ard/us/hb12.ard\n  method: binarc\n  multi:\n'+''.join(f'  - name: ard/{l}/hb12.ard\n' for l in LG)+E+'  - name: map\n    type: AreaDataScript\n    method: areadatascript\n    source:\n    - name: files/ard/hb12/map.script\n'+''.join(f'  - name: {n}\n    type: AreaDataSpawn\n    method: spawnpoint\n    source:\n    - name: files/ard/hb12/{n}.yml\n' for n in('m_00','m_10','m_11','m_70','m_50','m_80'))
 add+=''.join(f'  - name: {t}\n    type: AreaDataScript\n    method: areadatascript\n    source:\n    - name: files/ard/eh14/portal_{t}.script\n' for t in('map','btl','evt'))
 k='    - name: files/ard/eh14/b_40.yml\n'; assert y.count(k)==1; y=y.replace(k,k+add)+out
-y=re.sub(r'title: .*','title: "Drive Plando - Desconocido de KH1 (prueba 32)"',y,count=1); y=re.sub(r'(?m)^description: .*','description: "Prueba 32: el portal se ve entero"',y,count=1)
+y=re.sub(r'title: .*','title: "Drive Plando - Desconocido de KH1 (prueba 33)"',y,count=1); y=re.sub(r'(?m)^description: .*','description: "Prueba 33: portal de oscuridad de KH2"',y,count=1)
 open(o+'/mod.yml','w').write(y)
-open(o+'/LEEME.md','w').write(open(R+'leeme32.md').read())
+open(o+'/LEEME.md','w').write(open(R+'leeme33.md').read())
 q=subprocess.run(['dotnet',R+'tst/bin/Debug/net8.0/tst.dll',o,R+'ai/all.bdx'],capture_output=True,text=True,cwd=R+'tst'); print(q.stdout[-2500:],q.stderr[-1500:]); assert q.returncode==0
-z='/mnt/project-files/desconocido-kh1/desconocido-kh1-prueba-32.zip'
+z='/mnt/project-files/desconocido-kh1/desconocido-kh1-prueba-33.zip'
 with zipfile.ZipFile('/tmp/w/t.zip','w',zipfile.ZIP_DEFLATED) as Z:
     for b,_,fs in os.walk(o):
         for f in sorted(fs): Z.write(b+'/'+f,os.path.relpath(b+'/'+f,o))

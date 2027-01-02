@@ -508,6 +508,22 @@ assets:
   method: copy
   source:
   - name: files/event/609-5.dds
+- name: remastered/event/effect/eh_event_609.pax/-6.dds
+  method: copy
+  source:
+  - name: files/event/609-6.dds
+- name: remastered/event/effect/eh_event_609.pax/-7.dds
+  method: copy
+  source:
+  - name: files/event/609-7.dds
+- name: remastered/event/effect/eh_event_609.pax/-8.dds
+  method: copy
+  source:
+  - name: files/event/609-8.dds
+- name: remastered/event/effect/eh_event_609.pax/-9.dds
+  method: copy
+  source:
+  - name: files/event/609-9.dds
 - name: event/effect/eh_event_610.pax
   method: copy
   source:
@@ -1508,30 +1524,6 @@ assets:
   - name: remastered/obj/F_EX3010.a.fm/-3.dds
   source:
   - name: files/remastered/portal/-3.dds
-- name: remastered/obj/F_EX3010.a.us/-4.dds
-  method: copy
-  multi:
-  - name: remastered/obj/F_EX3010.a.fr/-4.dds
-  - name: remastered/obj/F_EX3010.a.gr/-4.dds
-  - name: remastered/obj/F_EX3010.a.it/-4.dds
-  - name: remastered/obj/F_EX3010.a.sp/-4.dds
-  - name: remastered/obj/F_EX3010.a.uk/-4.dds
-  - name: remastered/obj/F_EX3010.a.jp/-4.dds
-  - name: remastered/obj/F_EX3010.a.fm/-4.dds
-  source:
-  - name: files/remastered/portal/-4.dds
-- name: remastered/obj/F_EX3010.a.us/-5.dds
-  method: copy
-  multi:
-  - name: remastered/obj/F_EX3010.a.fr/-5.dds
-  - name: remastered/obj/F_EX3010.a.gr/-5.dds
-  - name: remastered/obj/F_EX3010.a.it/-5.dds
-  - name: remastered/obj/F_EX3010.a.sp/-5.dds
-  - name: remastered/obj/F_EX3010.a.uk/-5.dds
-  - name: remastered/obj/F_EX3010.a.jp/-5.dds
-  - name: remastered/obj/F_EX3010.a.fm/-5.dds
-  source:
-  - name: files/remastered/portal/-5.dds
 - name: 07localset.bin
   method: copy
   source:

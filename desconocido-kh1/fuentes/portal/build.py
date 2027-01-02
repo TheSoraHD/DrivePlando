@@ -4,21 +4,24 @@ import struct,sys,os,subprocess,shutil
 sys.path.insert(0,'/tmp/w')
 from bl import bar
 S,P=sys.argv[1]+'/',sys.argv[2]+'/'; o='out/'; shutil.rmtree(o,ignore_errors=True); os.makedirs(o+'png'); K='/home/user/kh1boss/'
-OBJ,KEY,TALK,TEXT=2563,0x1310,0x1310,0x5510; GO,FIGHT,END=0x1310,0x1311,0x1312
+OBJ,KEY,TALK,TEXT=2563,0x1310,0x1310,0x5510; GO,FIGHT,END=0x1310,0x1311,0x1312; HEIGHT=130
 def wbar(E):
     b=b'';h=struct.pack('<4s3I',b'BAR\1',len(E),0,0);p=16+16*len(E)
     for t,n,c in E: h+=struct.pack('<HH4sII',t,0,n,p+len(b),len(c)); b+=c+b'\0'*(-len(c)%16)
     return h+b
-# --- object: F_CZ240 with the portal started again every EVERY ticks. KH1's effect lasts 30, so two or three are always overlapping and it never goes out
+# --- object: F_CZ240 with its middle at HEIGHT over the floor
 m=bar(open(S+'obj/F_CZ240.mdlx','rb').read()); open(o+'f.bdx','wb').write(m[0][3])
 bd=lambda *a:subprocess.run(['dotnet',K+'bdxio/OpenKh.Command.Bdxio.dll',*a],check=True,capture_output=True)
 bd('decode',o+'f.bdx',o+'f.bdscript'); s=open(o+'f.bdscript').read()
 k=' push.s 150\n sub.s \n memcpy 0\n'; assert s.count(k)==1
-open(o+'portal.bdscript','w').write(s.replace(k,k.replace('150','130'))); bd('encode',o+'portal.bdscript',o+'portal.bdx')      # height of the middle of the portal over the floor
+open(o+'portal.bdscript','w').write(s.replace(k,k.replace('150',str(HEIGHT)))); bd('encode',o+'portal.bdscript',o+'portal.bdx')      # height of the middle of the portal over the floor
 open(o+'F_EX3010.mdlx','wb').write(wbar([(3,b'f_ex',open(o+'portal.bdx','rb').read()),(23,b'f_ex',m[1][3])]))
-# --- steady portal, see effect.py. KH1's own (effect 6 of always.dpx) is a flash of one second made for a dark room: here it burnt to white
-import effect
-x=effect.build(S+'obj/F_CZ240.a.us',S+'remastered/obj/F_CZ240.a.us/',o+'png/')
+# --- KH2's corridor of darkness, the same one as in the scene (fx/kh2portal.py): it opens, stays while the object is there and only then closes
+sys.path.insert(0,K+'fx'); import kh2portal as kp
+H='/mnt/project-files/desconocido-kh1/originales-escena/eh_event_301/'; blk,row=kp.block(H+'eh_event_301.pax')
+c=[v[3] for v in bar(open(S+'obj/F_CZ240.a.us','rb').read()) if v[0]==18][0]; D=struct.unpack_from('<I',c,12)[0]; x=bytearray(c[:D]); assert struct.unpack_from('<I',x,8)[0]==1
+struct.pack_into('<i9f',x,40,-1,0,HEIGHT-3,0,0,0,0,*[kp.SCALE]*3); x+=kp.dpx([[0,row[1],0,*row[3:]]],[blk])     # its origin is on the floor and the object's is HEIGHT above it
+for i in range(4): shutil.copyfile(H+f'-{i}.dds',o+f'png/-{i}.dds')
 r=bar(open(K+'fx/all.a.us','rb').read()); assert [v[0] for v in r]==[18,32,31]
 open(o+'F_EX3010.a.us','wb').write(wbar([(18,b'f_ex',bytes(x)),(32,b'wave',r[1][3]),(31,b'se87',r[2][3])]))
 # --- room hb12

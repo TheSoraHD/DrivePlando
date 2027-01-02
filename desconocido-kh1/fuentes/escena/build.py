@@ -62,7 +62,7 @@ class Scene:
     def back(s,n=15): s.f(0,n)
 def entrance():
     s=Scene(); W=s.W
-    s.so(102,0,(0,60),0,2152,-387,-105); s.salpha.append((0,0,0,1)); s.boss(IDLE,0,0,120); s.bat(1413,-90); s.al(0,0,1); s.walpha.append((0,0,0,1)); s.cam(0); s.se(0); W(20); s.on(10); W(20)   # the dark portal
+    s.so(102,0,(0,60),0,2152,-387,-105); s.salpha.append((0,0,0,1)); s.boss(IDLE,0,0,120); s.bat(1413,-90); s.al(0,0,1); s.walpha.append((0,0,0,1)); s.cam(0); s.se(0); W(2); s.on(10); W(38)   # the dark portal: KH2's takes about 50 ticks to open, and Sora starts to show at 45
     s.so(101,0,None,0,2152,-387,-105); s.salpha.append((s.t+5,0,128,40)); W(40+75)
     s.off(10); s.cam(1,.7); s.se(1,2); s.salpha.append((s.t,128,128,1)); s.so(101,50,None,0,1268,-13); s.on(0,0); W(69); s.so(102,0,(0,60),6,768,-13); W(6)
     s.bwalk(1413,80); s.boss(STEP,0,0,36); s.al(0,56,15); W(20); s.al(56,10,15); W(20); s.al(10,72,15); W(20); s.al(72,0,15); W(21); s.off(0)
